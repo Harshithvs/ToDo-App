@@ -3,17 +3,23 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TaskFlow — Smart & Elegant ToDo List</title>
-  <meta name="description" content="A sleek, modern, and intuitive web-based ToDo application with categories, priorities, due dates, and seamless local storage.">
+  <title>Expense Intelligence & Productivity Dashboard</title>
+  <meta name="description" content="Real-time budget monitoring, financial intelligence analytics, and interactive productivity management.">
   
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   
-  <!-- FontAwesome for icons -->
+  <!-- FontAwesome for general icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
@@ -25,176 +31,433 @@
   <!-- Main Canvas for Confetti -->
   <canvas id="confetti-canvas"></canvas>
 
-  <div class="app-wrapper">
-    <!-- Header -->
-    <header class="app-header">
-      <div class="header-left">
-        <div class="app-logo">
-          <i class="fa-solid fa-check-double"></i>
+  <div class="app-root-container">
+    <!-- Top Global App Bar -->
+    <nav class="top-nav-bar">
+      <div class="nav-brand">
+        <div class="nav-logo">
+          <i data-lucide="activity" class="nav-icon"></i>
         </div>
-        <div>
-          <h1 class="app-title">TaskFlow</h1>
-          <p class="current-date" id="current-date">Loading date...</p>
+        <div class="brand-text">
+          <span class="brand-title">NexusFlow</span>
+          <span class="brand-badge">PRO SUITE</span>
         </div>
       </div>
-      <div class="header-actions">
-        <button id="theme-toggle-btn" class="icon-btn" aria-label="Toggle Dark/Light Mode" title="Toggle theme">
-          <i class="fa-solid fa-sun" id="theme-icon"></i>
+
+      <!-- Segmented View Switcher -->
+      <div class="view-switcher" role="tablist" aria-label="Main Navigation">
+        <button id="tab-btn-expenses" class="nav-tab-btn active" role="tab" aria-selected="true" aria-controls="expenses-view">
+          <i data-lucide="wallet" class="tab-icon"></i>
+          <span>Expense Intelligence</span>
+        </button>
+        <button id="tab-btn-tasks" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tasks-view">
+          <i data-lucide="check-square" class="tab-icon"></i>
+          <span>Tasks & Goals</span>
+          <span class="tab-badge" id="nav-pending-tasks-count">0</span>
         </button>
       </div>
-    </header>
 
-    <!-- Progress Card -->
-    <section class="progress-card" id="progress-card">
-      <div class="progress-info">
-        <div class="progress-text-group">
-          <span class="progress-label">Productivity Status</span>
-          <h2 class="progress-stats" id="progress-stats">0 of 0 tasks completed</h2>
-        </div>
-        <div class="progress-badge" id="progress-badge">Get Started</div>
+      <!-- Quick Utilities -->
+      <div class="nav-utilities">
+        <button id="sound-toggle-btn" class="utility-btn" title="Toggle audio feedback" aria-label="Toggle audio feedback">
+          <i data-lucide="volume-2" id="sound-icon"></i>
+        </button>
+        <button id="theme-toggle-btn" class="utility-btn" title="Toggle Theme" aria-label="Toggle theme">
+          <i data-lucide="sun" id="theme-icon"></i>
+        </button>
       </div>
-      <div class="progress-bar-container">
-        <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
-      </div>
-    </section>
+    </nav>
 
-    <!-- Task Creator Form -->
-    <section class="task-form-card">
-      <form id="task-form" class="task-form">
-        <div class="input-main-row">
-          <div class="input-with-icon">
-            <i class="fa-solid fa-plus input-icon"></i>
-            <input 
-              type="text" 
-              id="task-input" 
-              placeholder="What do you need to accomplish today?" 
-              autocomplete="off" 
-              required
-              maxlength="150"
-            />
-          </div>
-          <button type="submit" id="add-task-btn" class="btn-primary">
-            <span>Add Task</span>
-            <i class="fa-solid fa-arrow-right"></i>
-          </button>
+    <!-- ==========================================================================
+         VIEW 1: EXPENSE INTELLIGENCE DASHBOARD (Active by default)
+         ========================================================================== -->
+    <main id="expenses-view" class="view-panel active-panel" role="tabpanel" aria-labelledby="tab-btn-expenses">
+      <!-- Dashboard Header -->
+      <header class="dash-header">
+        <div class="dash-title-group">
+          <h1 class="dash-title">
+            <span class="title-icon-wrapper">
+              <i data-lucide="wallet" class="title-icon"></i>
+            </span>
+            Expense Intelligence Dashboard
+          </h1>
+          <p class="dash-subtitle">Real-time budget monitoring, trends, and spending breakdown</p>
         </div>
+        <div class="live-status-pill">
+          <span class="pulse-indicator"></span>
+          <span class="status-text">Live Sync Active</span>
+        </div>
+      </header>
 
-        <!-- Task Metadata Options -->
-        <div class="metadata-row">
-          <!-- Priority Selector -->
-          <div class="meta-item">
-            <label for="priority-select"><i class="fa-solid fa-flag"></i> Priority</label>
-            <div class="select-wrapper">
-              <select id="priority-select">
-                <option value="medium">Medium Priority</option>
-                <option value="high">High Priority</option>
-                <option value="low">Low Priority</option>
-              </select>
+      <!-- 4 Top Metric Cards -->
+      <section class="metric-grid" aria-label="Financial Metrics">
+        <!-- Total Balance -->
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Total Balance</span>
+            <div class="metric-icon-box">
+              <i data-lucide="dollar-sign" class="metric-icon-svg text-indigo"></i>
             </div>
           </div>
+          <div class="metric-value" id="metric-total-balance">$0.00</div>
+          <div class="metric-subtext text-emerald" id="metric-balance-status">
+            <i data-lucide="arrow-up-right" class="sub-icon"></i>
+            <span>Healthy Reserve</span>
+          </div>
+        </div>
 
-          <!-- Category Selector -->
-          <div class="meta-item">
-            <label for="category-select"><i class="fa-solid fa-tags"></i> Category</label>
-            <div class="select-wrapper">
-              <select id="category-select">
-                <option value="Work">💼 Work</option>
-                <option value="Personal">🏡 Personal</option>
-                <option value="Study">📚 Study</option>
-                <option value="Health">🏃 Health</option>
-                <option value="Finance">💳 Finance</option>
-                <option value="Other">💡 Ideas</option>
-              </select>
+        <!-- Total Inflow -->
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Total Inflow</span>
+            <div class="metric-icon-box">
+              <i data-lucide="arrow-up-right" class="metric-icon-svg text-emerald"></i>
             </div>
           </div>
-
-          <!-- Due Date Picker -->
-          <div class="meta-item">
-            <label for="due-date-input"><i class="fa-solid fa-calendar"></i> Due Date</label>
-            <input type="date" id="due-date-input" class="date-input" />
+          <div class="metric-value text-emerald" id="metric-total-inflow">$0.00</div>
+          <div class="metric-subtext text-muted">
+            Active Income Streams
           </div>
         </div>
-      </form>
-    </section>
 
-    <!-- Filters & Search Toolbar -->
-    <section class="toolbar-section">
-      <!-- Status Filter Tabs -->
-      <div class="filter-tabs" role="tablist">
-        <button class="filter-tab active" data-filter="all" id="filter-all">
-          All <span class="tab-count" id="count-all">0</span>
-        </button>
-        <button class="filter-tab" data-filter="active" id="filter-active">
-          Active <span class="tab-count" id="count-active">0</span>
-        </button>
-        <button class="filter-tab" data-filter="completed" id="filter-completed">
-          Completed <span class="tab-count" id="count-completed">0</span>
-        </button>
-      </div>
-
-      <div class="toolbar-controls">
-        <!-- Search Input -->
-        <div class="search-box">
-          <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="search-input" placeholder="Search tasks..." />
-          <button id="search-clear-btn" class="clear-search-btn hidden" title="Clear search">
-            <i class="fa-solid fa-xmark"></i>
-          </button>
+        <!-- Total Outflow -->
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Total Outflow</span>
+            <div class="metric-icon-box">
+              <i data-lucide="arrow-down-right" class="metric-icon-svg text-rose"></i>
+            </div>
+          </div>
+          <div class="metric-value text-rose" id="metric-total-outflow">$0.00</div>
+          <div class="metric-subtext text-muted">
+            Budgeted Outflows
+          </div>
         </div>
 
-        <!-- Sort Dropdown -->
-        <div class="sort-box">
-          <select id="sort-select" title="Sort tasks">
-            <option value="newest">Newest First</option>
-            <option value="oldest">Oldest First</option>
-            <option value="priority">By Priority</option>
-            <option value="due-date">By Due Date</option>
-          </select>
+        <!-- Savings Rate -->
+        <div class="metric-card">
+          <div class="metric-top">
+            <span class="metric-label">Savings Rate</span>
+            <div class="metric-icon-box">
+              <i data-lucide="trending-up" class="metric-icon-svg text-amber"></i>
+            </div>
+          </div>
+          <div class="metric-value text-amber" id="metric-savings-rate">0%</div>
+          <div class="metric-subtext text-muted">
+            Of total monthly income
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- Task List Container -->
-    <main class="task-list-section">
-      <ul id="task-list" class="task-list" aria-label="Task list">
-        <!-- Task items injected here by app.js -->
-      </ul>
+      <!-- Middle Section: Donut Chart & Record Transaction Form -->
+      <section class="analytics-grid">
+        <!-- Donut Chart Breakdown -->
+        <div class="content-card chart-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="pie-chart" class="section-icon text-indigo"></i>
+              Category Distribution
+            </h2>
+            <p class="card-subtitle">Breakdown of recorded expenditures</p>
+          </div>
 
-      <!-- Empty State -->
-      <div id="empty-state" class="empty-state hidden">
-        <div class="empty-icon-wrap">
-          <i class="fa-regular fa-clipboard" id="empty-icon"></i>
+          <div class="chart-wrapper">
+            <canvas id="expense-doughnut-chart"></canvas>
+          </div>
+
+          <!-- Category Breakdown List -->
+          <div class="category-breakdown-list" id="category-breakdown-list">
+            <!-- Dynamic Category Breakdown Rows populated by app.js -->
+          </div>
         </div>
-        <h3 id="empty-title">No tasks found</h3>
-        <p id="empty-subtitle">Take a breather, or add a new task above to get started!</p>
-      </div>
+
+        <!-- Record Transaction Form -->
+        <div class="content-card form-card">
+          <div class="card-header">
+            <h2 class="card-title">
+              <i data-lucide="plus-circle" class="section-icon text-indigo"></i>
+              Record Transaction
+            </h2>
+            <p class="card-subtitle">Add an inflow or outflow entry to immediately update analytics</p>
+          </div>
+
+          <form id="tx-form" class="tx-form">
+            <div class="form-grid">
+              <!-- Description -->
+              <div class="input-field-group">
+                <label for="tx-title" class="form-label">Description</label>
+                <input 
+                  type="text" 
+                  id="tx-title" 
+                  placeholder="e.g. AWS Subscription, Fuel, Dinner" 
+                  autocomplete="off" 
+                  required 
+                />
+              </div>
+
+              <!-- Amount -->
+              <div class="input-field-group">
+                <label for="tx-amount" class="form-label">Amount ($)</label>
+                <input 
+                  type="number" 
+                  id="tx-amount" 
+                  placeholder="0.00" 
+                  step="0.01" 
+                  min="0.01" 
+                  required 
+                />
+              </div>
+
+              <!-- Transaction Type -->
+              <div class="input-field-group">
+                <label class="form-label">Type</label>
+                <div class="type-toggle-group">
+                  <button 
+                    type="button" 
+                    id="type-btn-expense" 
+                    class="type-toggle-btn active-expense" 
+                    data-type="expense"
+                  >
+                    <i data-lucide="arrow-down-right" class="btn-icon"></i> Expense
+                  </button>
+                  <button 
+                    type="button" 
+                    id="type-btn-income" 
+                    class="type-toggle-btn" 
+                    data-type="income"
+                  >
+                    <i data-lucide="arrow-up-right" class="btn-icon"></i> Income
+                  </button>
+                </div>
+              </div>
+
+              <!-- Category -->
+              <div class="input-field-group">
+                <label for="tx-category" class="form-label">Category</label>
+                <select id="tx-category">
+                  <option value="Housing">Housing</option>
+                  <option value="Food & Dining">Food & Dining</option>
+                  <option value="Transport">Transport</option>
+                  <option value="Work/Utilities">Work/Utilities</option>
+                  <option value="Entertainment">Entertainment</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="tx-submit-btn" class="btn-record-submit">
+              <i data-lucide="plus" class="submit-icon"></i>
+              <span>Add Record</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Bottom Section: Recent Activity Table -->
+      <section class="content-card table-card">
+        <div class="table-header-flex">
+          <div>
+            <h2 class="card-title">
+              <i data-lucide="layers" class="section-icon text-indigo"></i>
+              Recent Records
+            </h2>
+            <p class="card-subtitle">Real-time ledger of recorded financial events</p>
+          </div>
+          <div class="table-actions-right">
+            <span class="item-count-badge" id="tx-count-badge">0 items logged</span>
+            <button id="tx-export-btn" class="btn-outline-sm" title="Export Ledger as CSV">
+              <i data-lucide="download" class="btn-icon-sm"></i> Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll-wrap">
+          <table class="data-table" id="tx-table">
+            <thead>
+              <tr>
+                <th>Item</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th class="text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody id="tx-table-body">
+              <!-- Rendered dynamically by app.js -->
+            </tbody>
+          </table>
+          <div id="tx-empty-state" class="table-empty-state hidden">
+            <i data-lucide="receipt" class="empty-icon"></i>
+            <p class="empty-text">No transactions logged yet. Add your first record above!</p>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer Controls -->
-    <footer class="app-footer">
-      <div class="footer-left">
-        <span id="active-tasks-summary">0 tasks remaining</span>
+    <!-- ==========================================================================
+         VIEW 2: TASKFLOW / GOALS MANAGER
+         ========================================================================== -->
+    <section id="tasks-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-tasks">
+      <div class="taskflow-container">
+        <!-- Header -->
+        <header class="taskflow-header">
+          <div class="tf-header-left">
+            <div class="tf-logo">
+              <i data-lucide="check-circle" class="tf-logo-icon"></i>
+            </div>
+            <div>
+              <h2 class="tf-title">TaskFlow Smart Goals</h2>
+              <p class="current-date" id="current-date">Loading date...</p>
+            </div>
+          </div>
+        </header>
+
+        <!-- Progress Card -->
+        <section class="progress-card" id="progress-card">
+          <div class="progress-info">
+            <div class="progress-text-group">
+              <span class="progress-label">Productivity Status</span>
+              <h3 class="progress-stats" id="progress-stats">0 of 0 tasks completed</h3>
+            </div>
+            <div class="progress-badge" id="progress-badge">Get Started</div>
+          </div>
+          <div class="progress-bar-container">
+            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </section>
+
+        <!-- Task Creator Form -->
+        <section class="task-form-card">
+          <form id="task-form" class="task-form">
+            <div class="input-main-row">
+              <div class="input-with-icon">
+                <i data-lucide="plus" class="input-icon"></i>
+                <input 
+                  type="text" 
+                  id="task-input" 
+                  placeholder="What do you need to accomplish today?" 
+                  autocomplete="off" 
+                  required
+                  maxlength="150"
+                />
+              </div>
+              <button type="submit" id="add-task-btn" class="btn-primary">
+                <span>Add Task</span>
+                <i data-lucide="arrow-right"></i>
+              </button>
+            </div>
+
+            <!-- Task Metadata Options -->
+            <div class="metadata-row">
+              <div class="meta-item">
+                <label for="priority-select"><i data-lucide="flag"></i> Priority</label>
+                <div class="select-wrapper">
+                  <select id="priority-select">
+                    <option value="medium">Medium Priority</option>
+                    <option value="high">High Priority</option>
+                    <option value="low">Low Priority</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="meta-item">
+                <label for="category-select"><i data-lucide="tag"></i> Category</label>
+                <div class="select-wrapper">
+                  <select id="category-select">
+                    <option value="Work">💼 Work</option>
+                    <option value="Personal">🏡 Personal</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Health">🏃 Health</option>
+                    <option value="Finance">💳 Finance</option>
+                    <option value="Other">💡 Ideas</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="meta-item">
+                <label for="due-date-input"><i data-lucide="calendar"></i> Due Date</label>
+                <input type="date" id="due-date-input" class="date-input" />
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- Filters & Search Toolbar -->
+        <section class="toolbar-section">
+          <div class="filter-tabs" role="tablist">
+            <button class="filter-tab active" data-filter="all" id="filter-all">
+              All <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button class="filter-tab" data-filter="active" id="filter-active">
+              Active <span class="tab-count" id="count-active">0</span>
+            </button>
+            <button class="filter-tab" data-filter="completed" id="filter-completed">
+              Completed <span class="tab-count" id="count-completed">0</span>
+            </button>
+          </div>
+
+          <div class="toolbar-controls">
+            <div class="search-box">
+              <i data-lucide="search" class="search-icon"></i>
+              <input type="text" id="search-input" placeholder="Search tasks..." />
+              <button id="search-clear-btn" class="clear-search-btn hidden" title="Clear search">
+                <i data-lucide="x"></i>
+              </button>
+            </div>
+
+            <div class="sort-box">
+              <select id="sort-select" title="Sort tasks">
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="priority">By Priority</option>
+                <option value="due-date">By Due Date</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Task List Container -->
+        <section class="task-list-section">
+          <ul id="task-list" class="task-list" aria-label="Task list">
+            <!-- Task items injected here by app.js -->
+          </ul>
+
+          <div id="empty-state" class="empty-state hidden">
+            <div class="empty-icon-wrap">
+              <i data-lucide="clipboard-list" id="empty-icon"></i>
+            </div>
+            <h3 id="empty-title">No tasks found</h3>
+            <p id="empty-subtitle">Take a breather, or add a new task above to get started!</p>
+          </div>
+        </section>
+
+        <!-- Footer Controls -->
+        <footer class="app-footer">
+          <div class="footer-left">
+            <span id="active-tasks-summary">0 tasks remaining</span>
+          </div>
+          <div class="footer-actions">
+            <button id="mark-all-btn" class="text-btn">
+              <i data-lucide="check-check"></i> Complete All
+            </button>
+            <button id="clear-completed-btn" class="text-btn text-btn-danger">
+              <i data-lucide="trash-2"></i> Clear Completed
+            </button>
+          </div>
+        </footer>
       </div>
-      <div class="footer-actions">
-        <button id="mark-all-btn" class="text-btn">
-          <i class="fa-solid fa-check-double"></i> Complete All
-        </button>
-        <button id="clear-completed-btn" class="text-btn text-btn-danger">
-          <i class="fa-regular fa-trash-can"></i> Clear Completed
-        </button>
-      </div>
-    </footer>
+    </section>
   </div>
 
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- Inline Edit Modal -->
+  <!-- Inline Edit Modal for TaskFlow -->
   <div id="edit-modal" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
         <h3>Edit Task</h3>
-        <button id="close-modal-btn" class="icon-btn-sm" title="Close"><i class="fa-solid fa-xmark"></i></button>
+        <button id="close-modal-btn" class="icon-btn-sm" title="Close"><i data-lucide="x"></i></button>
       </div>
       <form id="edit-form" class="modal-form">
         <div class="form-group">
@@ -203,7 +466,7 @@
         </div>
         <div class="modal-meta-grid">
           <div class="form-group">
-            <label for="edit-priority"><i class="fa-solid fa-flag"></i> Priority</label>
+            <label for="edit-priority"><i data-lucide="flag"></i> Priority</label>
             <select id="edit-priority">
               <option value="low">Low</option>
               <option value="medium">Medium</option>
@@ -211,7 +474,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="edit-category"><i class="fa-solid fa-tags"></i> Category</label>
+            <label for="edit-category"><i data-lucide="tag"></i> Category</label>
             <select id="edit-category">
               <option value="Work">💼 Work</option>
               <option value="Personal">🏡 Personal</option>
@@ -222,7 +485,7 @@
             </select>
           </div>
           <div class="form-group">
-            <label for="edit-due-date"><i class="fa-solid fa-calendar"></i> Due Date</label>
+            <label for="edit-due-date"><i data-lucide="calendar"></i> Due Date</label>
             <input type="date" id="edit-due-date" class="date-input" />
           </div>
         </div>
