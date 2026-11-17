@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: nexusflow-dashboard
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .
+    pullRequestPreviewsEnabled: false
