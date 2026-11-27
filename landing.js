@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NexusNova — Dual Design Fusion Interactive Engine
+   Imagica — Interactive Script & Audio Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,120 +9,167 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     1. WEB AUDIO API CHIMES
+     1. VIDEO & SOUNDTRACK MANAGEMENT
      -------------------------------------------------------------------------- */
-  let audioCtx = null;
-  function getAudioContext() {
-    if (!audioCtx) {
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) audioCtx = new AudioContextClass();
-    }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-    return audioCtx;
-  }
+  const video = document.getElementById('hero-video');
+  const soundBtn = document.getElementById('sound-btn');
+  const soundIcon = document.getElementById('sound-icon');
+  const soundLabel = document.getElementById('sound-label');
+  const soundToast = document.getElementById('sound-toast');
+  const playDemoBtn = document.getElementById('play-demo-btn');
 
-  function playHarmonicChime(freq = 659.25) {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      const now = ctx.currentTime;
+  let isAudioActive = false;
 
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.06, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.3);
-    } catch (e) {}
-  }
-
-  /* --------------------------------------------------------------------------
-     2. 4 VERTICAL CARDS INTERACTIVITY (From Reference Image 2)
-     -------------------------------------------------------------------------- */
-  const verticalCards = document.querySelectorAll('.vertical-glass-card');
-  const cardFrequencies = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-
-  verticalCards.forEach((card, idx) => {
-    card.addEventListener('click', (e) => {
-      // Don't intercept if clicking direct link button
-      if (e.target.closest('a')) return;
-
-      // Make this card featured
-      verticalCards.forEach(c => c.classList.remove('featured-glow-card'));
-      card.classList.add('featured-glow-card');
-
-      playHarmonicChime(cardFrequencies[idx] || 659.25);
-
-      // Micro confetti on click
-      if (typeof confetti === 'function') {
-        const rect = card.getBoundingClientRect();
-        const originX = (rect.left + rect.width / 2) / window.innerWidth;
-        const originY = (rect.top + rect.height / 2) / window.innerHeight;
-
-        confetti({
-          particleCount: 25,
-          spread: 45,
-          origin: { x: originX, y: originY },
-          colors: ['#a855f7', '#38bdf8', '#fb7185', '#6366f1']
-        });
+  function updateSoundUI(active) {
+    isAudioActive = active;
+    if (soundBtn) {
+      if (active) {
+        soundBtn.classList.add('playing');
+        if (soundLabel) soundLabel.textContent = 'Sound On';
+        if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-2');
+      } else {
+        soundBtn.classList.remove('playing');
+        if (soundLabel) soundLabel.textContent = 'Sound Off';
+        if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-x');
       }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    }
+
+    if (soundToast && active) {
+      soundToast.classList.add('hidden');
+    }
+  }
+
+  function enableSound() {
+    if (!video) return;
+    video.muted = false;
+    video.volume = 0.85;
+    video.play().then(() => {
+      updateSoundUI(true);
+    }).catch(() => {
+      // Autoplay with sound prevented until user gesture
     });
-  });
+  }
+
+  function toggleSound() {
+    if (!video) return;
+    if (video.muted || !isAudioActive) {
+      enableSound();
+    } else {
+      video.muted = true;
+      updateSoundUI(false);
+    }
+  }
+
+  if (soundBtn) {
+    soundBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      toggleSound();
+    });
+  }
+
+  if (soundToast) {
+    soundToast.addEventListener('click', (e) => {
+      e.stopPropagation();
+      enableSound();
+    });
+  }
+
+  if (playDemoBtn) {
+    playDemoBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      enableSound();
+    });
+  }
+
+  // First user interaction anywhere on the page unlocks the soundtrack
+  function handleFirstUserGesture() {
+    if (!isAudioActive) {
+      enableSound();
+    }
+    document.removeEventListener('click', handleFirstUserGesture);
+    document.removeEventListener('keydown', handleFirstUserGesture);
+    document.removeEventListener('touchstart', handleFirstUserGesture);
+  }
+
+  document.addEventListener('click', handleFirstUserGesture, { once: true });
+  document.addEventListener('keydown', handleFirstUserGesture, { once: true });
+  document.addEventListener('touchstart', handleFirstUserGesture, { once: true });
 
   /* --------------------------------------------------------------------------
-     3. INTERACTIVE PROTOCOL CIRCUIT NODES (From Reference Image 1)
+     2. DYNAMIC INPUT PLACEHOLDER ROTATION
      -------------------------------------------------------------------------- */
-  const circuitNodes = document.querySelectorAll('.circuit-node');
-  circuitNodes.forEach((node, i) => {
-    node.style.cursor = 'pointer';
-    node.addEventListener('click', () => {
-      playHarmonicChime(880 + i * 110);
-      node.style.transform = 'scale(1.15)';
-      setTimeout(() => {
-        node.style.transform = 'scale(1)';
-      }, 300);
-    });
-  });
+  const promptInput = document.getElementById('prompt-input');
+  const placeholders = [
+    'Create an expense intelligence & task productivity app...',
+    'Build an autonomous budget tracking assistant...',
+    'Generate real-time cashflow analytics with Chart.js...',
+    'Design a Kanban priority matrix with celebration confetti...',
+    'Loading...'
+  ];
+
+  let currentIdx = 0;
+  let charIdx = 0;
+  let isDeleting = false;
+  let typeSpeed = 50;
+
+  function typePlaceholder() {
+    if (!promptInput || document.activeElement === promptInput) {
+      setTimeout(typePlaceholder, 1000);
+      return;
+    }
+
+    const currentText = placeholders[currentIdx];
+
+    if (isDeleting) {
+      promptInput.setAttribute('placeholder', currentText.substring(0, charIdx - 1));
+      charIdx--;
+      typeSpeed = 25;
+    } else {
+      promptInput.setAttribute('placeholder', currentText.substring(0, charIdx + 1));
+      charIdx++;
+      typeSpeed = 65;
+    }
+
+    if (!isDeleting && charIdx === currentText.length) {
+      typeSpeed = 2200; // Pause at end of sentence
+      isDeleting = true;
+    } else if (isDeleting && charIdx === 0) {
+      isDeleting = false;
+      currentIdx = (currentIdx + 1) % placeholders.length;
+      typeSpeed = 400; // Pause before new word
+    }
+
+    setTimeout(typePlaceholder, typeSpeed);
+  }
+
+  setTimeout(typePlaceholder, 800);
 
   /* --------------------------------------------------------------------------
-     4. DIAMOND EMBLEM HOVER PULSE
+     3. FORM SUBMISSION -> OPEN DASHBOARD
      -------------------------------------------------------------------------- */
-  const diamondFrame = document.querySelector('.hero-diamond-frame');
-  if (diamondFrame) {
-    diamondFrame.addEventListener('click', () => {
-      playHarmonicChime(1046.50);
-      if (typeof confetti === 'function') {
-        confetti({
-          particleCount: 40,
-          spread: 60,
-          origin: { y: 0.4 },
-          colors: ['#38bdf8', '#a855f7', '#ffffff']
-        });
-      }
+  const promptForm = document.getElementById('prompt-form');
+  if (promptForm) {
+    promptForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      window.location.href = 'app.html';
     });
   }
 
   /* --------------------------------------------------------------------------
-     5. MOBILE CAPSULE MENU TOGGLE
+     4. MOBILE MENU TOGGLE
      -------------------------------------------------------------------------- */
-  const toggleBtn = document.getElementById('capsule-toggle');
-  const dropdownMenu = document.getElementById('capsule-dropdown');
+  const mobileBtn = document.getElementById('nav-mobile-btn');
+  const mobileMenu = document.getElementById('imagica-mobile-dropdown');
 
-  if (toggleBtn && dropdownMenu) {
-    toggleBtn.addEventListener('click', () => {
-      dropdownMenu.classList.toggle('active');
+  if (mobileBtn && mobileMenu) {
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      mobileMenu.classList.toggle('active');
     });
 
-    dropdownMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        dropdownMenu.classList.remove('active');
-      });
+    document.addEventListener('click', () => {
+      mobileMenu.classList.remove('active');
     });
   }
 });
