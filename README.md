@@ -1,12 +1,25 @@
-# NexusFlow - Expense Intelligence & Productivity Dashboard
+# NexusFlow — Expense Intelligence & Productivity Suite
 
-A modern, responsive web dashboard combining real-time budget monitoring, dynamic financial analytics, and interactive task management.
+A modern, responsive web application combining real-time budget monitoring, financial analytics, and interactive task management with zero cloud latency and 100% client-side privacy.
 
-## Features
-- **Expense Intelligence**: Income/expense tracking, balance reserves, interactive Chart.js doughnut analytics, and category breakdowns.
-- **TaskFlow Suite**: Smart task manager with priorities, category tags, due dates, filtering, search, and undo actions.
-- **Modern UI**: Ambient glow effects, theme toggle (Dark / Light mode), sound effects, and celebration confetti.
-- **Offline & Local Persistence**: Stores your data securely in your browser's `localStorage`.
+---
+
+## 🌟 Application Structure
+
+The project includes two synchronized experiences:
+
+1. **`landing.html` (Marketing & Showcase Landing Page)**:
+   - High-converting hero section with CSS glassmorphic preview of the dashboard.
+   - Live interactive sandbox playground to test adding goals and triggering confetti.
+   - Comprehensive feature highlights for both Expense Intelligence and TaskFlow.
+   - Built-in FAQ accordion, comparison matrix, community reviews, and theme switcher.
+   - Direct launch links to the full dashboard.
+
+2. **`index.html` (NexusFlow Pro Dashboard)**:
+   - **Expense Intelligence**: Income/expense tracking, balance reserves, interactive Chart.js doughnut analytics, and category breakdowns.
+   - **TaskFlow Suite**: Smart task manager with priorities (Urgent, High, Medium, Low), tags, due dates, filtering, search, and undo actions.
+   - **Modern UX**: Ambient glow effects, theme toggle (Dark / Light mode), sound effects, and celebration confetti.
+   - **Offline & Local Persistence**: Stores your data securely in your browser's `localStorage`.
 
 ---
 
@@ -19,7 +32,7 @@ This repository includes a `render.yaml` blueprint file.
 1. Push this repository to GitHub:
    ```bash
    git add .
-   git commit -m "Configure Render static site deployment"
+   git commit -m "Add modern landing page and Render configuration"
    git push origin main
    ```
 2. Go to [Render Dashboard](https://dashboard.render.com).
