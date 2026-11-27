@@ -6,7 +6,7 @@
   <title>Imagica — A new way to think and create with computers</title>
   <meta name="description" content="Build a no-code AI app in minutes. A new way to think and create with computers.">
 
-  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -21,18 +21,22 @@
 <body class="imagica-body">
 
   <!-- =========================================================================
-       FLUID 3D BACKGROUND VIDEO ANIMATION WITH AUDIO
+       FLUID 3D BACKGROUND WITH DIRECT IMAGE + VIDEO ANIMATION + SOUND
        ========================================================================= -->
-  <div class="video-background-container">
-    <video id="hero-video" class="hero-bg-video" autoplay loop playsinline preload="auto">
+  <div class="video-background-container" id="bg-container">
+    <!-- Guaranteed Direct Image Display (Matching Uploaded Image) -->
+    <img src="imagica-bg.jpg" alt="Imagica 3D Artwork" class="hero-bg-image" id="hero-image-layer">
+    
+    <!-- Seamless Looping Video with Sound (muted in HTML tag so browsers never block autoplay) -->
+    <video id="hero-video" class="hero-bg-video" autoplay loop muted playsinline preload="auto" poster="imagica-bg.jpg">
       <source src="hero-video.mp4" type="video/mp4">
-      Your browser does not support the video tag.
     </video>
-    <!-- Dark Vignette and Color Atmosphere Overlay -->
+
+    <!-- Ambient Vignette Overlay -->
     <div class="video-overlay-vignette"></div>
   </div>
 
-  <!-- Ambient Sound Banner / Notice -->
+  <!-- Audio Toast Notification -->
   <div class="sound-toast" id="sound-toast">
     <i data-lucide="volume-2" class="toast-icon"></i>
     <span>Click anywhere to enable soundtrack 🎵</span>
@@ -62,6 +66,12 @@
 
       <!-- Right Action Items -->
       <div class="imagica-nav-actions">
+        <!-- Media Mode Switcher (Video vs Image) -->
+        <button id="mode-toggle-btn" class="nav-pill-btn" title="Toggle between 3D Video and High-Res Image">
+          <i data-lucide="sparkles" id="mode-icon"></i>
+          <span id="mode-label">Animation</span>
+        </button>
+
         <!-- Sound Toggle Button -->
         <button id="sound-btn" class="nav-sound-btn" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
           <i data-lucide="volume-x" id="sound-icon"></i>
@@ -113,7 +123,7 @@
           type="text" 
           id="prompt-input" 
           class="prompt-input" 
-          placeholder="Create an expense intelligence & task productivity app..." 
+          placeholder="Loading..." 
           autocomplete="off"
         />
         <button type="submit" class="prompt-action-btn" title="Generate & Launch App">

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Imagica — Interactive Script & Audio Engine
+   Imagica — Interactive Script, Mode Switcher & Audio Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -9,9 +9,36 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     1. VIDEO & SOUNDTRACK MANAGEMENT
+     1. MEDIA MODE TOGGLE (Animation vs Static Image)
      -------------------------------------------------------------------------- */
+  const body = document.body;
+  const modeBtn = document.getElementById('mode-toggle-btn');
+  const modeLabel = document.getElementById('mode-label');
+  const modeIcon = document.getElementById('mode-icon');
   const video = document.getElementById('hero-video');
+
+  let isImageMode = false;
+
+  if (modeBtn) {
+    modeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isImageMode = !isImageMode;
+      if (isImageMode) {
+        body.classList.add('image-mode');
+        if (modeLabel) modeLabel.textContent = 'Image Mode';
+        if (modeIcon) modeIcon.setAttribute('data-lucide', 'image');
+      } else {
+        body.classList.remove('image-mode');
+        if (modeLabel) modeLabel.textContent = 'Animation';
+        if (modeIcon) modeIcon.setAttribute('data-lucide', 'sparkles');
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     2. VIDEO & SOUNDTRACK MANAGEMENT
+     -------------------------------------------------------------------------- */
   const soundBtn = document.getElementById('sound-btn');
   const soundIcon = document.getElementById('sound-icon');
   const soundLabel = document.getElementById('sound-label');
@@ -97,21 +124,21 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('touchstart', handleFirstUserGesture, { once: true });
 
   /* --------------------------------------------------------------------------
-     2. DYNAMIC INPUT PLACEHOLDER ROTATION
+     3. DYNAMIC INPUT PLACEHOLDER ROTATION
      -------------------------------------------------------------------------- */
   const promptInput = document.getElementById('prompt-input');
   const placeholders = [
+    'Loading...',
     'Create an expense intelligence & task productivity app...',
     'Build an autonomous budget tracking assistant...',
     'Generate real-time cashflow analytics with Chart.js...',
-    'Design a Kanban priority matrix with celebration confetti...',
     'Loading...'
   ];
 
   let currentIdx = 0;
   let charIdx = 0;
   let isDeleting = false;
-  let typeSpeed = 50;
+  let typeSpeed = 60;
 
   function typePlaceholder() {
     if (!promptInput || document.activeElement === promptInput) {
@@ -124,29 +151,29 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isDeleting) {
       promptInput.setAttribute('placeholder', currentText.substring(0, charIdx - 1));
       charIdx--;
-      typeSpeed = 25;
+      typeSpeed = 30;
     } else {
       promptInput.setAttribute('placeholder', currentText.substring(0, charIdx + 1));
       charIdx++;
-      typeSpeed = 65;
+      typeSpeed = 70;
     }
 
     if (!isDeleting && charIdx === currentText.length) {
-      typeSpeed = 2200; // Pause at end of sentence
+      typeSpeed = 2400; // Pause at end of sentence
       isDeleting = true;
     } else if (isDeleting && charIdx === 0) {
       isDeleting = false;
       currentIdx = (currentIdx + 1) % placeholders.length;
-      typeSpeed = 400; // Pause before new word
+      typeSpeed = 500; // Pause before new word
     }
 
     setTimeout(typePlaceholder, typeSpeed);
   }
 
-  setTimeout(typePlaceholder, 800);
+  setTimeout(typePlaceholder, 1000);
 
   /* --------------------------------------------------------------------------
-     3. FORM SUBMISSION -> OPEN DASHBOARD
+     4. FORM SUBMISSION -> OPEN DASHBOARD
      -------------------------------------------------------------------------- */
   const promptForm = document.getElementById('prompt-form');
   if (promptForm) {
@@ -157,7 +184,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     4. MOBILE MENU TOGGLE
+     5. MOBILE MENU TOGGLE
      -------------------------------------------------------------------------- */
   const mobileBtn = document.getElementById('nav-mobile-btn');
   const mobileMenu = document.getElementById('imagica-mobile-dropdown');
