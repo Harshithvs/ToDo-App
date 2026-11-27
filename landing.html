@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NOVA AI — AI that turns ideas into action</title>
-  <meta name="description" content="Build, automate, and create faster with intelligent tools designed to work alongside your team.">
+  <title>NexusNova — Solve for the Burdens of Constant Change</title>
+  <meta name="description" content="Enabling seamless intelligence through a unified suite of real-time financial analytics, tactile task workflows, and autonomous execution.">
 
-  <!-- Google Fonts: Inter / Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- FontAwesome & Lucide Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -18,322 +18,434 @@
   <!-- Canvas Confetti CDN -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
 
-  <!-- Landing Stylesheet -->
+  <!-- Main Stylesheet -->
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="nova-theme">
+<body class="fusion-body">
 
-  <!-- Ambient background glow gradients -->
-  <div class="nova-bg-glows">
-    <div class="ambient-glow glow-top-right"></div>
-    <div class="ambient-glow glow-bottom-left"></div>
-    <div class="ambient-glow glow-center-orb"></div>
+  <!-- =========================================================================
+       ATMOSPHERIC MESH AURORA (From Reference Image 1)
+       ========================================================================= -->
+  <div class="aurora-wrapper">
+    <div class="aurora-mesh-gradient"></div>
+    <div class="aurora-glow-violet"></div>
+    <div class="aurora-glow-coral"></div>
   </div>
 
-  <!-- Top Navigation Bar -->
-  <header class="nova-nav-wrap">
-    <nav class="nova-nav">
-      <!-- Brand Logo -->
-      <a href="index.html" class="nova-brand">
-        <svg class="nova-star-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" fill="url(#star-grad)" />
-          <defs>
-            <linearGradient id="star-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-              <stop stop-color="#a7f3d0" />
-              <stop offset="0.5" stop-color="#38bdf8" />
-              <stop offset="1" stop-color="#818cf8" />
-            </linearGradient>
-          </defs>
-        </svg>
-        <span class="nova-brand-text">NOVA AI</span>
+  <!-- =========================================================================
+       FLOATING CAPSULE NAVBAR (From Reference Image 2)
+       ========================================================================= -->
+  <div class="capsule-nav-container">
+    <nav class="capsule-nav">
+      <!-- Brand Logo with Speed Streaks Emblem -->
+      <a href="index.html" class="capsule-brand">
+        <div class="brand-streak-icon">
+          <svg viewBox="0 0 32 32" fill="none" class="streak-svg">
+            <!-- 3 Speed Streaks -->
+            <path d="M7 19L19 7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 23L23 11" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M15 27L27 15" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="capsule-brand-name">NexusNova</span>
       </a>
 
-      <!-- Center Links with Dropdowns -->
-      <div class="nova-links">
-        <div class="nova-dropdown">
-          <button class="nova-link-btn" aria-haspopup="true">
-            <span>Product</span>
-            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
-          </button>
-          <div class="nova-dropdown-menu">
-            <a href="app.html" class="dropdown-item">
-              <i data-lucide="wallet"></i>
-              <div>
-                <strong>Expense Intelligence</strong>
-                <span>Real-time financial analytics</span>
-              </div>
-            </a>
-            <a href="app.html" class="dropdown-item">
-              <i data-lucide="check-square"></i>
-              <div>
-                <strong>TaskFlow Suite</strong>
-                <span>Priorities & goal execution</span>
-              </div>
-            </a>
-            <a href="#capabilities" class="dropdown-item">
-              <i data-lucide="sparkles"></i>
-              <div>
-                <strong>Smart Automation</strong>
-                <span>AI-driven daily productivity</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="nova-dropdown">
-          <button class="nova-link-btn" aria-haspopup="true">
-            <span>Solutions</span>
-            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
-          </button>
-          <div class="nova-dropdown-menu">
-            <a href="app.html" class="dropdown-item">
-              <i data-lucide="building"></i>
-              <div>
-                <strong>For Enterprise</strong>
-                <span>Private local-first workflows</span>
-              </div>
-            </a>
-            <a href="app.html" class="dropdown-item">
-              <i data-lucide="user"></i>
-              <div>
-                <strong>For Creators & Freelancers</strong>
-                <span>Budget & time management</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <div class="nova-dropdown">
-          <button class="nova-link-btn" aria-haspopup="true">
-            <span>Resources</span>
-            <i data-lucide="chevron-down" class="dropdown-chevron"></i>
-          </button>
-          <div class="nova-dropdown-menu">
-            <a href="README.md" class="dropdown-item">
-              <i data-lucide="file-text"></i>
-              <div>
-                <strong>Documentation</strong>
-                <span>Architecture and guides</span>
-              </div>
-            </a>
-            <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer" class="dropdown-item">
-              <i data-lucide="github"></i>
-              <div>
-                <strong>GitHub Repository</strong>
-                <span>Open-source source code</span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-        <a href="#pricing" class="nova-link-btn single-link">Pricing</a>
+      <!-- Center Links -->
+      <div class="capsule-menu">
+        <a href="#orchestration" class="capsule-link">What we do</a>
+        <a href="#execution-layer" class="capsule-link">Where we fit</a>
+        <a href="#protocol" class="capsule-link">Architecture</a>
+        <a href="#insights" class="capsule-link">Insights</a>
       </div>
 
       <!-- Right Action CTA -->
-      <div class="nova-nav-right">
-        <a href="app.html" class="nova-btn-getstarted">
-          <span>Get Started</span>
-          <i data-lucide="arrow-right" class="arrow-icon"></i>
+      <div class="capsule-cta-wrap">
+        <a href="app.html" class="capsule-btn-blue">
+          <span>Launch App</span>
+          <i data-lucide="arrow-up-right" class="btn-arrow-icon"></i>
         </a>
-
-        <!-- Mobile Menu Toggle -->
-        <button class="nova-mobile-btn" id="nova-mobile-toggle" aria-label="Toggle Navigation">
-          <i data-lucide="menu"></i>
-        </button>
       </div>
+
+      <!-- Mobile Hamburger -->
+      <button class="capsule-mobile-toggle" id="capsule-toggle" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
     </nav>
 
     <!-- Mobile Dropdown -->
-    <div class="nova-mobile-dropdown" id="nova-mobile-menu">
-      <a href="app.html" class="m-link">Product & Dashboard</a>
-      <a href="#capabilities" class="m-link">AI Capabilities</a>
-      <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer" class="m-link">GitHub Source</a>
-      <a href="app.html" class="nova-btn-mint m-cta">Launch Application →</a>
-    </div>
-  </header>
-
-  <!-- Main Hero Section -->
-  <main class="nova-hero-container">
-    <div class="nova-hero-grid">
-      <!-- Left Column: Copy & Actions -->
-      <div class="nova-hero-left">
-        <!-- Tagline Pill -->
-        <div class="nova-tag-pill">
-          <span class="pulsing-green-dot"></span>
-          <span class="tag-pill-text">THE NEXT GENERATION AI PLATFORM</span>
-        </div>
-
-        <!-- Headline -->
-        <h1 class="nova-hero-heading">
-          AI that turns<br>
-          ideas into action.
-        </h1>
-
-        <!-- Subtitle -->
-        <p class="nova-hero-desc">
-          Build, automate, and create faster with intelligent tools designed to work alongside your team.
-        </p>
-
-        <!-- CTA Buttons -->
-        <div class="nova-cta-group">
-          <a href="app.html" class="nova-btn-mint">
-            <span>Start Creating</span>
-          </a>
-          <a href="app.html" class="nova-btn-outline">
-            <span>Explore Platform</span>
-            <i data-lucide="arrow-right" class="arrow-icon"></i>
-          </a>
-        </div>
-      </div>
-
-      <!-- Right Column: Interactive 3D Holographic Orb & Orbitals -->
-      <div class="nova-hero-right" id="interactive-scene">
-        <div class="scene-parallax-container" id="parallax-target">
-          
-          <!-- Ground perspective radial grid -->
-          <div class="perspective-ground-grid"></div>
-
-          <!-- Elliptical Glowing Orbital Rings -->
-          <div class="orbital-ring ring-primary">
-            <span class="orbit-sparkle spark-1"></span>
-            <span class="orbit-sparkle spark-2"></span>
-          </div>
-          <div class="orbital-ring ring-secondary">
-            <span class="orbit-sparkle spark-3"></span>
-          </div>
-
-          <!-- Central Iridescent Glass Sphere -->
-          <div class="central-sphere-wrapper">
-            <div class="central-sphere" id="glowing-sphere">
-              <div class="sphere-inner-glow"></div>
-              <div class="sphere-specular-highlight"></div>
-              <div class="sphere-surface-iridescence"></div>
-            </div>
-            <!-- Ground shadow / ambient reflection -->
-            <div class="sphere-ground-glow"></div>
-          </div>
-
-          <!-- Floating Interactive Glass Cards -->
-          <!-- Card 1: Top-Left Sparkle -->
-          <div class="floating-glass-card card-top-left" data-title="Creative Generation" data-desc="Instant AI synthesis">
-            <div class="glass-icon-box">
-              <svg class="card-svg" viewBox="0 0 24 24" fill="none">
-                <path d="M12 3L13.8 8.4L20 10.2L13.8 12L12 17.4L10.2 12L4 10.2L10.2 8.4L12 3Z" fill="#a7f3d0" />
-              </svg>
-            </div>
-          </div>
-
-          <!-- Card 2: Top-Right Workflow / Hierarchy -->
-          <div class="floating-glass-card card-top-right" data-title="AI Workflows" data-desc="Automated execution pipelines">
-            <div class="glass-icon-box">
-              <i data-lucide="git-branch" class="card-lucide text-cyan"></i>
-            </div>
-          </div>
-
-          <!-- Card 3: Bottom-Left Smart Analytics -->
-          <div class="floating-glass-card card-bottom-left" data-title="Smart Analytics" data-desc="Real-time financial intelligence">
-            <div class="glass-icon-box">
-              <i data-lucide="bar-chart-2" class="card-lucide text-emerald"></i>
-            </div>
-          </div>
-
-          <!-- Card 4: Bottom-Right Sparkle -->
-          <div class="floating-glass-card card-bottom-right" data-title="Intelligent Automation" data-desc="Eliminate busywork">
-            <div class="glass-icon-box">
-              <svg class="card-svg" viewBox="0 0 24 24" fill="none">
-                <path d="M12 4L13.5 8.5L18 10L13.5 11.5L12 16L10.5 11.5L6 10L10.5 8.5L12 4Z" fill="#38bdf8" />
-              </svg>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-
-    <!-- Bottom Section: Powerful AI Capabilities -->
-    <section class="nova-capabilities-section" id="capabilities">
-      <!-- Section Label -->
-      <div class="capabilities-label">
-        <span class="dash-line">—</span>
-        <span class="label-text">POWERFUL AI CAPABILITIES</span>
-      </div>
-
-      <!-- 4 Cards Grid -->
-      <div class="capabilities-grid">
-        <!-- Capability 1 -->
-        <a href="app.html" class="capability-card" id="cap-card-1">
-          <div class="capability-icon-box icon-lightning">
-            <i data-lucide="zap"></i>
-          </div>
-          <h3 class="capability-title">Intelligent Automation</h3>
-          <p class="capability-desc">Eliminate repetitive work and let AI handle the busy stuff.</p>
-          <div class="card-arrow-hover">
-            <span>Launch Tool</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
-
-        <!-- Capability 2 -->
-        <a href="app.html" class="capability-card" id="cap-card-2">
-          <div class="capability-icon-box icon-workflow">
-            <i data-lucide="git-merge"></i>
-          </div>
-          <h3 class="capability-title">AI Workflows</h3>
-          <p class="capability-desc">Connect your tools and processes for seamless collaboration.</p>
-          <div class="card-arrow-hover">
-            <span>Explore Workflows</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
-
-        <!-- Capability 3 -->
-        <a href="app.html" class="capability-card" id="cap-card-3">
-          <div class="capability-icon-box icon-analytics">
-            <i data-lucide="bar-chart-3"></i>
-          </div>
-          <h3 class="capability-title">Smart Analytics</h3>
-          <p class="capability-desc">Turn your data into clear insights and better decisions.</p>
-          <div class="card-arrow-hover">
-            <span>View Analytics</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
-
-        <!-- Capability 4 -->
-        <a href="app.html" class="capability-card" id="cap-card-4">
-          <div class="capability-icon-box icon-creative">
-            <svg class="creative-star-svg" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z" />
-            </svg>
-          </div>
-          <h3 class="capability-title">Creative Generation</h3>
-          <p class="capability-desc">Go from idea to visuals, copy and more — in seconds.</p>
-          <div class="card-arrow-hover">
-            <span>Try Creative AI</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
-      </div>
-    </section>
-  </main>
-
-  <!-- Interactive Modal / Tooltip Drawer -->
-  <div class="nova-interactive-modal" id="nova-modal">
-    <div class="modal-backdrop" id="modal-backdrop"></div>
-    <div class="modal-card">
-      <div class="modal-header">
-        <span class="modal-badge">INTERACTIVE MODULE</span>
-        <button class="modal-close-btn" id="modal-close">&times;</button>
-      </div>
-      <h3 id="modal-title">Intelligent Automation</h3>
-      <p id="modal-desc">Eliminate repetitive tasks and streamline workflows.</p>
-      <div class="modal-actions">
-        <a href="app.html" class="nova-btn-mint" id="modal-launch-btn">Launch in Dashboard →</a>
-      </div>
+    <div class="capsule-mobile-menu" id="capsule-dropdown">
+      <a href="#orchestration" class="mob-item">What we do</a>
+      <a href="#execution-layer" class="mob-item">Where we fit</a>
+      <a href="#protocol" class="mob-item">Architecture</a>
+      <a href="app.html" class="mob-item mob-cta">Launch Application →</a>
     </div>
   </div>
 
-  <!-- Scripts -->
+  <main>
+    <!-- =========================================================================
+         HERO SECTION: FUSION OF BOTH DESIGNS
+         ========================================================================= -->
+    <section class="fusion-hero-section" id="orchestration">
+      
+      <!-- Central Graphic: Luminous Fan Rays Wings + Glowing Diamond (Image 2 + 1) -->
+      <div class="hero-center-graphic">
+        <!-- Diamond Wireframe Frame -->
+        <div class="hero-diamond-frame">
+          <div class="diamond-streak-emblem">
+            <svg viewBox="0 0 100 100" fill="none" class="comet-svg">
+              <path d="M20 62L68 14" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+              <path d="M32 76L80 28" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" />
+              <path d="M44 90L92 42" stroke="#a855f7" stroke-width="7" stroke-linecap="round" />
+            </svg>
+          </div>
+        </div>
+
+        <!-- Fanned Pleated Luminous Wings Ray Canopy (From Image 2) -->
+        <div class="fanned-rays-canopy">
+          <div class="fan-ray ray-1"></div>
+          <div class="fan-ray ray-2"></div>
+          <div class="fan-ray ray-3"></div>
+          <div class="fan-ray ray-4"></div>
+          <div class="fan-ray ray-5"></div>
+          <div class="fan-ray ray-6"></div>
+          <div class="fan-ray ray-7"></div>
+          <div class="fan-ray ray-8"></div>
+          <div class="fan-ray ray-9"></div>
+          <div class="fan-ray ray-10"></div>
+          <div class="fan-ray ray-11"></div>
+        </div>
+      </div>
+
+      <div class="container hero-content-row">
+        <!-- Hero Text Left -->
+        <div class="hero-text-block">
+          <!-- Tag Eyebrow -->
+          <div class="hero-eyebrow-tag">
+            <span class="eyebrow-dot"></span>
+            <span class="eyebrow-text">Critical Intelligence & Productivity Orchestration</span>
+          </div>
+
+          <!-- Headline -->
+          <h1 class="hero-main-title">
+            Solve for the burdens of<br>
+            navigating constant change
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="hero-main-desc">
+            Enabling seamless clarity through an integrated suite of real-time financial intelligence, tactile task workflows, and autonomous execution. Your bridge-builder from intent to reality.
+          </p>
+
+          <!-- Dual Pill Buttons -->
+          <div class="hero-actions-cluster">
+            <a href="app.html" class="btn-hero-primary">
+              <span>Launch App</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+            <a href="#execution-layer" class="btn-hero-secondary">
+              <span>Explore Platform</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hero Right: Discovery Index Links (From Image 1) -->
+        <div class="hero-discovery-card">
+          <div class="disc-label">/// DISCOVER NEXUSNOVA</div>
+          <a href="app.html" class="disc-link-row">
+            <span>FINANCIAL INTELLIGENCE SUITE</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="app.html" class="disc-link-row">
+            <span>TASKFLOW EXECUTION ENGINE</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="#protocol" class="disc-link-row">
+            <span>AIR-GAPPED LOCAL ARCHITECTURE</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+          <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer" class="disc-link-row">
+            <span>OPEN-SOURCE REPOSITORY</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+
+      <!-- =======================================================================
+           TRUSTED BY INDUSTRY BRANDS TICKER (From Reference Image 1)
+           ======================================================================= -->
+      <div class="container brands-section">
+        <p class="brands-caption">Trusted by high-performance teams and builders worldwide</p>
+        <div class="brands-row">
+          <span class="brand-item">ARBITRUM</span>
+          <span class="brand-item">AVALANCHE</span>
+          <span class="brand-item">COINBASE</span>
+          <span class="brand-item">FORBES</span>
+          <span class="brand-item">OPTIMISM</span>
+          <span class="brand-item">SOLANA</span>
+        </div>
+      </div>
+
+      <!-- =======================================================================
+           BOLD METRICS COUNTER BAR (From Reference Image 1)
+           ======================================================================= -->
+      <div class="container metrics-row">
+        <div class="metric-col">
+          <div class="big-metric-num">100%</div>
+          <div class="metric-caption">AIR-GAPPED CLIENT-SIDE STORAGE</div>
+        </div>
+        <div class="metric-col">
+          <div class="big-metric-num">0ms</div>
+          <div class="metric-caption">INSTANT ZERO-LATENCY SYNC</div>
+        </div>
+        <div class="metric-col">
+          <div class="big-metric-num">2-in-1</div>
+          <div class="metric-caption">FINANCE & TASK ORCHESTRATION</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 2: WHERE WE FIT (From Reference Image 2)
+         With 4 Sleek Vertical Glass Cards over Magnetic Wave Lines
+         ========================================================================= -->
+    <section class="where-we-fit-section" id="execution-layer">
+      <div class="container">
+        
+        <!-- Section Eyebrow Pill -->
+        <div class="fit-eyebrow">
+          <i data-lucide="sparkles" class="fit-icon"></i>
+          <span>Where we fit</span>
+        </div>
+
+        <!-- Section Title -->
+        <h2 class="fit-title">
+          We are the execution layer<br>
+          <span class="gradient-purple-blue">your teams dream about.</span>
+        </h2>
+
+        <!-- Cards Container with Wave Ribbon Backdrop -->
+        <div class="cards-and-wireframe-wrapper">
+          <!-- Flowing Kinetic Wireframe Lines (From Image 2) -->
+          <div class="wireframe-waves-bg">
+            <svg viewBox="0 0 1200 300" preserveAspectRatio="none" class="waves-svg">
+              <path class="wave-line line-1" d="M0,150 C300,50 600,250 1200,150" fill="none" stroke="url(#wave-grad-1)" stroke-width="1.8" />
+              <path class="wave-line line-2" d="M0,170 C400,260 800,40 1200,170" fill="none" stroke="url(#wave-grad-2)" stroke-width="1.5" />
+              <path class="wave-line line-3" d="M0,130 C350,30 850,270 1200,130" fill="none" stroke="url(#wave-grad-1)" stroke-width="1.2" />
+              <path class="wave-line line-4" d="M0,190 C500,280 700,20 1200,190" fill="none" stroke="url(#wave-grad-2)" stroke-width="1.2" />
+              <defs>
+                <linearGradient id="wave-grad-1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.2" />
+                  <stop offset="50%" stop-color="#a855f7" stop-opacity="0.8" />
+                  <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.3" />
+                </linearGradient>
+                <linearGradient id="wave-grad-2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ec4899" stop-opacity="0.3" />
+                  <stop offset="50%" stop-color="#6366f1" stop-opacity="0.7" />
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.3" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- 4 Vertical Glass Cards (Exact match to Image 2) -->
+          <div class="four-cards-grid">
+            
+            <!-- Card 1: Pre-Construction / Pre-Planning -->
+            <div class="vertical-glass-card" id="card-fit-1">
+              <div class="card-top-status">
+                <span class="status-circle circle-white"></span>
+                <span class="status-name">Pre-Planning</span>
+              </div>
+              <h3 class="card-bold-hook">
+                Offload constantly changing details to free-up capacity
+              </h3>
+              <p class="card-footer-sub">
+                We own change management & mental bandwidth.
+              </p>
+            </div>
+
+            <!-- Card 2: Active Construction / Execution (FEATURED GLOWING CARD) -->
+            <div class="vertical-glass-card featured-glow-card" id="card-fit-2">
+              <div class="card-top-status">
+                <span class="status-circle circle-purple"></span>
+                <span class="status-name">Active Execution</span>
+              </div>
+              <h3 class="card-bold-hook">
+                Trade costly disruptions for reliable progress
+              </h3>
+              <p class="card-footer-sub">
+                We own dependency connectedness & live budget pacing.
+              </p>
+              <a href="app.html" class="btn-card-action">
+                <span>See what we do</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+            </div>
+
+            <!-- Card 3: Operations -->
+            <div class="vertical-glass-card" id="card-fit-3">
+              <div class="card-top-status">
+                <span class="status-circle circle-purple"></span>
+                <span class="status-name">Real-Time Operations</span>
+              </div>
+              <h3 class="card-bold-hook">
+                Go from chasing things down to having it served up
+              </h3>
+              <p class="card-footer-sub">
+                We own resolution completeness & automated records.
+              </p>
+            </div>
+
+            <!-- Card 4: Retrofit / Scale -->
+            <div class="vertical-glass-card" id="card-fit-4">
+              <div class="card-top-status">
+                <span class="status-circle circle-purple"></span>
+                <span class="status-name">Scale & Retrofit</span>
+              </div>
+              <h3 class="card-bold-hook">
+                Turn what is overly complicated into simply actionable
+              </h3>
+              <p class="card-footer-sub">
+                We own continuity, exports & future progression.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         SECTION 3: PIONEERING ARCHITECTURE & PROTOCOL DIAGRAM (From Reference Image 1)
+         ========================================================================= -->
+    <section class="protocol-section" id="protocol">
+      <div class="container">
+        
+        <div class="proto-header">
+          <h2 class="proto-title">
+            Pioneering the Next Wave of<br>
+            <span class="highlight-purple-text">Unified Intelligence</span>
+          </h2>
+          <p class="proto-desc">
+            A zero-knowledge, client-side orchestration framework that keeps you in command without giving up your private records.
+          </p>
+        </div>
+
+        <!-- Interactive Protocol Circuit Diagram (From Image 1) -->
+        <div class="protocol-interactive-frame">
+          <div class="protocol-info-box">
+            <div class="proto-badge">
+              <i data-lucide="shield-check" class="proto-icon"></i>
+              <span>Nexus Identity Protocol</span>
+            </div>
+            <p class="proto-subtext">
+              A private, client-side intelligence infrastructure. Powered by local storage zero-leakage architecture, you hold total sovereignty over your verified data.
+            </p>
+            <div class="proto-metric">
+              <strong>100%</strong> Offline Cryptographic Integrity
+            </div>
+          </div>
+
+          <!-- Circuit Diagram Grid (HOLDER -> PROTOCOL -> PROOF -> DEFI / APP) -->
+          <div class="circuit-wireframe-display">
+            <div class="circuit-node node-holder">
+              <div class="diamond-node-box">
+                <span class="inner-dot"></span>
+              </div>
+              <span class="node-label">HOLDER</span>
+            </div>
+
+            <div class="circuit-connector-line">
+              <span class="data-pulse-dot dot-1"></span>
+            </div>
+
+            <div class="circuit-node node-protocol">
+              <div class="circular-node-box">
+                <i data-lucide="cpu" class="node-icon"></i>
+              </div>
+              <span class="node-label">PROTOCOL</span>
+            </div>
+
+            <div class="circuit-connector-line">
+              <span class="data-pulse-dot dot-2"></span>
+            </div>
+
+            <div class="circuit-node node-proof">
+              <div class="diamond-node-box highlighted">
+                <span class="inner-bar"></span>
+              </div>
+              <span class="node-label">PROOF ENGINE</span>
+              <span class="sub-pill">VERIFIED PROOF</span>
+            </div>
+
+            <div class="circuit-connector-line line-branched">
+              <span class="data-pulse-dot dot-3"></span>
+            </div>
+
+            <div class="circuit-node node-app">
+              <div class="circular-node-box app-active">
+                <i data-lucide="zap" class="node-icon text-amber"></i>
+              </div>
+              <span class="node-label">EXECUTION APP</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         CALL TO ACTION BANNER (Direct Launch into app.html)
+         ========================================================================= -->
+    <section class="fusion-cta-section">
+      <div class="container">
+        <div class="fusion-cta-box">
+          <div class="cta-inner-text">
+            <h2 class="cta-heading">Ready to transform your productivity?</h2>
+            <p class="cta-sub">Launch your private intelligence dashboard right now. Zero setup required.</p>
+          </div>
+          <div class="cta-button-side">
+            <a href="app.html" class="btn-cta-launch">
+              <span>Open NexusNova App</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="fusion-footer">
+    <div class="container footer-content-row">
+      <div class="footer-left-brand">
+        <div class="brand-streak-icon small">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M7 19L19 7" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M11 23L23 11" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M15 27L27 15" stroke="#a855f7" stroke-width="2.5" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="footer-brand-title">NexusNova</span>
+      </div>
+
+      <div class="footer-right-links">
+        <a href="app.html">Launch Application</a>
+        <a href="#orchestration">What we do</a>
+        <a href="#execution-layer">Where we fit</a>
+        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+    <div class="container footer-copy">
+      <p>© 2026 NexusNova. All rights reserved. Orchestrating productivity with privacy-first architecture.</p>
+    </div>
+  </footer>
+
+  <!-- Interactive JavaScript -->
   <script src="landing.js"></script>
 </body>
 </html>
