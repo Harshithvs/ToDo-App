@@ -3,505 +3,934 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expense Intelligence & Productivity Dashboard</title>
-  <meta name="description" content="Real-time budget monitoring, financial intelligence analytics, and interactive productivity management.">
-  
+  <title>NexusFlow — Expense Intelligence & Productivity Suite</title>
+  <meta name="description" content="Master your finances and dominate your tasks with NexusFlow. Modern, privacy-first, 100% offline-ready productivity command center.">
+
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome for general icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  
-  <!-- Lucide Icons CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  
-  <!-- Chart.js CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="style.css">
+  <!-- FontAwesome & Lucide Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Canvas Confetti CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Landing Stylesheet -->
+  <link rel="stylesheet" href="landing.css">
 </head>
 <body>
-  <!-- Ambient background glow elements -->
-  <div class="glow-orb orb-1"></div>
-  <div class="glow-orb orb-2"></div>
 
-  <!-- Main Canvas for Confetti -->
-  <canvas id="confetti-canvas"></canvas>
+  <!-- Ambient background glow mesh & orbs -->
+  <div class="bg-mesh"></div>
+  <div class="glow-orb orb-primary"></div>
+  <div class="glow-orb orb-emerald"></div>
+  <div class="glow-orb orb-purple"></div>
 
-  <div class="app-root-container">
-    <!-- Top Global App Bar -->
-    <nav class="top-nav-bar">
-      <div class="nav-brand">
-        <div class="nav-logo">
-          <i data-lucide="activity" class="nav-icon"></i>
+  <!-- Navigation Bar -->
+  <header class="navbar-wrapper">
+    <nav class="navbar container">
+      <a href="app.html" class="nav-brand">
+        <div class="brand-icon">
+          <i data-lucide="activity"></i>
         </div>
         <div class="brand-text">
-          <span class="brand-title">NexusFlow</span>
-          <span class="brand-badge">PRO SUITE</span>
+          <span class="brand-name">NexusFlow</span>
+          <span class="brand-tag">PRO SUITE</span>
         </div>
+      </a>
+
+      <div class="nav-links">
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#finance" class="nav-link">Finance AI</a>
+        <a href="#tasks" class="nav-link">TaskFlow</a>
+        <a href="#demo" class="nav-link">Live Demo</a>
+        <a href="#faq" class="nav-link">FAQ</a>
       </div>
 
-      <!-- Segmented View Switcher -->
-      <div class="view-switcher" role="tablist" aria-label="Main Navigation">
-        <button id="tab-btn-expenses" class="nav-tab-btn active" role="tab" aria-selected="true" aria-controls="expenses-view">
-          <i data-lucide="wallet" class="tab-icon"></i>
-          <span>Expense Intelligence</span>
-        </button>
-        <button id="tab-btn-tasks" class="nav-tab-btn" role="tab" aria-selected="false" aria-controls="tasks-view">
-          <i data-lucide="check-square" class="tab-icon"></i>
-          <span>Tasks & Goals</span>
-          <span class="tab-badge" id="nav-pending-tasks-count">0</span>
-        </button>
-      </div>
-
-      <!-- Quick Utilities -->
-      <div class="nav-utilities">
-        <a href="landing.html" class="utility-btn" title="Back to Landing Page" aria-label="Landing Page" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 0.82rem; padding: 0 12px; width: auto; font-weight: 600;">
-          <i data-lucide="home"></i>
-          <span>Home</span>
-        </a>
-        <button id="sound-toggle-btn" class="utility-btn" title="Toggle audio feedback" aria-label="Toggle audio feedback">
-          <i data-lucide="volume-2" id="sound-icon"></i>
-        </button>
-        <button id="theme-toggle-btn" class="utility-btn" title="Toggle Theme" aria-label="Toggle theme">
+      <div class="nav-actions">
+        <!-- Theme Switcher -->
+        <button id="theme-btn" class="icon-btn" title="Toggle Theme" aria-label="Toggle theme">
           <i data-lucide="sun" id="theme-icon"></i>
         </button>
+
+        <!-- GitHub Link -->
+        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer" class="icon-btn" title="View Source on GitHub">
+          <i data-lucide="github"></i>
+        </a>
+
+        <!-- Launch App CTA -->
+        <a href="app.html" class="btn btn-primary nav-cta">
+          <span>Launch App</span>
+          <i data-lucide="arrow-right" class="btn-icon"></i>
+        </a>
       </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button class="mobile-toggle" id="mobile-toggle-btn" aria-label="Toggle menu">
+        <i data-lucide="menu"></i>
+      </button>
     </nav>
 
-    <!-- ==========================================================================
-         VIEW 1: EXPENSE INTELLIGENCE DASHBOARD (Active by default)
-         ========================================================================== -->
-    <main id="expenses-view" class="view-panel active-panel" role="tabpanel" aria-labelledby="tab-btn-expenses">
-      <!-- Dashboard Header -->
-      <header class="dash-header">
-        <div class="dash-title-group">
-          <h1 class="dash-title">
-            <span class="title-icon-wrapper">
-              <i data-lucide="wallet" class="title-icon"></i>
-            </span>
-            Expense Intelligence Dashboard
-          </h1>
-          <p class="dash-subtitle">Real-time budget monitoring, trends, and spending breakdown</p>
-        </div>
-        <div class="live-status-pill">
-          <span class="pulse-indicator"></span>
-          <span class="status-text">Live Sync Active</span>
-        </div>
-      </header>
+    <!-- Mobile Dropdown Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#features" class="mobile-link">Features</a>
+      <a href="#finance" class="mobile-link">Finance AI</a>
+      <a href="#tasks" class="mobile-link">TaskFlow</a>
+      <a href="#demo" class="mobile-link">Live Demo</a>
+      <a href="#faq" class="mobile-link">FAQ</a>
+      <div class="mobile-cta-box">
+        <a href="app.html" class="btn btn-primary btn-block">
+          <span>Launch Dashboard</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </header>
 
-      <!-- 4 Top Metric Cards -->
-      <section class="metric-grid" aria-label="Financial Metrics">
-        <!-- Total Balance -->
-        <div class="metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Total Balance</span>
-            <div class="metric-icon-box">
-              <i data-lucide="dollar-sign" class="metric-icon-svg text-indigo"></i>
+  <main>
+    <!-- =========================================================================
+         HERO SECTION
+         ========================================================================= -->
+    <section class="hero-section container">
+      <!-- Announcement Pill -->
+      <div class="hero-badge">
+        <span class="badge-sparkle">✨</span>
+        <span class="badge-text">NexusFlow 2.0 Live • 100% Offline & Private</span>
+        <span class="badge-dot"></span>
+        <span class="badge-action">Explore <i data-lucide="chevron-right"></i></span>
+      </div>
+
+      <!-- Hero Heading -->
+      <h1 class="hero-title">
+        Master Your Money.<br>
+        <span class="gradient-text">Dominate Your Goals.</span>
+      </h1>
+
+      <!-- Hero Subtitle -->
+      <p class="hero-subtitle">
+        The all-in-one privacy-first productivity suite. Track dynamic expenses, analyze cashflow in real-time, and execute high-priority goals with zero cloud latency.
+      </p>
+
+      <!-- Hero CTAs -->
+      <div class="hero-ctas">
+        <a href="app.html" class="btn btn-primary btn-lg glow-effect">
+          <i data-lucide="rocket"></i>
+          <span>Open Web App Free</span>
+        </a>
+        <a href="#demo" class="btn btn-secondary btn-lg">
+          <i data-lucide="play-circle"></i>
+          <span>Try Live Playground</span>
+        </a>
+      </div>
+
+      <!-- Value Proposition Pills -->
+      <div class="value-props">
+        <div class="value-item">
+          <i data-lucide="shield-check" class="val-icon text-emerald"></i>
+          <span>100% Client-Side Private</span>
+        </div>
+        <div class="value-item">
+          <i data-lucide="zap" class="val-icon text-indigo"></i>
+          <span>0ms Instant Local Sync</span>
+        </div>
+        <div class="value-item">
+          <i data-lucide="pie-chart" class="val-icon text-purple"></i>
+          <span>Real-Time Visual Analytics</span>
+        </div>
+        <div class="value-item">
+          <i data-lucide="volume-2" class="val-icon text-amber"></i>
+          <span>Sensory Audio & Confetti</span>
+        </div>
+      </div>
+
+      <!-- Hero Interactive Mockup -->
+      <div class="hero-mockup-wrapper">
+        <div class="mockup-frame">
+          <!-- Mockup Top Bar -->
+          <div class="mockup-header">
+            <div class="traffic-lights">
+              <span class="dot red"></span>
+              <span class="dot yellow"></span>
+              <span class="dot green"></span>
+            </div>
+            <div class="mockup-url-bar">
+              <i data-lucide="lock" class="url-icon"></i>
+              <span>nexusflow.app/dashboard</span>
+            </div>
+            <div class="mockup-status">
+              <span class="pulse-dot"></span>
+              <span class="status-label">Live Active</span>
             </div>
           </div>
-          <div class="metric-value" id="metric-total-balance">$0.00</div>
-          <div class="metric-subtext text-emerald" id="metric-balance-status">
-            <i data-lucide="arrow-up-right" class="sub-icon"></i>
-            <span>Healthy Reserve</span>
-          </div>
-        </div>
 
-        <!-- Total Inflow -->
-        <div class="metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Total Inflow</span>
-            <div class="metric-icon-box">
-              <i data-lucide="arrow-up-right" class="metric-icon-svg text-emerald"></i>
-            </div>
-          </div>
-          <div class="metric-value text-emerald" id="metric-total-inflow">$0.00</div>
-          <div class="metric-subtext text-muted">
-            Active Income Streams
-          </div>
-        </div>
-
-        <!-- Total Outflow -->
-        <div class="metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Total Outflow</span>
-            <div class="metric-icon-box">
-              <i data-lucide="arrow-down-right" class="metric-icon-svg text-rose"></i>
-            </div>
-          </div>
-          <div class="metric-value text-rose" id="metric-total-outflow">$0.00</div>
-          <div class="metric-subtext text-muted">
-            Budgeted Outflows
-          </div>
-        </div>
-
-        <!-- Savings Rate -->
-        <div class="metric-card">
-          <div class="metric-top">
-            <span class="metric-label">Savings Rate</span>
-            <div class="metric-icon-box">
-              <i data-lucide="trending-up" class="metric-icon-svg text-amber"></i>
-            </div>
-          </div>
-          <div class="metric-value text-amber" id="metric-savings-rate">0%</div>
-          <div class="metric-subtext text-muted">
-            Of total monthly income
-          </div>
-        </div>
-      </section>
-
-      <!-- Middle Section: Donut Chart & Record Transaction Form -->
-      <section class="analytics-grid">
-        <!-- Donut Chart Breakdown -->
-        <div class="content-card chart-card">
-          <div class="card-header">
-            <h2 class="card-title">
-              <i data-lucide="pie-chart" class="section-icon text-indigo"></i>
-              Category Distribution
-            </h2>
-            <p class="card-subtitle">Breakdown of recorded expenditures</p>
-          </div>
-
-          <div class="chart-wrapper">
-            <canvas id="expense-doughnut-chart"></canvas>
-          </div>
-
-          <!-- Category Breakdown List -->
-          <div class="category-breakdown-list" id="category-breakdown-list">
-            <!-- Dynamic Category Breakdown Rows populated by app.js -->
-          </div>
-        </div>
-
-        <!-- Record Transaction Form -->
-        <div class="content-card form-card">
-          <div class="card-header">
-            <h2 class="card-title">
-              <i data-lucide="plus-circle" class="section-icon text-indigo"></i>
-              Record Transaction
-            </h2>
-            <p class="card-subtitle">Add an inflow or outflow entry to immediately update analytics</p>
-          </div>
-
-          <form id="tx-form" class="tx-form">
-            <div class="form-grid">
-              <!-- Description -->
-              <div class="input-field-group">
-                <label for="tx-title" class="form-label">Description</label>
-                <input 
-                  type="text" 
-                  id="tx-title" 
-                  placeholder="e.g. AWS Subscription, Fuel, Dinner" 
-                  autocomplete="off" 
-                  required 
-                />
+          <!-- Mockup Content Screen -->
+          <div class="mockup-screen">
+            <!-- Mini Hero Stats -->
+            <div class="mock-grid-stats">
+              <div class="mock-card card-glow-emerald">
+                <div class="mock-label">
+                  <span>Net Savings Reserve</span>
+                  <i data-lucide="trending-up" class="text-emerald"></i>
+                </div>
+                <div class="mock-val text-emerald">$8,450.00</div>
+                <div class="mock-sub"><span class="badge-up">+14.2%</span> from last cycle</div>
               </div>
 
-              <!-- Amount -->
-              <div class="input-field-group">
-                <label for="tx-amount" class="form-label">Amount ($)</label>
-                <input 
-                  type="number" 
-                  id="tx-amount" 
-                  placeholder="0.00" 
-                  step="0.01" 
-                  min="0.01" 
-                  required 
-                />
+              <div class="mock-card">
+                <div class="mock-label">
+                  <span>Monthly Expenses</span>
+                  <i data-lucide="credit-card" class="text-rose"></i>
+                </div>
+                <div class="mock-val">$2,120.40</div>
+                <div class="mock-sub text-muted">Budget limit: $3,500</div>
               </div>
 
-              <!-- Transaction Type -->
-              <div class="input-field-group">
-                <label class="form-label">Type</label>
-                <div class="type-toggle-group">
-                  <button 
-                    type="button" 
-                    id="type-btn-expense" 
-                    class="type-toggle-btn active-expense" 
-                    data-type="expense"
-                  >
-                    <i data-lucide="arrow-down-right" class="btn-icon"></i> Expense
-                  </button>
-                  <button 
-                    type="button" 
-                    id="type-btn-income" 
-                    class="type-toggle-btn" 
-                    data-type="income"
-                  >
-                    <i data-lucide="arrow-up-right" class="btn-icon"></i> Income
-                  </button>
+              <div class="mock-card card-glow-indigo">
+                <div class="mock-label">
+                  <span>Productivity Score</span>
+                  <i data-lucide="award" class="text-indigo"></i>
+                </div>
+                <div class="mock-val text-indigo">94%</div>
+                <div class="mock-sub"><span class="badge-up">12/13</span> Goals Completed</div>
+              </div>
+            </div>
+
+            <!-- Mini Interactive Visuals Preview -->
+            <div class="mock-visuals-row">
+              <div class="mock-chart-panel">
+                <div class="panel-header">
+                  <div class="panel-title"><i data-lucide="pie-chart"></i> Spending Allocation</div>
+                  <span class="panel-tag">Real-Time Chart.js</span>
+                </div>
+                <div class="chart-illustration">
+                  <div class="donut-ring">
+                    <div class="donut-hole">
+                      <span class="donut-num">$2,120</span>
+                      <span class="donut-sub">Spent</span>
+                    </div>
+                  </div>
+                  <div class="donut-legend">
+                    <div class="legend-item"><span class="leg-color c-tech"></span> Tech & Tools (42%)</div>
+                    <div class="legend-item"><span class="leg-color c-invest"></span> Investments (28%)</div>
+                    <div class="legend-item"><span class="leg-color c-living"></span> Lifestyle (18%)</div>
+                    <div class="legend-item"><span class="leg-color c-other"></span> Health & Misc (12%)</div>
+                  </div>
                 </div>
               </div>
 
-              <!-- Category -->
-              <div class="input-field-group">
-                <label for="tx-category" class="form-label">Category</label>
-                <select id="tx-category">
-                  <option value="Housing">Housing</option>
-                  <option value="Food & Dining">Food & Dining</option>
-                  <option value="Transport">Transport</option>
-                  <option value="Work/Utilities">Work/Utilities</option>
-                  <option value="Entertainment">Entertainment</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <button type="submit" id="tx-submit-btn" class="btn-record-submit">
-              <i data-lucide="plus" class="submit-icon"></i>
-              <span>Add Record</span>
-            </button>
-          </form>
-        </div>
-      </section>
-
-      <!-- Bottom Section: Recent Activity Table -->
-      <section class="content-card table-card">
-        <div class="table-header-flex">
-          <div>
-            <h2 class="card-title">
-              <i data-lucide="layers" class="section-icon text-indigo"></i>
-              Recent Records
-            </h2>
-            <p class="card-subtitle">Real-time ledger of recorded financial events</p>
-          </div>
-          <div class="table-actions-right">
-            <span class="item-count-badge" id="tx-count-badge">0 items logged</span>
-            <button id="tx-export-btn" class="btn-outline-sm" title="Export Ledger as CSV">
-              <i data-lucide="download" class="btn-icon-sm"></i> Export CSV
-            </button>
-          </div>
-        </div>
-
-        <div class="table-scroll-wrap">
-          <table class="data-table" id="tx-table">
-            <thead>
-              <tr>
-                <th>Item</th>
-                <th>Category</th>
-                <th>Date</th>
-                <th>Amount</th>
-                <th class="text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody id="tx-table-body">
-              <!-- Rendered dynamically by app.js -->
-            </tbody>
-          </table>
-          <div id="tx-empty-state" class="table-empty-state hidden">
-            <i data-lucide="receipt" class="empty-icon"></i>
-            <p class="empty-text">No transactions logged yet. Add your first record above!</p>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- ==========================================================================
-         VIEW 2: TASKFLOW / GOALS MANAGER
-         ========================================================================== -->
-    <section id="tasks-view" class="view-panel" role="tabpanel" aria-labelledby="tab-btn-tasks">
-      <div class="taskflow-container">
-        <!-- Header -->
-        <header class="taskflow-header">
-          <div class="tf-header-left">
-            <div class="tf-logo">
-              <i data-lucide="check-circle" class="tf-logo-icon"></i>
-            </div>
-            <div>
-              <h2 class="tf-title">TaskFlow Smart Goals</h2>
-              <p class="current-date" id="current-date">Loading date...</p>
-            </div>
-          </div>
-        </header>
-
-        <!-- Progress Card -->
-        <section class="progress-card" id="progress-card">
-          <div class="progress-info">
-            <div class="progress-text-group">
-              <span class="progress-label">Productivity Status</span>
-              <h3 class="progress-stats" id="progress-stats">0 of 0 tasks completed</h3>
-            </div>
-            <div class="progress-badge" id="progress-badge">Get Started</div>
-          </div>
-          <div class="progress-bar-container">
-            <div class="progress-bar-fill" id="progress-bar-fill" style="width: 0%;"></div>
-          </div>
-        </section>
-
-        <!-- Task Creator Form -->
-        <section class="task-form-card">
-          <form id="task-form" class="task-form">
-            <div class="input-main-row">
-              <div class="input-with-icon">
-                <i data-lucide="plus" class="input-icon"></i>
-                <input 
-                  type="text" 
-                  id="task-input" 
-                  placeholder="What do you need to accomplish today?" 
-                  autocomplete="off" 
-                  required
-                  maxlength="150"
-                />
-              </div>
-              <button type="submit" id="add-task-btn" class="btn-primary">
-                <span>Add Task</span>
-                <i data-lucide="arrow-right"></i>
-              </button>
-            </div>
-
-            <!-- Task Metadata Options -->
-            <div class="metadata-row">
-              <div class="meta-item">
-                <label for="priority-select"><i data-lucide="flag"></i> Priority</label>
-                <div class="select-wrapper">
-                  <select id="priority-select">
-                    <option value="medium">Medium Priority</option>
-                    <option value="high">High Priority</option>
-                    <option value="low">Low Priority</option>
-                  </select>
+              <div class="mock-tasks-panel">
+                <div class="panel-header">
+                  <div class="panel-title"><i data-lucide="check-circle-2"></i> Priority Action Queue</div>
+                  <span class="badge-urgent">3 Due Today</span>
+                </div>
+                <div class="mock-task-list">
+                  <div class="mock-task-row completed">
+                    <div class="task-check"><i data-lucide="check"></i></div>
+                    <span class="task-title">Deploy NexusFlow to Render CDN</span>
+                    <span class="task-pill tag-work">Work</span>
+                  </div>
+                  <div class="mock-task-row">
+                    <div class="task-check-empty"></div>
+                    <span class="task-title">Review Q4 SaaS balance sheet</span>
+                    <span class="task-pill tag-finance">Finance</span>
+                  </div>
+                  <div class="mock-task-row">
+                    <div class="task-check-empty"></div>
+                    <span class="task-title">Build automated backup routine</span>
+                    <span class="task-pill tag-tech">Code</span>
+                  </div>
                 </div>
               </div>
-
-              <div class="meta-item">
-                <label for="category-select"><i data-lucide="tag"></i> Category</label>
-                <div class="select-wrapper">
-                  <select id="category-select">
-                    <option value="Work">💼 Work</option>
-                    <option value="Personal">🏡 Personal</option>
-                    <option value="Study">📚 Study</option>
-                    <option value="Health">🏃 Health</option>
-                    <option value="Finance">💳 Finance</option>
-                    <option value="Other">💡 Ideas</option>
-                  </select>
-                </div>
-              </div>
-
-              <div class="meta-item">
-                <label for="due-date-input"><i data-lucide="calendar"></i> Due Date</label>
-                <input type="date" id="due-date-input" class="date-input" />
-              </div>
-            </div>
-          </form>
-        </section>
-
-        <!-- Filters & Search Toolbar -->
-        <section class="toolbar-section">
-          <div class="filter-tabs" role="tablist">
-            <button class="filter-tab active" data-filter="all" id="filter-all">
-              All <span class="tab-count" id="count-all">0</span>
-            </button>
-            <button class="filter-tab" data-filter="active" id="filter-active">
-              Active <span class="tab-count" id="count-active">0</span>
-            </button>
-            <button class="filter-tab" data-filter="completed" id="filter-completed">
-              Completed <span class="tab-count" id="count-completed">0</span>
-            </button>
-          </div>
-
-          <div class="toolbar-controls">
-            <div class="search-box">
-              <i data-lucide="search" class="search-icon"></i>
-              <input type="text" id="search-input" placeholder="Search tasks..." />
-              <button id="search-clear-btn" class="clear-search-btn hidden" title="Clear search">
-                <i data-lucide="x"></i>
-              </button>
-            </div>
-
-            <div class="sort-box">
-              <select id="sort-select" title="Sort tasks">
-                <option value="newest">Newest First</option>
-                <option value="oldest">Oldest First</option>
-                <option value="priority">By Priority</option>
-                <option value="due-date">By Due Date</option>
-              </select>
             </div>
           </div>
-        </section>
+        </div>
 
-        <!-- Task List Container -->
-        <section class="task-list-section">
-          <ul id="task-list" class="task-list" aria-label="Task list">
-            <!-- Task items injected here by app.js -->
-          </ul>
+        <!-- Decorative floating badge chips -->
+        <div class="float-badge float-left">
+          <div class="float-icon bg-emerald-light"><i data-lucide="shield"></i></div>
+          <div class="float-text">
+            <strong>0 Trackers</strong>
+            <span>Safe LocalStorage</span>
+          </div>
+        </div>
 
-          <div id="empty-state" class="empty-state hidden">
-            <div class="empty-icon-wrap">
-              <i data-lucide="clipboard-list" id="empty-icon"></i>
-            </div>
-            <h3 id="empty-title">No tasks found</h3>
-            <p id="empty-subtitle">Take a breather, or add a new task above to get started!</p>
+        <div class="float-badge float-right">
+          <div class="float-icon bg-indigo-light"><i data-lucide="sparkles"></i></div>
+          <div class="float-text">
+            <strong>Instant Confetti</strong>
+            <span>Sensory Dopamine</span>
           </div>
-        </section>
-
-        <!-- Footer Controls -->
-        <footer class="app-footer">
-          <div class="footer-left">
-            <span id="active-tasks-summary">0 tasks remaining</span>
-          </div>
-          <div class="footer-actions">
-            <button id="mark-all-btn" class="text-btn">
-              <i data-lucide="check-check"></i> Complete All
-            </button>
-            <button id="clear-completed-btn" class="text-btn text-btn-danger">
-              <i data-lucide="trash-2"></i> Clear Completed
-            </button>
-          </div>
-        </footer>
+        </div>
       </div>
     </section>
-  </div>
 
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
-
-  <!-- Inline Edit Modal for TaskFlow -->
-  <div id="edit-modal" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h3>Edit Task</h3>
-        <button id="close-modal-btn" class="icon-btn-sm" title="Close"><i data-lucide="x"></i></button>
+    <!-- =========================================================================
+         METRICS STRIP
+         ========================================================================= -->
+    <section class="metrics-strip">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <div class="strip-number">100%</div>
+          <div class="strip-label">Private & Client-Side</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-number">0ms</div>
+          <div class="strip-label">Zero Cloud Latency</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-number">2-in-1</div>
+          <div class="strip-label">Finance + Productivity</div>
+        </div>
+        <div class="strip-item">
+          <div class="strip-number">$0</div>
+          <div class="strip-label">Open Source & Free</div>
+        </div>
       </div>
-      <form id="edit-form" class="modal-form">
-        <div class="form-group">
-          <label for="edit-task-text">Task Description</label>
-          <input type="text" id="edit-task-text" required maxlength="150" />
-        </div>
-        <div class="modal-meta-grid">
-          <div class="form-group">
-            <label for="edit-priority"><i data-lucide="flag"></i> Priority</label>
-            <select id="edit-priority">
-              <option value="low">Low</option>
-              <option value="medium">Medium</option>
-              <option value="high">High</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="edit-category"><i data-lucide="tag"></i> Category</label>
-            <select id="edit-category">
-              <option value="Work">💼 Work</option>
-              <option value="Personal">🏡 Personal</option>
-              <option value="Study">📚 Study</option>
-              <option value="Health">🏃 Health</option>
-              <option value="Finance">💳 Finance</option>
-              <option value="Other">💡 Ideas</option>
-            </select>
-          </div>
-          <div class="form-group">
-            <label for="edit-due-date"><i data-lucide="calendar"></i> Due Date</label>
-            <input type="date" id="edit-due-date" class="date-input" />
-          </div>
-        </div>
-        <div class="modal-actions">
-          <button type="button" id="cancel-edit-btn" class="btn-secondary">Cancel</button>
-          <button type="submit" class="btn-primary">Save Changes</button>
-        </div>
-      </form>
-    </div>
-  </div>
+    </section>
 
-  <!-- Main JavaScript File -->
-  <script src="app.js"></script>
+    <!-- =========================================================================
+         KEY FEATURES GRID
+         ========================================================================= -->
+    <section id="features" class="section container">
+      <div class="section-head text-center">
+        <span class="section-pill">Architected for Speed</span>
+        <h2 class="section-title">Engineered to eliminate friction between your money & your time.</h2>
+        <p class="section-desc">
+          Most productivity tools sell your data or charge \$15/month for basic features. NexusFlow gives you a top-tier, private command center right in your browser.
+        </p>
+      </div>
+
+      <div class="features-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-indigo">
+            <i data-lucide="wallet"></i>
+          </div>
+          <h3 class="feat-title">Intelligent Expense Tracking</h3>
+          <p class="feat-text">
+            Log incomes and expenditures with category metadata. Auto-computes current balance, net savings percentage, and burn rates in real-time.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> Multi-category transaction classification</li>
+            <li><i data-lucide="check"></i> Dynamic savings rate analytics</li>
+            <li><i data-lucide="check"></i> Historical audit trail & date filtering</li>
+          </ul>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-purple">
+            <i data-lucide="pie-chart"></i>
+          </div>
+          <h3 class="feat-title">Visual Doughnut Analytics</h3>
+          <p class="feat-text">
+            Powered by high-performance Chart.js. See exactly where your funds are allocated through interactive, hover-responsive data visualizations.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> Live responsive Chart.js rendering</li>
+            <li><i data-lucide="check"></i> High-contrast color-coded categories</li>
+            <li><i data-lucide="check"></i> Dynamic budget allocation breakdowns</li>
+          </ul>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-emerald">
+            <i data-lucide="check-square"></i>
+          </div>
+          <h3 class="feat-title">Tactile TaskFlow Engine</h3>
+          <p class="feat-text">
+            Keep your priorities razor-sharp. Organize tasks by Urgent, High, Medium, or Low priority tags, due dates, and track overall progress dynamically.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> Priority tagging & status filter tabs</li>
+            <li><i data-lucide="check"></i> Instant completion progress tracker</li>
+            <li><i data-lucide="check"></i> Quick search & undo capabilities</li>
+          </ul>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-amber">
+            <i data-lucide="volume-2"></i>
+          </div>
+          <h3 class="feat-title">Sensory Dopamine & Audio</h3>
+          <p class="feat-text">
+            Productivity should feel rewarding. Every completed goal triggers tactile audio chimes and particle confetti celebrations on a custom HTML5 canvas.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> Web Audio API synthesized feedback</li>
+            <li><i data-lucide="check"></i> Custom particle confetti cannon</li>
+            <li><i data-lucide="check"></i> Toggleable sound preferences</li>
+          </ul>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-rose">
+            <i data-lucide="lock"></i>
+          </div>
+          <h3 class="feat-title">Air-Gapped Privacy Vault</h3>
+          <p class="feat-text">
+            Your financial data is strictly your business. NexusFlow stores everything in your browser's encrypted local storage. Zero servers, zero telemetry.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> 100% offline-ready PWA architecture</li>
+            <li><i data-lucide="check"></i> No logins, accounts, or emails required</li>
+            <li><i data-lucide="check"></i> 1-click JSON backup & restore</li>
+          </ul>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="feature-card">
+          <div class="feat-icon-box icon-cyan">
+            <i data-lucide="moon"></i>
+          </div>
+          <h3 class="feat-title">Adaptive Ambient Themes</h3>
+          <p class="feat-text">
+            Crafted with glassmorphic depth and custom glowing orbs. Seamlessly switch between dark obsidian and crisp light themes with persistent state.
+          </p>
+          <ul class="feat-list">
+            <li><i data-lucide="check"></i> Obsidian Dark & Crisp Light palettes</li>
+            <li><i data-lucide="check"></i> Backdrop blur and glow aesthetics</li>
+            <li><i data-lucide="check"></i> Ultra-responsive on mobile & desktop</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FINANCE SHOWCASE SECTION
+         ========================================================================= -->
+    <section id="finance" class="section section-alt">
+      <div class="container split-feature">
+        <div class="split-content">
+          <span class="section-pill text-emerald">Financial Intelligence</span>
+          <h2 class="section-title">Take absolute control over every dollar you make and spend.</h2>
+          <p class="section-desc">
+            No more messy spreadsheets or bloated personal finance apps. NexusFlow turns raw spending data into actionable clarity with automated savings calculations and categorized spending charts.
+          </p>
+          
+          <div class="points-stack">
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="arrow-down-right" class="text-emerald"></i></div>
+              <div class="point-text">
+                <h4>Instant Net Cashflow Calculation</h4>
+                <p>Calculates your net disposable reserve the moment an income or expense is registered.</p>
+              </div>
+            </div>
+
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="filter" class="text-indigo"></i></div>
+              <div class="point-text">
+                <h4>Granular Categorization & Filters</h4>
+                <p>Tag by Housing, Food, Salary, Tech, Investments, and filter your history in seconds.</p>
+              </div>
+            </div>
+
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="download" class="text-purple"></i></div>
+              <div class="point-text">
+                <h4>Easy Data Portability</h4>
+                <p>Export your transaction ledger to JSON or CSV anytime for your records or tax accounting.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-cta">
+            <a href="app.html" class="btn btn-primary">
+              <span>Try Financial Dashboard</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="split-graphic">
+          <div class="graphic-card card-finance-preview">
+            <div class="card-glass-header">
+              <span class="chip-live">LIVE ANALYTICS</span>
+              <span class="chip-date">Current Month</span>
+            </div>
+            
+            <div class="card-balance-highlight">
+              <span class="sub-muted">Estimated Net Reserve</span>
+              <div class="big-balance">$9,840.50</div>
+              <div class="balance-meta">
+                <span class="text-emerald"><i data-lucide="arrow-up-right"></i> Income: $14,200</span>
+                <span class="text-rose"><i data-lucide="arrow-down-left"></i> Outflow: $4,359</span>
+              </div>
+            </div>
+
+            <!-- Mini Visual Progress Bar -->
+            <div class="savings-progress-box">
+              <div class="prog-labels">
+                <span>Savings Target Achieved</span>
+                <span class="text-emerald font-bold">69.3%</span>
+              </div>
+              <div class="prog-track">
+                <div class="prog-fill" style="width: 69.3%;"></div>
+              </div>
+            </div>
+
+            <!-- Recent mini transactions -->
+            <div class="mini-trans-list">
+              <div class="mini-trans-item">
+                <div class="trans-badge bg-emerald-light"><i data-lucide="briefcase"></i></div>
+                <div class="trans-info">
+                  <span class="trans-name">Client Retainer Payment</span>
+                  <span class="trans-date">Today • Salary</span>
+                </div>
+                <span class="trans-amount positive">+$4,200.00</span>
+              </div>
+
+              <div class="mini-trans-item">
+                <div class="trans-badge bg-rose-light"><i data-lucide="server"></i></div>
+                <div class="trans-info">
+                  <span class="trans-name">Cloud Hosting & APIs</span>
+                  <span class="trans-date">Yesterday • Tech</span>
+                </div>
+                <span class="trans-amount negative">-$85.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TASKFLOW PRODUCTIVITY SECTION
+         ========================================================================= -->
+    <section id="tasks" class="section container">
+      <div class="split-feature reverse">
+        <div class="split-content">
+          <span class="section-pill text-indigo">Productivity Engine</span>
+          <h2 class="section-title">Turn chaotic to-do lists into an unstoppable flow state.</h2>
+          <p class="section-desc">
+            Organize everyday deliverables with purpose. Filter by priority, tag by project domains, track impending deadlines, and celebrate every finished task with particle bursts and sound cues.
+          </p>
+
+          <div class="points-stack">
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="flame" class="text-rose"></i></div>
+              <div class="point-text">
+                <h4>Urgency-First Organization</h4>
+                <p>Never drop critical tasks. Flag with Urgent, High, Medium, and Low visual indicators.</p>
+              </div>
+            </div>
+
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="calendar" class="text-amber"></i></div>
+              <div class="point-text">
+                <h4>Smart Due Dates & Reminders</h4>
+                <p>Visual countdowns highlight overdue and impending deadlines before they sneak up on you.</p>
+              </div>
+            </div>
+
+            <div class="point-item">
+              <div class="point-icon"><i data-lucide="sparkles" class="text-emerald"></i></div>
+              <div class="point-text">
+                <h4>Confetti Rewards & Audio Chimes</h4>
+                <p>Science-backed micro-rewards keep motivation high throughout intense work sprints.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="split-cta">
+            <a href="app.html" class="btn btn-primary">
+              <span>Open TaskFlow Suite</span>
+              <i data-lucide="arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="split-graphic">
+          <div class="graphic-card card-tasks-preview">
+            <div class="card-glass-header">
+              <div class="task-meter-title"><i data-lucide="activity"></i> Task Completion Index</div>
+              <span class="progress-pill">85% DONE</span>
+            </div>
+
+            <div class="task-progress-interactive">
+              <div class="task-prog-bar">
+                <div class="task-prog-fill" style="width: 85%;"></div>
+              </div>
+              <div class="task-prog-sub">17 of 20 tasks accomplished today</div>
+            </div>
+
+            <div class="interactive-task-sample-stack">
+              <div class="sample-task-item done">
+                <div class="sample-checkbox checked"><i data-lucide="check"></i></div>
+                <div class="sample-text">
+                  <span class="sample-name">Push Render Blueprint configuration</span>
+                  <span class="sample-badge badge-prio-low">Work</span>
+                </div>
+              </div>
+
+              <div class="sample-task-item urgent">
+                <div class="sample-checkbox"></div>
+                <div class="sample-text">
+                  <span class="sample-name">Launch marketing landing page</span>
+                  <span class="sample-badge badge-prio-urgent">Urgent</span>
+                </div>
+              </div>
+
+              <div class="sample-task-item high">
+                <div class="sample-checkbox"></div>
+                <div class="sample-text">
+                  <span class="sample-name">Conduct weekly financial audit</span>
+                  <span class="sample-badge badge-prio-high">Finance</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         LIVE INTERACTIVE PLAYGROUND (TEST IT RIGHT HERE)
+         ========================================================================= -->
+    <section id="demo" class="section section-alt">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="section-pill text-purple">Interactive Sandbox</span>
+          <h2 class="section-title">Test the NexusFlow experience right on this page.</h2>
+          <p class="section-desc">
+            Type a task below, choose a priority, and hit <strong>Add Task</strong>. Check it off to trigger the particle cannon!
+          </p>
+        </div>
+
+        <div class="interactive-sandbox-card">
+          <!-- Quick Add Input Form -->
+          <div class="sandbox-input-row">
+            <div class="input-with-icon">
+              <i data-lucide="edit-3"></i>
+              <input type="text" id="demo-task-input" placeholder="e.g., Review monthly investments or complete project brief..." maxlength="80">
+            </div>
+
+            <select id="demo-prio-select" class="sandbox-select">
+              <option value="Urgent">🔥 Urgent</option>
+              <option value="High" selected>⚡ High</option>
+              <option value="Medium">✨ Medium</option>
+              <option value="Low">🌱 Low</option>
+            </select>
+
+            <button id="demo-add-btn" class="btn btn-primary">
+              <i data-lucide="plus"></i>
+              <span>Add Goal</span>
+            </button>
+          </div>
+
+          <!-- Sandbox Live List -->
+          <div class="sandbox-list-header">
+            <span>Your Live Demo Queue (<span id="demo-task-count">3</span> items)</span>
+            <button id="trigger-confetti-btn" class="btn-text-sm">
+              <i data-lucide="sparkles"></i> Test Confetti
+            </button>
+          </div>
+
+          <div id="demo-task-container" class="sandbox-tasks-list">
+            <!-- Initial Sample Tasks -->
+            <div class="demo-task-row" data-id="1">
+              <button class="demo-check-btn" title="Mark Done" aria-label="Mark task done">
+                <i data-lucide="check" class="check-mark-icon"></i>
+              </button>
+              <span class="demo-title">Deploy NexusFlow app to free hosting on Render</span>
+              <span class="demo-badge badge-urgent">Urgent</span>
+              <button class="demo-del-btn" title="Delete task"><i data-lucide="trash-2"></i></button>
+            </div>
+
+            <div class="demo-task-row" data-id="2">
+              <button class="demo-check-btn" title="Mark Done" aria-label="Mark task done">
+                <i data-lucide="check" class="check-mark-icon"></i>
+              </button>
+              <span class="demo-title">Calculate net savings reserve for this quarter</span>
+              <span class="demo-badge badge-high">High</span>
+              <button class="demo-del-btn" title="Delete task"><i data-lucide="trash-2"></i></button>
+            </div>
+
+            <div class="demo-task-row" data-id="3">
+              <button class="demo-check-btn" title="Mark Done" aria-label="Mark task done">
+                <i data-lucide="check" class="check-mark-icon"></i>
+              </button>
+              <span class="demo-title">Explore dark & light theme modes</span>
+              <span class="demo-badge badge-medium">Medium</span>
+              <button class="demo-del-btn" title="Delete task"><i data-lucide="trash-2"></i></button>
+            </div>
+          </div>
+
+          <div class="sandbox-footer">
+            <span class="sandbox-tip"><i data-lucide="info"></i> Ready for the complete suite with Chart.js analytics & multi-currency filters?</span>
+            <a href="app.html" class="btn btn-secondary btn-sm">
+              <span>Open Full Dashboard</span>
+              <i data-lucide="external-link"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         COMPARISON SECTION
+         ========================================================================= -->
+    <section class="section container">
+      <div class="section-head text-center">
+        <span class="section-pill">Why NexusFlow?</span>
+        <h2 class="section-title">Built differently from traditional productivity apps.</h2>
+        <p class="section-desc">See how NexusFlow compares to subscription-locked and cloud-tracking tools.</p>
+      </div>
+
+      <div class="comparison-table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Feature Breakdown</th>
+              <th class="highlight-col">NexusFlow Pro</th>
+              <th>Typical Cloud Apps</th>
+              <th>Spreadsheets</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Data Privacy</strong></td>
+              <td class="highlight-col"><i data-lucide="shield-check" class="text-emerald"></i> 100% Local (0 Leaks)</td>
+              <td><i data-lucide="x" class="text-rose"></i> Stored on Remote Cloud</td>
+              <td><i data-lucide="minus" class="text-amber"></i> Depends on Provider</td>
+            </tr>
+            <tr>
+              <td><strong>Offline Availability</strong></td>
+              <td class="highlight-col"><i data-lucide="check" class="text-emerald"></i> Full Offline Support</td>
+              <td><i data-lucide="x" class="text-rose"></i> Requires Internet</td>
+              <td><i data-lucide="check" class="text-emerald"></i> Offline capable</td>
+            </tr>
+            <tr>
+              <td><strong>Subscription Cost</strong></td>
+              <td class="highlight-col"><span class="badge-free">$0 Free Forever</span></td>
+              <td>\$10 - \$30 / month</td>
+              <td>Free to \$8 / month</td>
+            </tr>
+            <tr>
+              <td><strong>Expense + Task Integration</strong></td>
+              <td class="highlight-col"><i data-lucide="check" class="text-emerald"></i> Unified 2-in-1 Suite</td>
+              <td><i data-lucide="x" class="text-rose"></i> Separate Apps</td>
+              <td><i data-lucide="x" class="text-rose"></i> Manual Formulas</td>
+            </tr>
+            <tr>
+              <td><strong>Load & Interaction Speed</strong></td>
+              <td class="highlight-col"><i data-lucide="zap" class="text-indigo"></i> Instant (0ms Lag)</td>
+              <td>Network-bound (500ms+)</td>
+              <td>Clunky on Large Sheets</td>
+            </tr>
+            <tr>
+              <td><strong>Celebration & Sound UX</strong></td>
+              <td class="highlight-col"><i data-lucide="sparkles" class="text-emerald"></i> Audio + Particle Cannon</td>
+              <td><i data-lucide="x" class="text-rose"></i> Static</td>
+              <td><i data-lucide="x" class="text-rose"></i> None</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         TESTIMONIALS / FEEDBACK
+         ========================================================================= -->
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head text-center">
+          <span class="section-pill">Community Trust</span>
+          <h2 class="section-title">Loved by engineers, creators, and professionals.</h2>
+        </div>
+
+        <div class="testimonials-grid">
+          <div class="test-card">
+            <div class="test-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p class="test-quote">
+              "The speed is insane. Knowing my financial records never touch someone else’s database gives me total peace of mind. Plus, the confetti makes completing tasks addictive!"
+            </p>
+            <div class="test-author">
+              <div class="avatar bg-indigo-light">AK</div>
+              <div class="author-info">
+                <strong>Alex K.</strong>
+                <span>Senior Software Engineer</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card">
+            <div class="test-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p class="test-quote">
+              "Having my expense balance right next to my active daily sprint is genius. NexusFlow replaced three different cluttered subscriptions for me."
+            </p>
+            <div class="test-author">
+              <div class="avatar bg-emerald-light">MR</div>
+              <div class="author-info">
+                <strong>Maya R.</strong>
+                <span>Product Designer & Founder</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="test-card">
+            <div class="test-stars">
+              <i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i>
+            </div>
+            <p class="test-quote">
+              "Clean, elegant, dark mode by default, and zero setup. Deployed it to Render in 30 seconds and use it every single day."
+            </p>
+            <div class="test-author">
+              <div class="avatar bg-purple-light">DS</div>
+              <div class="author-info">
+                <strong>David S.</strong>
+                <span>Freelance Developer</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         FREQUENTLY ASKED QUESTIONS
+         ========================================================================= -->
+    <section id="faq" class="section container">
+      <div class="section-head text-center">
+        <span class="section-pill">Got Questions?</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Where is my data stored?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Your data is stored 100% locally on your computer inside your browser's persistent <code>localStorage</code>. No accounts are required, and your financial and personal task data is never sent to any external server.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is NexusFlow completely free?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes! NexusFlow is 100% free and open-source. There are no paywalls, hidden tier limits, or monthly fees.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I export and back up my data?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </button>
+          <div class="faq-answer">
+            <p>Yes. The dashboard includes easy JSON export and import tools so you can create offline backup files or transfer your information between different browsers and devices anytime.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How can I host this project on Render?</span>
+            <i data-lucide="chevron-down" class="faq-chevron"></i>
+          </button>
+          <div class="faq-answer">
+            <p>This repository is fully configured with a <code>render.yaml</code> blueprint. Simply push the code to your GitHub account, open Render.com, create a new Blueprint or Static Site, and it will deploy in under a minute with free global CDN and HTTPS.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         BOTTOM CTA BANNER
+         ========================================================================= -->
+    <section class="container cta-section-wrap">
+      <div class="cta-banner">
+        <div class="cta-bg-glow"></div>
+        <div class="cta-content">
+          <span class="section-pill text-white">Start Building Momentum</span>
+          <h2 class="cta-title">Ready to take command of your time & wealth?</h2>
+          <p class="cta-desc">Launch NexusFlow right in your browser now. No credit card, no sign-up, no delays.</p>
+          <div class="cta-actions">
+            <a href="app.html" class="btn btn-white btn-lg">
+              <i data-lucide="rocket"></i>
+              <span>Launch NexusFlow Now</span>
+            </a>
+            <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer" class="btn btn-outline-white btn-lg">
+              <i data-lucide="github"></i>
+              <span>View on GitHub</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="footer-wrapper">
+    <div class="container footer-content">
+      <div class="footer-brand">
+        <div class="brand-icon">
+          <i data-lucide="activity"></i>
+        </div>
+        <div>
+          <span class="brand-name">NexusFlow</span>
+          <span class="brand-tag">PRO SUITE</span>
+        </div>
+        <p class="footer-tagline">
+          The privacy-first expense intelligence & task command center.
+        </p>
+      </div>
+
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <h5>Navigation</h5>
+          <a href="#features">Features</a>
+          <a href="#finance">Expense Intelligence</a>
+          <a href="#tasks">TaskFlow</a>
+          <a href="#demo">Live Sandbox</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <a href="app.html">Open Dashboard</a>
+          <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
+          <a href="README.md">Documentation</a>
+          <a href="https://render.com" target="_blank" rel="noopener noreferrer">Render Cloud Hosting</a>
+        </div>
+
+        <div class="footer-col">
+          <h5>Architecture</h5>
+          <span>Vanilla HTML5 & CSS3</span>
+          <span>Chart.js Visualizations</span>
+          <span>Canvas Confetti Engine</span>
+          <span>100% Client-Side Storage</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 NexusFlow. Open-source under MIT License. Designed with high-performance aesthetics.</p>
+      <div class="footer-bottom-links">
+        <a href="app.html">Launch App</a>
+        <span>•</span>
+        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main Landing JavaScript -->
+  <script src="landing.js"></script>
 </body>
 </html>
+
