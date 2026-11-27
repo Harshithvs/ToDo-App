@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Imagica — A new way to think and create with computers</title>
-  <meta name="description" content="Build a no-code AI app in minutes. A new way to think and create with computers.">
+  <title>Reflect — Think better with Reflect</title>
+  <meta name="description" content="Never miss a note, idea or connection. Take notes and manage intelligence using AI.">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Inter / Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,87 +17,118 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="showcase-body">
+<body class="reflect-body">
 
   <!-- =========================================================================
-       DIRECT BACKGROUND PRESENTATION (Guaranteed 100% Visible)
+       AUDIO SOUNDTRACK ELEMENT (Same audio from uploaded video)
        ========================================================================= -->
-  <div class="main-stage">
-    
-    <!-- Central Showcase Display Frame -->
-    <div class="showcase-frame">
-      <!-- Direct High-Res Image from User Upload (Always Visible) -->
-      <img src="background.jpg" alt="Imagica 3D AI Platform" class="showcase-img" id="showcase-img">
+  <audio id="bg-soundtrack" src="hero-video.mp4" loop preload="auto"></audio>
 
-      <!-- Smooth 3D Video Layer with Loop & Soundtrack -->
-      <video id="hero-video" class="showcase-video" autoplay loop muted playsinline preload="auto" poster="background.jpg">
-        <source src="hero-video.mp4" type="video/mp4">
-      </video>
+  <!-- =========================================================================
+       BACKGROUND CANVAS & GLOW HORIZON (Reflect Design)
+       ========================================================================= -->
+  <div class="reflect-stage">
+    <!-- Direct High-Res Image Display from User Upload -->
+    <img src="reflect-bg.jpg" alt="Reflect Luminous Event Horizon" class="reflect-bg-img" id="reflect-bg-img">
 
-      <!-- Interactive Clickable Hotspots mapped directly over the frame -->
-      <div class="interactive-overlay">
-        <!-- Top Nav Hotspots -->
-        <div class="hotspot-top-bar">
-          <a href="index.html" class="hotspot-brand" title="Imagica Home"></a>
-          
-          <div class="hotspot-nav-links">
-            <a href="app.html" class="hs-nav-link" title="Product"></a>
-            <a href="app.html" class="hs-nav-link" title="How it works"></a>
-            <a href="app.html" class="hs-nav-link" title="Features"></a>
-            <a href="app.html" class="hs-nav-link" title="Mission"></a>
-            <a href="app.html" class="hs-nav-link" title="Company"></a>
-          </div>
-
-          <div class="hotspot-nav-actions">
-            <!-- Audio Toggle Button -->
-            <button id="sound-btn" class="hotspot-sound-btn" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
-              <i data-lucide="volume-2" id="sound-icon"></i>
-              <span id="sound-label">Sound On</span>
-            </button>
-
-            <!-- Mode Switcher (Video vs Image) -->
-            <button id="mode-btn" class="hotspot-mode-btn" title="Switch between Animation & Image">
-              <i data-lucide="sparkles" id="mode-icon"></i>
-              <span id="mode-label">Animation</span>
-            </button>
-
-            <a href="app.html" class="hotspot-btn-enterprise" title="Enterprise"></a>
-            <a href="app.html" class="hotspot-btn-login" title="Launch Dashboard & Login"></a>
-          </div>
-        </div>
-
-        <!-- Center Input Hotspot (Launches app.html on click or Enter) -->
-        <div class="hotspot-center-area">
-          <form class="hotspot-prompt-form" id="prompt-form" action="app.html">
-            <input 
-              type="text" 
-              id="prompt-input" 
-              class="hotspot-prompt-input" 
-              placeholder="Loading..." 
-              autocomplete="off"
-            />
-            <button type="submit" class="hotspot-prompt-btn" title="Launch App">
-              <span>•••</span>
-            </button>
-          </form>
-        </div>
-
-        <!-- Bottom Play Video Demo Hotspot -->
-        <div class="hotspot-bottom-area">
-          <button id="play-demo-btn" class="hotspot-play-btn" title="Play Video Demo with Sound">
-            <span class="play-sr-text">Play Video Demo</span>
-          </button>
-        </div>
-      </div>
-    </div>
-
+    <!-- Luminous Animated Corona Atmosphere -->
+    <div class="cosmic-corona-pulse"></div>
   </div>
 
   <!-- Audio Toast Notification -->
-  <div class="audio-banner" id="audio-banner">
-    <i data-lucide="music" class="banner-icon"></i>
+  <div class="sound-toast" id="sound-toast">
+    <i data-lucide="volume-2" class="toast-icon"></i>
     <span>Soundtrack active! Click anywhere to toggle audio 🎵</span>
   </div>
+
+  <!-- =========================================================================
+       TOP NAVIGATION BAR
+       ========================================================================= -->
+  <header class="reflect-header">
+    <nav class="reflect-nav container">
+      <!-- Left Brand: Swirl Globe Icon + Reflect -->
+      <a href="index.html" class="reflect-brand">
+        <div class="brand-swirl-icon">
+          <svg viewBox="0 0 24 24" fill="none" class="reflect-svg">
+            <circle cx="12" cy="12" r="10" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9" />
+            <path d="M12 2C6.48 2 2 6.48 2 12C6.48 12 12 6.48 12 2Z" fill="#a855f7" />
+            <circle cx="12" cy="12" r="4" fill="#ffffff" />
+          </svg>
+        </div>
+        <span class="reflect-brand-text">Reflect</span>
+      </a>
+
+      <!-- Center Capsule Menu -->
+      <div class="reflect-center-capsule">
+        <a href="app.html" class="capsule-item">Product</a>
+        <a href="app.html" class="capsule-item">Pricing</a>
+        <a href="app.html" class="capsule-item">Company</a>
+        <a href="app.html" class="capsule-item">Blog</a>
+        <a href="app.html" class="capsule-item">Changelog</a>
+      </div>
+
+      <!-- Right Action Items -->
+      <div class="reflect-right-actions">
+        <!-- Audio Soundtrack Controller Button -->
+        <button id="sound-btn" class="nav-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
+          <i data-lucide="volume-2" id="sound-icon"></i>
+          <span id="sound-label">Sound On</span>
+        </button>
+
+        <a href="app.html" class="nav-btn-text">Login</a>
+        <a href="app.html" class="nav-btn-trial">Start free trial</a>
+
+        <!-- Mobile Toggle -->
+        <button class="nav-mobile-toggle" id="nav-mobile-btn" aria-label="Toggle menu">
+          <i data-lucide="menu"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div class="reflect-mobile-menu" id="reflect-mobile-dropdown">
+      <a href="app.html" class="mob-item">Product</a>
+      <a href="app.html" class="mob-item">Pricing</a>
+      <a href="app.html" class="mob-item">Company</a>
+      <a href="app.html" class="mob-item">Changelog</a>
+      <a href="app.html" class="nav-btn-trial mob-trial-btn">Start free trial →</a>
+    </div>
+  </header>
+
+  <!-- =========================================================================
+       HERO CENTER SECTION
+       ========================================================================= -->
+  <main class="reflect-hero-main">
+    <div class="hero-inner-container">
+      
+      <!-- AI Pill Tag -->
+      <div class="hero-ai-badge">
+        <i data-lucide="sparkles" class="badge-sparkle-icon"></i>
+        <span>Take notes using AI</span>
+      </div>
+
+      <!-- Master Headline -->
+      <h1 class="hero-master-title">
+        Think better with Reflect
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="hero-subtext">
+        Never miss a note, idea or connection.
+      </p>
+
+      <!-- Interactive Hotspot / Direct Launch Overlay to app.html -->
+      <div class="hero-preview-dock">
+        <a href="app.html" class="preview-dock-overlay" title="Launch Interactive Dashboard">
+          <span class="dock-hover-hint">
+            <i data-lucide="arrow-up-right"></i>
+            <span>Open Intelligence Dashboard</span>
+          </span>
+        </a>
+      </div>
+
+    </div>
+  </main>
 
   <!-- Scripts -->
   <script src="landing.js"></script>
