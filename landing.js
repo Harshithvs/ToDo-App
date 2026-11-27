@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Imagica — Interactive Script, Mode Switcher & Audio Engine
+   Imagica — Exact Showcase Presentation & Audio Engine
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,80 +8,60 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  /* --------------------------------------------------------------------------
-     1. MEDIA MODE TOGGLE (Animation vs Static Image)
-     -------------------------------------------------------------------------- */
-  const body = document.body;
-  const modeBtn = document.getElementById('mode-toggle-btn');
-  const modeLabel = document.getElementById('mode-label');
-  const modeIcon = document.getElementById('mode-icon');
   const video = document.getElementById('hero-video');
-
-  let isImageMode = false;
-
-  if (modeBtn) {
-    modeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      isImageMode = !isImageMode;
-      if (isImageMode) {
-        body.classList.add('image-mode');
-        if (modeLabel) modeLabel.textContent = 'Image Mode';
-        if (modeIcon) modeIcon.setAttribute('data-lucide', 'image');
-      } else {
-        body.classList.remove('image-mode');
-        if (modeLabel) modeLabel.textContent = 'Animation';
-        if (modeIcon) modeIcon.setAttribute('data-lucide', 'sparkles');
-      }
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    });
-  }
-
-  /* --------------------------------------------------------------------------
-     2. VIDEO & SOUNDTRACK MANAGEMENT
-     -------------------------------------------------------------------------- */
   const soundBtn = document.getElementById('sound-btn');
   const soundIcon = document.getElementById('sound-icon');
   const soundLabel = document.getElementById('sound-label');
-  const soundToast = document.getElementById('sound-toast');
+  const audioBanner = document.getElementById('audio-banner');
   const playDemoBtn = document.getElementById('play-demo-btn');
+  const modeBtn = document.getElementById('mode-btn');
+  const modeLabel = document.getElementById('mode-label');
+  const modeIcon = document.getElementById('mode-icon');
+  const frame = document.querySelector('.showcase-frame');
 
   let isAudioActive = false;
+  let isImageMode = false;
 
+  /* --------------------------------------------------------------------------
+     1. SOUNDTRACK AUDIO CONTROLLER
+     -------------------------------------------------------------------------- */
   function updateSoundUI(active) {
     isAudioActive = active;
     if (soundBtn) {
       if (active) {
-        soundBtn.classList.add('playing');
+        soundBtn.style.color = '#38bdf8';
+        soundBtn.style.borderColor = '#38bdf8';
         if (soundLabel) soundLabel.textContent = 'Sound On';
         if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-2');
       } else {
-        soundBtn.classList.remove('playing');
+        soundBtn.style.color = '#94a3b8';
+        soundBtn.style.borderColor = 'rgba(255, 255, 255, 0.25)';
         if (soundLabel) soundLabel.textContent = 'Sound Off';
         if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-x');
       }
       if (typeof lucide !== 'undefined') lucide.createIcons();
     }
 
-    if (soundToast && active) {
-      soundToast.classList.add('hidden');
+    if (audioBanner && active) {
+      audioBanner.classList.add('hidden');
     }
   }
 
-  function enableSound() {
+  function activateSound() {
     if (!video) return;
     video.muted = false;
-    video.volume = 0.85;
+    video.volume = 0.9;
     video.play().then(() => {
       updateSoundUI(true);
     }).catch(() => {
-      // Autoplay with sound prevented until user gesture
+      // Browser autoplay policy requires user gesture
     });
   }
 
   function toggleSound() {
     if (!video) return;
     if (video.muted || !isAudioActive) {
-      enableSound();
+      activateSound();
     } else {
       video.muted = true;
       updateSoundUI(false);
@@ -95,85 +75,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (soundToast) {
-    soundToast.addEventListener('click', (e) => {
-      e.stopPropagation();
-      enableSound();
-    });
-  }
-
   if (playDemoBtn) {
     playDemoBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      enableSound();
+      activateSound();
     });
   }
 
-  // First user interaction anywhere on the page unlocks the soundtrack
-  function handleFirstUserGesture() {
+  if (audioBanner) {
+    audioBanner.addEventListener('click', (e) => {
+      e.stopPropagation();
+      activateSound();
+    });
+  }
+
+  // Unmute on first click anywhere on the page
+  function onFirstUserGesture() {
     if (!isAudioActive) {
-      enableSound();
+      activateSound();
     }
-    document.removeEventListener('click', handleFirstUserGesture);
-    document.removeEventListener('keydown', handleFirstUserGesture);
-    document.removeEventListener('touchstart', handleFirstUserGesture);
+    document.removeEventListener('click', onFirstUserGesture);
+    document.removeEventListener('keydown', onFirstUserGesture);
+    document.removeEventListener('touchstart', onFirstUserGesture);
   }
 
-  document.addEventListener('click', handleFirstUserGesture, { once: true });
-  document.addEventListener('keydown', handleFirstUserGesture, { once: true });
-  document.addEventListener('touchstart', handleFirstUserGesture, { once: true });
+  document.addEventListener('click', onFirstUserGesture, { once: true });
+  document.addEventListener('keydown', onFirstUserGesture, { once: true });
+  document.addEventListener('touchstart', onFirstUserGesture, { once: true });
 
   /* --------------------------------------------------------------------------
-     3. DYNAMIC INPUT PLACEHOLDER ROTATION
+     2. MEDIA MODE SWITCHER (Animation vs Static Image)
      -------------------------------------------------------------------------- */
-  const promptInput = document.getElementById('prompt-input');
-  const placeholders = [
-    'Loading...',
-    'Create an expense intelligence & task productivity app...',
-    'Build an autonomous budget tracking assistant...',
-    'Generate real-time cashflow analytics with Chart.js...',
-    'Loading...'
-  ];
-
-  let currentIdx = 0;
-  let charIdx = 0;
-  let isDeleting = false;
-  let typeSpeed = 60;
-
-  function typePlaceholder() {
-    if (!promptInput || document.activeElement === promptInput) {
-      setTimeout(typePlaceholder, 1000);
-      return;
-    }
-
-    const currentText = placeholders[currentIdx];
-
-    if (isDeleting) {
-      promptInput.setAttribute('placeholder', currentText.substring(0, charIdx - 1));
-      charIdx--;
-      typeSpeed = 30;
-    } else {
-      promptInput.setAttribute('placeholder', currentText.substring(0, charIdx + 1));
-      charIdx++;
-      typeSpeed = 70;
-    }
-
-    if (!isDeleting && charIdx === currentText.length) {
-      typeSpeed = 2400; // Pause at end of sentence
-      isDeleting = true;
-    } else if (isDeleting && charIdx === 0) {
-      isDeleting = false;
-      currentIdx = (currentIdx + 1) % placeholders.length;
-      typeSpeed = 500; // Pause before new word
-    }
-
-    setTimeout(typePlaceholder, typeSpeed);
+  if (modeBtn && frame) {
+    modeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      isImageMode = !isImageMode;
+      if (isImageMode) {
+        frame.classList.add('image-mode-active');
+        if (modeLabel) modeLabel.textContent = 'Image Mode';
+        if (modeIcon) modeIcon.setAttribute('data-lucide', 'image');
+      } else {
+        frame.classList.remove('image-mode-active');
+        if (modeLabel) modeLabel.textContent = 'Animation';
+        if (modeIcon) modeIcon.setAttribute('data-lucide', 'sparkles');
+      }
+      if (typeof lucide !== 'undefined') lucide.createIcons();
+    });
   }
 
-  setTimeout(typePlaceholder, 1000);
-
   /* --------------------------------------------------------------------------
-     4. FORM SUBMISSION -> OPEN DASHBOARD
+     3. FORM SUBMISSION -> OPEN DASHBOARD (app.html)
      -------------------------------------------------------------------------- */
   const promptForm = document.getElementById('prompt-form');
   if (promptForm) {
@@ -184,19 +135,49 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     5. MOBILE MENU TOGGLE
+     4. DYNAMIC TYPING PLACEHOLDER
      -------------------------------------------------------------------------- */
-  const mobileBtn = document.getElementById('nav-mobile-btn');
-  const mobileMenu = document.getElementById('imagica-mobile-dropdown');
+  const promptInput = document.getElementById('prompt-input');
+  const phrases = [
+    'Loading...',
+    'Create an expense intelligence & productivity dashboard...',
+    'Build a financial cashflow analyzer with Chart.js...',
+    'Loading...'
+  ];
 
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      mobileMenu.classList.toggle('active');
-    });
+  let pIdx = 0;
+  let charIdx = 0;
+  let isBackspacing = false;
 
-    document.addEventListener('click', () => {
-      mobileMenu.classList.remove('active');
-    });
+  function runTyping() {
+    if (!promptInput || document.activeElement === promptInput) {
+      setTimeout(runTyping, 1000);
+      return;
+    }
+
+    const currentPhrase = phrases[pIdx];
+
+    if (isBackspacing) {
+      promptInput.setAttribute('placeholder', currentPhrase.substring(0, charIdx - 1));
+      charIdx--;
+    } else {
+      promptInput.setAttribute('placeholder', currentPhrase.substring(0, charIdx + 1));
+      charIdx++;
+    }
+
+    let delay = isBackspacing ? 35 : 65;
+
+    if (!isBackspacing && charIdx === currentPhrase.length) {
+      delay = 2200;
+      isBackspacing = true;
+    } else if (isBackspacing && charIdx === 0) {
+      isBackspacing = false;
+      pIdx = (pIdx + 1) % phrases.length;
+      delay = 400;
+    }
+
+    setTimeout(runTyping, delay);
   }
+
+  setTimeout(runTyping, 1000);
 });

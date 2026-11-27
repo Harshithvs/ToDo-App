@@ -11,139 +11,95 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
-  <!-- Lucide & FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="imagica-body">
+<body class="showcase-body">
 
   <!-- =========================================================================
-       FLUID 3D BACKGROUND WITH DIRECT IMAGE + VIDEO ANIMATION + SOUND
+       DIRECT BACKGROUND PRESENTATION (Guaranteed 100% Visible)
        ========================================================================= -->
-  <div class="video-background-container" id="bg-container">
-    <!-- Guaranteed Direct Image Display (Matching Uploaded Image) -->
-    <img src="imagica-bg.jpg" alt="Imagica 3D Artwork" class="hero-bg-image" id="hero-image-layer">
+  <div class="main-stage">
     
-    <!-- Seamless Looping Video with Sound (muted in HTML tag so browsers never block autoplay) -->
-    <video id="hero-video" class="hero-bg-video" autoplay loop muted playsinline preload="auto" poster="imagica-bg.jpg">
-      <source src="hero-video.mp4" type="video/mp4">
-    </video>
+    <!-- Central Showcase Display Frame -->
+    <div class="showcase-frame">
+      <!-- Direct High-Res Image from User Upload (Always Visible) -->
+      <img src="background.jpg" alt="Imagica 3D AI Platform" class="showcase-img" id="showcase-img">
 
-    <!-- Ambient Vignette Overlay -->
-    <div class="video-overlay-vignette"></div>
+      <!-- Smooth 3D Video Layer with Loop & Soundtrack -->
+      <video id="hero-video" class="showcase-video" autoplay loop muted playsinline preload="auto" poster="background.jpg">
+        <source src="hero-video.mp4" type="video/mp4">
+      </video>
+
+      <!-- Interactive Clickable Hotspots mapped directly over the frame -->
+      <div class="interactive-overlay">
+        <!-- Top Nav Hotspots -->
+        <div class="hotspot-top-bar">
+          <a href="index.html" class="hotspot-brand" title="Imagica Home"></a>
+          
+          <div class="hotspot-nav-links">
+            <a href="app.html" class="hs-nav-link" title="Product"></a>
+            <a href="app.html" class="hs-nav-link" title="How it works"></a>
+            <a href="app.html" class="hs-nav-link" title="Features"></a>
+            <a href="app.html" class="hs-nav-link" title="Mission"></a>
+            <a href="app.html" class="hs-nav-link" title="Company"></a>
+          </div>
+
+          <div class="hotspot-nav-actions">
+            <!-- Audio Toggle Button -->
+            <button id="sound-btn" class="hotspot-sound-btn" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
+              <i data-lucide="volume-2" id="sound-icon"></i>
+              <span id="sound-label">Sound On</span>
+            </button>
+
+            <!-- Mode Switcher (Video vs Image) -->
+            <button id="mode-btn" class="hotspot-mode-btn" title="Switch between Animation & Image">
+              <i data-lucide="sparkles" id="mode-icon"></i>
+              <span id="mode-label">Animation</span>
+            </button>
+
+            <a href="app.html" class="hotspot-btn-enterprise" title="Enterprise"></a>
+            <a href="app.html" class="hotspot-btn-login" title="Launch Dashboard & Login"></a>
+          </div>
+        </div>
+
+        <!-- Center Input Hotspot (Launches app.html on click or Enter) -->
+        <div class="hotspot-center-area">
+          <form class="hotspot-prompt-form" id="prompt-form" action="app.html">
+            <input 
+              type="text" 
+              id="prompt-input" 
+              class="hotspot-prompt-input" 
+              placeholder="Loading..." 
+              autocomplete="off"
+            />
+            <button type="submit" class="hotspot-prompt-btn" title="Launch App">
+              <span>•••</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Bottom Play Video Demo Hotspot -->
+        <div class="hotspot-bottom-area">
+          <button id="play-demo-btn" class="hotspot-play-btn" title="Play Video Demo with Sound">
+            <span class="play-sr-text">Play Video Demo</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
   </div>
 
   <!-- Audio Toast Notification -->
-  <div class="sound-toast" id="sound-toast">
-    <i data-lucide="volume-2" class="toast-icon"></i>
-    <span>Click anywhere to enable soundtrack 🎵</span>
+  <div class="audio-banner" id="audio-banner">
+    <i data-lucide="music" class="banner-icon"></i>
+    <span>Soundtrack active! Click anywhere to toggle audio 🎵</span>
   </div>
 
-  <!-- =========================================================================
-       TOP NAVIGATION BAR
-       ========================================================================= -->
-  <header class="imagica-header">
-    <nav class="imagica-nav container">
-      <!-- Left Brand: Circle with dot + Imagica -->
-      <a href="index.html" class="imagica-brand">
-        <div class="imagica-logo-circle">
-          <span class="logo-inner-dot"></span>
-        </div>
-        <span class="imagica-brand-text">Imagica</span>
-      </a>
-
-      <!-- Center Links -->
-      <div class="imagica-nav-links">
-        <a href="#product" class="nav-item">Product</a>
-        <a href="#how-it-works" class="nav-item">How it works</a>
-        <a href="#features" class="nav-item">Features</a>
-        <a href="#mission" class="nav-item">Mission</a>
-        <a href="#company" class="nav-item">Company</a>
-      </div>
-
-      <!-- Right Action Items -->
-      <div class="imagica-nav-actions">
-        <!-- Media Mode Switcher (Video vs Image) -->
-        <button id="mode-toggle-btn" class="nav-pill-btn" title="Toggle between 3D Video and High-Res Image">
-          <i data-lucide="sparkles" id="mode-icon"></i>
-          <span id="mode-label">Animation</span>
-        </button>
-
-        <!-- Sound Toggle Button -->
-        <button id="sound-btn" class="nav-sound-btn" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
-          <i data-lucide="volume-x" id="sound-icon"></i>
-          <span id="sound-label">Sound Off</span>
-        </button>
-
-        <a href="app.html" class="nav-btn-enterprise">Enterprise</a>
-        <a href="app.html" class="nav-btn-login">Login</a>
-
-        <!-- Mobile Menu Toggle -->
-        <button class="nav-mobile-toggle" id="nav-mobile-btn" aria-label="Toggle Navigation">
-          <i data-lucide="menu"></i>
-        </button>
-      </div>
-    </nav>
-
-    <!-- Mobile Dropdown Menu -->
-    <div class="imagica-mobile-menu" id="imagica-mobile-dropdown">
-      <a href="#product" class="mob-link">Product</a>
-      <a href="#how-it-works" class="mob-link">How it works</a>
-      <a href="#features" class="mob-link">Features</a>
-      <a href="#mission" class="mob-link">Mission</a>
-      <a href="#company" class="mob-link">Company</a>
-      <div class="mob-btn-box">
-        <a href="app.html" class="nav-btn-login btn-block">Launch App & Login</a>
-      </div>
-    </div>
-  </header>
-
-  <!-- =========================================================================
-       HERO CENTER SECTION
-       ========================================================================= -->
-  <main class="imagica-hero-main">
-    <div class="hero-center-box">
-      <!-- Eyebrow Subtitle -->
-      <div class="hero-eyebrow">
-        <span>BUILD A NO-CODE AI APP IN MINUTES</span>
-      </div>
-
-      <!-- Main Headline -->
-      <h1 class="hero-headline">
-        A new way to think and create<br>
-        with computers
-      </h1>
-
-      <!-- Interactive Input Prompt Pill -->
-      <form class="hero-prompt-bar" id="prompt-form" action="app.html">
-        <input 
-          type="text" 
-          id="prompt-input" 
-          class="prompt-input" 
-          placeholder="Loading..." 
-          autocomplete="off"
-        />
-        <button type="submit" class="prompt-action-btn" title="Generate & Launch App">
-          <span class="three-dots">•••</span>
-        </button>
-      </form>
-
-      <!-- Bottom Play Video Demo Link -->
-      <div class="hero-bottom-link-wrap">
-        <button id="play-demo-btn" class="play-demo-btn">
-          <div class="play-icon-circle">
-            <i data-lucide="play" class="play-icon"></i>
-          </div>
-          <span>Play Video Demo</span>
-        </button>
-      </div>
-    </div>
-  </main>
-
-  <!-- Main JavaScript File -->
+  <!-- Scripts -->
   <script src="landing.js"></script>
 </body>
 </html>
