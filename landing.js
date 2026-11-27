@@ -1,5 +1,5 @@
 /* ==========================================================================
-   NexusFlow — Landing Page Interactive Engine
+   NOVA AI — Interactive Engine & 3D Parallax
    ========================================================================== */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -8,57 +8,68 @@ document.addEventListener('DOMContentLoaded', () => {
     lucide.createIcons();
   }
 
-  // Storage key matching main dashboard app
-  const STORAGE_THEME_KEY = 'nexusflow_theme_pref';
-
   /* --------------------------------------------------------------------------
-     1. THEME MANAGEMENT (Dark / Light)
+     1. 3D MOUSE PARALLAX ON ORB & SCENE
      -------------------------------------------------------------------------- */
-  const themeBtn = document.getElementById('theme-btn');
-  const themeIcon = document.getElementById('theme-icon');
+  const heroRight = document.getElementById('interactive-scene');
+  const parallaxTarget = document.getElementById('parallax-target');
+  const sphere = document.getElementById('glowing-sphere');
+  const floatingCards = document.querySelectorAll('.floating-glass-card');
 
-  function initTheme() {
-    const savedTheme = localStorage.getItem(STORAGE_THEME_KEY) || 'dark';
-    document.documentElement.setAttribute('data-theme', savedTheme);
-    updateThemeIcon(savedTheme);
-  }
+  if (heroRight && parallaxTarget) {
+    let targetX = 0;
+    let targetY = 0;
+    let currentX = 0;
+    let currentY = 0;
 
-  function updateThemeIcon(theme) {
-    if (!themeIcon) return;
-    if (theme === 'dark') {
-      themeIcon.setAttribute('data-lucide', 'sun');
-    } else {
-      themeIcon.setAttribute('data-lucide', 'moon');
-    }
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
-  }
+    window.addEventListener('mousemove', (e) => {
+      const rect = heroRight.getBoundingClientRect();
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
 
-  if (themeBtn) {
-    themeBtn.addEventListener('click', () => {
-      const current = document.documentElement.getAttribute('data-theme') || 'dark';
-      const next = current === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem(STORAGE_THEME_KEY, next);
-      updateThemeIcon(next);
-      playSoftClickSound();
+      // Normalized coordinates (-1 to 1)
+      const normX = (e.clientX - centerX) / (window.innerWidth / 2);
+      const normY = (e.clientY - centerY) / (window.innerHeight / 2);
+
+      targetX = Math.max(-1, Math.min(1, normX));
+      targetY = Math.max(-1, Math.min(1, normY));
     });
-  }
 
-  initTheme();
+    // Smooth animation loop
+    function animateParallax() {
+      currentX += (targetX - currentX) * 0.08;
+      currentY += (targetY - currentY) * 0.08;
+
+      const rotY = currentX * 18;
+      const rotX = -currentY * 18;
+
+      if (parallaxTarget) {
+        parallaxTarget.style.transform = `perspective(1000px) rotateY(${rotY}deg) rotateX(${rotX}deg)`;
+      }
+
+      if (sphere) {
+        sphere.style.transform = `translate3d(${currentX * 12}px, ${currentY * 12}px, 20px)`;
+      }
+
+      floatingCards.forEach((card, idx) => {
+        const factor = (idx + 1) * 6;
+        card.style.transform = `translate3d(${-currentX * factor}px, ${-currentY * factor}px, 30px)`;
+      });
+
+      requestAnimationFrame(animateParallax);
+    }
+
+    animateParallax();
+  }
 
   /* --------------------------------------------------------------------------
-     2. AUDIO FEEDBACK ENGINE (Web Audio API)
+     2. AUDIO FEEDBACK (Web Audio API)
      -------------------------------------------------------------------------- */
   let audioCtx = null;
-
   function getAudioContext() {
     if (!audioCtx) {
       const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (AudioContextClass) {
-        audioCtx = new AudioContextClass();
-      }
+      if (AudioContextClass) audioCtx = new AudioContextClass();
     }
     if (audioCtx && audioCtx.state === 'suspended') {
       audioCtx.resume();
@@ -66,218 +77,100 @@ document.addEventListener('DOMContentLoaded', () => {
     return audioCtx;
   }
 
-  function playSuccessTone() {
+  function playHarmonicTone() {
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
       const now = ctx.currentTime;
 
-      // Note 1: E5 (659.25Hz)
+      // Note 1: High ethereal chime (880Hz - A5)
       const osc1 = ctx.createOscillator();
       const gain1 = ctx.createGain();
       osc1.type = 'sine';
-      osc1.frequency.setValueAtTime(659.25, now);
-      gain1.gain.setValueAtTime(0.12, now);
-      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+      osc1.frequency.setValueAtTime(880, now);
+      gain1.gain.setValueAtTime(0.08, now);
+      gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
       osc1.connect(gain1);
       gain1.connect(ctx.destination);
       osc1.start(now);
-      osc1.stop(now + 0.18);
+      osc1.stop(now + 0.35);
 
-      // Note 2: B5 (987.77Hz)
+      // Note 2: E6 (1318.5Hz)
       const osc2 = ctx.createOscillator();
       const gain2 = ctx.createGain();
       osc2.type = 'sine';
-      osc2.frequency.setValueAtTime(987.77, now + 0.08);
-      gain2.gain.setValueAtTime(0.14, now + 0.08);
-      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc2.frequency.setValueAtTime(1318.5, now + 0.06);
+      gain2.gain.setValueAtTime(0.06, now + 0.06);
+      gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.45);
       osc2.connect(gain2);
       gain2.connect(ctx.destination);
-      osc2.start(now + 0.08);
-      osc2.stop(now + 0.35);
-    } catch (e) {
-      // Audio autoplay policy fallback
-    }
-  }
-
-  function playSoftClickSound() {
-    try {
-      const ctx = getAudioContext();
-      if (!ctx) return;
-      const now = ctx.currentTime;
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'triangle';
-      osc.frequency.setValueAtTime(440, now);
-      gain.gain.setValueAtTime(0.04, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.05);
+      osc2.start(now + 0.06);
+      osc2.stop(now + 0.45);
     } catch (e) {}
   }
 
   /* --------------------------------------------------------------------------
-     3. CANON CONFETTI CELEBRATION
+     3. SPHERE CLICK INTERACTION & CONFETTI
      -------------------------------------------------------------------------- */
-  function fireConfettiBurst() {
-    if (typeof confetti === 'function') {
-      confetti({
-        particleCount: 75,
-        spread: 65,
-        origin: { y: 0.75 },
-        colors: ['#6366f1', '#10b981', '#f59e0b', '#ec4899', '#8b5cf6']
-      });
-    }
-  }
+  if (sphere) {
+    sphere.addEventListener('click', (e) => {
+      playHarmonicTone();
 
-  const testConfettiBtn = document.getElementById('trigger-confetti-btn');
-  if (testConfettiBtn) {
-    testConfettiBtn.addEventListener('click', () => {
-      playSuccessTone();
-      fireConfettiBurst();
-    });
-  }
+      if (typeof confetti === 'function') {
+        const rect = sphere.getBoundingClientRect();
+        const originX = (rect.left + rect.width / 2) / window.innerWidth;
+        const originY = (rect.top + rect.height / 2) / window.innerHeight;
 
-  /* --------------------------------------------------------------------------
-     4. INTERACTIVE SANDBOX PLAYGROUND
-     -------------------------------------------------------------------------- */
-  const demoInput = document.getElementById('demo-task-input');
-  const demoPrioSelect = document.getElementById('demo-prio-select');
-  const demoAddBtn = document.getElementById('demo-add-btn');
-  const demoContainer = document.getElementById('demo-task-container');
-  const demoCountSpan = document.getElementById('demo-task-count');
-
-  function updateSandboxCount() {
-    if (!demoContainer || !demoCountSpan) return;
-    const items = demoContainer.querySelectorAll('.demo-task-row');
-    demoCountSpan.textContent = items.length;
-  }
-
-  function attachRowListeners(row) {
-    const checkBtn = row.querySelector('.demo-check-btn');
-    const delBtn = row.querySelector('.demo-del-btn');
-
-    if (checkBtn) {
-      checkBtn.addEventListener('click', () => {
-        row.classList.toggle('checked');
-        if (row.classList.contains('checked')) {
-          playSuccessTone();
-          fireConfettiBurst();
-        } else {
-          playSoftClickSound();
-        }
-      });
-    }
-
-    if (delBtn) {
-      delBtn.addEventListener('click', () => {
-        playSoftClickSound();
-        row.style.transform = 'translateX(20px)';
-        row.style.opacity = '0';
-        setTimeout(() => {
-          row.remove();
-          updateSandboxCount();
-        }, 200);
-      });
-    }
-  }
-
-  // Attach to existing pre-rendered rows
-  if (demoContainer) {
-    demoContainer.querySelectorAll('.demo-task-row').forEach(attachRowListeners);
-  }
-
-  function addSandboxTask() {
-    if (!demoInput || !demoContainer) return;
-    const title = demoInput.value.trim();
-    if (!title) {
-      demoInput.focus();
-      return;
-    }
-
-    const priority = demoPrioSelect ? demoPrioSelect.value : 'High';
-    let badgeClass = 'badge-high';
-    if (priority === 'Urgent') badgeClass = 'badge-urgent';
-    if (priority === 'Medium') badgeClass = 'badge-medium';
-    if (priority === 'Low') badgeClass = 'badge-low';
-
-    const row = document.createElement('div');
-    row.className = 'demo-task-row';
-    row.innerHTML = `
-      <button class="demo-check-btn" title="Mark Done" aria-label="Mark task done">
-        <i data-lucide="check" class="check-mark-icon"></i>
-      </button>
-      <span class="demo-title">${escapeHTML(title)}</span>
-      <span class="demo-badge ${badgeClass}">${priority}</span>
-      <button class="demo-del-btn" title="Delete task"><i data-lucide="trash-2"></i></button>
-    `;
-
-    demoContainer.prepend(row);
-    attachRowListeners(row);
-    if (typeof lucide !== 'undefined') {
-      lucide.createIcons();
-    }
-
-    playSoftClickSound();
-    demoInput.value = '';
-    demoInput.focus();
-    updateSandboxCount();
-  }
-
-  if (demoAddBtn) {
-    demoAddBtn.addEventListener('click', addSandboxTask);
-  }
-
-  if (demoInput) {
-    demoInput.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        addSandboxTask();
+        confetti({
+          particleCount: 45,
+          spread: 70,
+          origin: { x: originX, y: originY },
+          colors: ['#a7f3d0', '#38bdf8', '#818cf8', '#c084fc']
+        });
       }
     });
   }
 
-  function escapeHTML(str) {
-    const p = document.createElement('p');
-    p.textContent = str;
-    return p.innerHTML;
+  /* --------------------------------------------------------------------------
+     4. INTERACTIVE CARDS & MODAL
+     -------------------------------------------------------------------------- */
+  const modal = document.getElementById('nova-modal');
+  const modalTitle = document.getElementById('modal-title');
+  const modalDesc = document.getElementById('modal-desc');
+  const modalClose = document.getElementById('modal-close');
+  const modalBackdrop = document.getElementById('modal-backdrop');
+
+  function openCardModal(title, desc) {
+    playHarmonicTone();
+    if (modalTitle) modalTitle.textContent = title;
+    if (modalDesc) modalDesc.textContent = desc;
+    if (modal) modal.classList.add('active');
   }
 
-  /* --------------------------------------------------------------------------
-     5. FAQ ACCORDION
-     -------------------------------------------------------------------------- */
-  const faqItems = document.querySelectorAll('.faq-item');
-  faqItems.forEach((item) => {
-    const questionBtn = item.querySelector('.faq-question');
-    if (questionBtn) {
-      questionBtn.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        // Close all others
-        faqItems.forEach((other) => other.classList.remove('open'));
-        if (!isOpen) {
-          item.classList.add('open');
-          playSoftClickSound();
-        }
-      });
-    }
+  function closeModal() {
+    if (modal) modal.classList.remove('active');
+  }
+
+  if (modalClose) modalClose.addEventListener('click', closeModal);
+  if (modalBackdrop) modalBackdrop.addEventListener('click', closeModal);
+
+  floatingCards.forEach((card) => {
+    card.addEventListener('click', () => {
+      const title = card.getAttribute('data-title') || 'AI Platform Capability';
+      const desc = card.getAttribute('data-desc') || 'Designed to work alongside your team.';
+      openCardModal(title, desc);
+    });
   });
 
   /* --------------------------------------------------------------------------
-     6. MOBILE MENU TOGGLE
+     5. MOBILE MENU TOGGLE
      -------------------------------------------------------------------------- */
-  const mobileToggle = document.getElementById('mobile-toggle-btn');
-  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileToggle = document.getElementById('nova-mobile-toggle');
+  const mobileMenu = document.getElementById('nova-mobile-menu');
 
   if (mobileToggle && mobileMenu) {
     mobileToggle.addEventListener('click', () => {
       mobileMenu.classList.toggle('active');
-    });
-
-    mobileMenu.querySelectorAll('.mobile-link').forEach((link) => {
-      link.addEventListener('click', () => {
-        mobileMenu.classList.remove('active');
-      });
     });
   }
 });
