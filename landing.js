@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* --------------------------------------------------------------------------
-     1. SOUNDTRACK AUDIO CONTROLLER (Plays the uploaded video soundtrack)
+     1. SOUNDTRACK AUDIO CONTROLLER
      -------------------------------------------------------------------------- */
   const audio = document.getElementById('bg-soundtrack');
   const soundBtn = document.getElementById('sound-btn');
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     audio.play().then(() => {
       updateAudioUI(true);
     }).catch(() => {
-      // User gesture needed
+      // Browser autoplay policy requires user gesture
     });
   }
 
@@ -73,7 +73,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Auto-start soundtrack on first user gesture anywhere on the page
+  // Auto-start soundtrack on first user click or keydown anywhere
   function onFirstUserGesture() {
     if (!isPlaying) {
       startAudio();
@@ -87,23 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('keydown', onFirstUserGesture, { once: true });
   document.addEventListener('touchstart', onFirstUserGesture, { once: true });
 
-  // Attempt autoplay immediately
+  // Initial autoplay attempt
   startAudio();
-
-  /* --------------------------------------------------------------------------
-     2. MOBILE MENU TOGGLE
-     -------------------------------------------------------------------------- */
-  const mobileBtn = document.getElementById('nav-mobile-btn');
-  const mobileMenu = document.getElementById('reflect-mobile-dropdown');
-
-  if (mobileBtn && mobileMenu) {
-    mobileBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      mobileMenu.classList.toggle('active');
-    });
-
-    document.addEventListener('click', () => {
-      mobileMenu.classList.remove('active');
-    });
-  }
 });

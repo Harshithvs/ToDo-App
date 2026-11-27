@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Reflect — Think better with Reflect</title>
-  <meta name="description" content="Never miss a note, idea or connection. Take notes and manage intelligence using AI.">
+  <meta name="description" content="Never miss a note, idea or connection. Take notes using AI.">
 
-  <!-- Google Fonts: Inter / Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -17,116 +17,68 @@
   <!-- Main Stylesheet -->
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="reflect-body">
+<body class="reflect-clean-body">
 
   <!-- =========================================================================
-       AUDIO SOUNDTRACK ELEMENT (Same audio from uploaded video)
+       AUDIO SOUNDTRACK ELEMENT (Looping Soundtrack)
        ========================================================================= -->
   <audio id="bg-soundtrack" src="hero-video.mp4" loop preload="auto"></audio>
 
   <!-- =========================================================================
-       BACKGROUND CANVAS & GLOW HORIZON (Reflect Design)
+       FLOATING SOUND CONTROLLER & BANNER
        ========================================================================= -->
-  <div class="reflect-stage">
-    <!-- Direct High-Res Image Display from User Upload -->
-    <img src="reflect-bg.jpg" alt="Reflect Luminous Event Horizon" class="reflect-bg-img" id="reflect-bg-img">
-
-    <!-- Luminous Animated Corona Atmosphere -->
-    <div class="cosmic-corona-pulse"></div>
+  <div class="floating-controls">
+    <button id="sound-btn" class="glass-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
+      <i data-lucide="volume-2" id="sound-icon"></i>
+      <span id="sound-label">Sound On</span>
+    </button>
   </div>
 
-  <!-- Audio Toast Notification -->
   <div class="sound-toast" id="sound-toast">
     <i data-lucide="volume-2" class="toast-icon"></i>
     <span>Soundtrack active! Click anywhere to toggle audio 🎵</span>
   </div>
 
   <!-- =========================================================================
-       TOP NAVIGATION BAR
+       MAIN SHOWCASE STAGE (No overlapping text; clean, crisp image)
        ========================================================================= -->
-  <header class="reflect-header">
-    <nav class="reflect-nav container">
-      <!-- Left Brand: Swirl Globe Icon + Reflect -->
-      <a href="index.html" class="reflect-brand">
-        <div class="brand-swirl-icon">
-          <svg viewBox="0 0 24 24" fill="none" class="reflect-svg">
-            <circle cx="12" cy="12" r="10" stroke="#ffffff" stroke-width="2" stroke-opacity="0.9" />
-            <path d="M12 2C6.48 2 2 6.48 2 12C6.48 12 12 6.48 12 2Z" fill="#a855f7" />
-            <circle cx="12" cy="12" r="4" fill="#ffffff" />
-          </svg>
-        </div>
-        <span class="reflect-brand-text">Reflect</span>
-      </a>
+  <main class="reflect-stage-wrapper">
+    <div class="reflect-screen-container">
+      <!-- High-Resolution Pristine Image from Upload -->
+      <img src="reflect-bg.jpg" alt="Reflect AI Interface" class="reflect-main-image">
 
-      <!-- Center Capsule Menu -->
-      <div class="reflect-center-capsule">
-        <a href="app.html" class="capsule-item">Product</a>
-        <a href="app.html" class="capsule-item">Pricing</a>
-        <a href="app.html" class="capsule-item">Company</a>
-        <a href="app.html" class="capsule-item">Blog</a>
-        <a href="app.html" class="capsule-item">Changelog</a>
-      </div>
+      <!-- Subtle Ambient Glow Horizon Pulse -->
+      <div class="horizon-subtle-glow"></div>
 
-      <!-- Right Action Items -->
-      <div class="reflect-right-actions">
-        <!-- Audio Soundtrack Controller Button -->
-        <button id="sound-btn" class="nav-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
-          <i data-lucide="volume-2" id="sound-icon"></i>
-          <span id="sound-label">Sound On</span>
-        </button>
+      <!-- Invisible Interactive Hotspot Overlay (Matches buttons in image) -->
+      <div class="hotspot-map-overlay">
+        <!-- Brand Home Hotspot -->
+        <a href="index.html" class="spot spot-brand" title="Reflect Home"></a>
 
-        <a href="app.html" class="nav-btn-text">Login</a>
-        <a href="app.html" class="nav-btn-trial">Start free trial</a>
+        <!-- Top Nav Links Hotspots -->
+        <a href="app.html" class="spot spot-nav spot-product" title="Product"></a>
+        <a href="app.html" class="spot spot-nav spot-pricing" title="Pricing"></a>
+        <a href="app.html" class="spot spot-nav spot-company" title="Company"></a>
+        <a href="app.html" class="spot spot-nav spot-blog" title="Blog"></a>
+        <a href="app.html" class="spot spot-nav spot-changelog" title="Changelog"></a>
 
-        <!-- Mobile Toggle -->
-        <button class="nav-mobile-toggle" id="nav-mobile-btn" aria-label="Toggle menu">
-          <i data-lucide="menu"></i>
-        </button>
-      </div>
-    </nav>
+        <!-- Login & Start Free Trial Hotspots -->
+        <a href="app.html" class="spot spot-login" title="Login to Dashboard"></a>
+        <a href="app.html" class="spot spot-trial" title="Start Free Trial">
+          <span class="spot-ripple"></span>
+        </a>
 
-    <!-- Mobile Dropdown -->
-    <div class="reflect-mobile-menu" id="reflect-mobile-dropdown">
-      <a href="app.html" class="mob-item">Product</a>
-      <a href="app.html" class="mob-item">Pricing</a>
-      <a href="app.html" class="mob-item">Company</a>
-      <a href="app.html" class="mob-item">Changelog</a>
-      <a href="app.html" class="nav-btn-trial mob-trial-btn">Start free trial →</a>
-    </div>
-  </header>
+        <!-- Center AI Badge Hotspot -->
+        <a href="app.html" class="spot spot-badge" title="Take Notes Using AI"></a>
 
-  <!-- =========================================================================
-       HERO CENTER SECTION
-       ========================================================================= -->
-  <main class="reflect-hero-main">
-    <div class="hero-inner-container">
-      
-      <!-- AI Pill Tag -->
-      <div class="hero-ai-badge">
-        <i data-lucide="sparkles" class="badge-sparkle-icon"></i>
-        <span>Take notes using AI</span>
-      </div>
-
-      <!-- Master Headline -->
-      <h1 class="hero-master-title">
-        Think better with Reflect
-      </h1>
-
-      <!-- Subtitle -->
-      <p class="hero-subtext">
-        Never miss a note, idea or connection.
-      </p>
-
-      <!-- Interactive Hotspot / Direct Launch Overlay to app.html -->
-      <div class="hero-preview-dock">
-        <a href="app.html" class="preview-dock-overlay" title="Launch Interactive Dashboard">
-          <span class="dock-hover-hint">
+        <!-- Bottom Dashboard Dock Hotspot -->
+        <a href="app.html" class="spot spot-bottom-dock" title="Launch Interactive Intelligence Dashboard">
+          <div class="dock-pill-indicator">
             <i data-lucide="arrow-up-right"></i>
-            <span>Open Intelligence Dashboard</span>
-          </span>
+            <span>Launch Dashboard</span>
+          </div>
         </a>
       </div>
-
     </div>
   </main>
 
