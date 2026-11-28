@@ -1,8 +1,7 @@
 /**
- * Agex AI Workspace Landing Page Script
- * Reference: Behance AI Notes Landing Page (Project 245146907)
- * Interactive Features: Audio soundtrack controller, Lucide icons,
- * 3D dashboard tilt parallax, interactive chart hover, and seamless app forwarding.
+ * NexusMotion — Modern SaaS Opener Landing Page Script
+ * Interactive Features: Looped video controller, soundtrack audio management,
+ * Lucide icons, 3D cursor stage parallax, and squircle card dynamics.
  */
 
 (function () {
@@ -13,10 +12,9 @@
   const soundBtn = document.getElementById('sound-toggle-btn');
   const soundText = document.getElementById('sound-status-text');
   const soundToast = document.getElementById('sound-toast');
-  const launchForm = document.getElementById('launch-form');
-  const taskInput = document.getElementById('task-input-prompt');
-  const dashboard = document.getElementById('interactive-dashboard');
-  const chartBars = document.querySelectorAll('.bar-col');
+  const motionStage = document.getElementById('motion-stage');
+  const video = document.getElementById('saas-video-loop');
+  const squircleCards = document.querySelectorAll('.floating-squircle');
 
   let isAudioPlaying = false;
   let userGestureTriggered = false;
@@ -25,6 +23,18 @@
   function initIcons() {
     if (window.lucide) {
       window.lucide.createIcons();
+    }
+  }
+
+  // Ensure Video Autoplays
+  function setupVideo() {
+    if (!video) return;
+    video.muted = true;
+    const playPromise = video.play();
+    if (playPromise !== undefined) {
+      playPromise.catch(err => {
+        console.log('Video autoplay deferred:', err);
+      });
     }
   }
 
@@ -40,7 +50,7 @@
         soundBtn.classList.add('playing');
         if (soundText) soundText.textContent = 'Playing';
       }).catch(err => {
-        console.log('Audio playback pending user interaction', err);
+        console.log('Audio autoplay prevented:', err);
       });
     }
 
@@ -82,68 +92,55 @@
     }, 4000);
   }
 
-  // Launch Form Submission Handler
-  function setupForm() {
-    if (!launchForm) return;
+  // 3D Parallax Tilt for Video Showcase Stage
+  function setupParallax() {
+    if (!motionStage) return;
 
-    launchForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const val = taskInput ? taskInput.value.trim() : '';
-      if (val) {
-        // Save prompt into session for pre-filling in app if needed
-        try {
-          sessionStorage.setItem('agex_incoming_task', val);
-        } catch (err) {}
-      }
-      window.location.href = 'app.html';
-    });
-  }
-
-  // 3D Parallax Tilt for Dashboard Mockup
-  function setupDashboardTilt() {
-    if (!dashboard) return;
-
-    dashboard.addEventListener('mousemove', (e) => {
-      const rect = dashboard.getBoundingClientRect();
+    motionStage.addEventListener('mousemove', (e) => {
+      const rect = motionStage.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
 
-      const tiltX = (y / (rect.height / 2)) * -4;
-      const tiltY = (x / (rect.width / 2)) * 4;
+      const tiltX = (y / (rect.height / 2)) * -8;
+      const tiltY = (x / (rect.width / 2)) * 8;
 
-      dashboard.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.01)`;
-    });
+      const card = motionStage.querySelector('.video-showcase-card');
+      if (card) {
+        card.style.transform = `perspective(1000px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.02)`;
+      }
 
-    dashboard.addEventListener('mouseleave', () => {
-      dashboard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)';
-    });
-  }
-
-  // Interactive Chart Bar Hovers
-  function setupChartBars() {
-    chartBars.forEach(bar => {
-      bar.addEventListener('mouseenter', () => {
-        const fill = bar.querySelector('.bar-fill');
-        if (fill && !fill.classList.contains('highlight')) {
-          fill.style.background = '#38BDF8';
-        }
+      squircleCards.forEach((sq, idx) => {
+        const factor = (idx + 1) * 0.05;
+        sq.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
       });
+    });
 
-      bar.addEventListener('mouseleave', () => {
-        const fill = bar.querySelector('.bar-fill');
-        if (fill && !fill.classList.contains('highlight') && !fill.classList.contains('teal-tone')) {
-          fill.style.background = '#1E293B';
-        }
+    motionStage.addEventListener('mouseleave', () => {
+      const card = motionStage.querySelector('.video-showcase-card');
+      if (card) {
+        card.style.transform = '';
+      }
+      squircleCards.forEach(sq => {
+        sq.style.transform = '';
       });
     });
   }
 
-  // Initialize all modules when DOM is loaded
+  // Squircle Click Forwarding
+  function setupSquircles() {
+    squircleCards.forEach(sq => {
+      sq.addEventListener('click', () => {
+        window.location.href = 'app.html';
+      });
+    });
+  }
+
+  // Document Ready Initialization
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
+    setupVideo();
     setupAudio();
-    setupForm();
-    setupDashboardTilt();
-    setupChartBars();
+    setupParallax();
+    setupSquircles();
   });
 })();
