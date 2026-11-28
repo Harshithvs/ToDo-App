@@ -1,7 +1,8 @@
 /**
- * Nova AI / NexusFlow Landing Page Script
- * Interactive features: Audio soundtrack management, Lucide icons,
- * 3D celestial orb hover dynamics, and bento card interactions.
+ * Agex AI Workspace Landing Page Script
+ * Reference: Behance AI Notes Landing Page (Project 245146907)
+ * Interactive Features: Audio soundtrack controller, Lucide icons,
+ * 3D dashboard tilt parallax, interactive chart hover, and seamless app forwarding.
  */
 
 (function () {
@@ -12,8 +13,10 @@
   const soundBtn = document.getElementById('sound-toggle-btn');
   const soundText = document.getElementById('sound-status-text');
   const soundToast = document.getElementById('sound-toast');
-  const orbStage = document.querySelector('.orb-stage');
-  const floatingBadges = document.querySelectorAll('.floating-badge');
+  const launchForm = document.getElementById('launch-form');
+  const taskInput = document.getElementById('task-input-prompt');
+  const dashboard = document.getElementById('interactive-dashboard');
+  const chartBars = document.querySelectorAll('.bar-col');
 
   let isAudioPlaying = false;
   let userGestureTriggered = false;
@@ -29,54 +32,49 @@
   function setupAudio() {
     if (!audio || !soundBtn) return;
 
-    // Set modest ambient volume
     audio.volume = 0.45;
 
-    function playSoundtrack() {
+    function playAudio() {
       audio.play().then(() => {
         isAudioPlaying = true;
         soundBtn.classList.add('playing');
         if (soundText) soundText.textContent = 'Playing';
       }).catch(err => {
-        // Autoplay policy prevented immediate playback
         console.log('Audio playback pending user interaction', err);
       });
     }
 
-    function pauseSoundtrack() {
+    function pauseAudio() {
       audio.pause();
       isAudioPlaying = false;
       soundBtn.classList.remove('playing');
       if (soundText) soundText.textContent = 'Muted';
     }
 
-    // Toggle button click
     soundBtn.addEventListener('click', (e) => {
       e.stopPropagation();
       if (isAudioPlaying) {
-        pauseSoundtrack();
+        pauseAudio();
       } else {
-        playSoundtrack();
+        playAudio();
       }
     });
 
-    // Auto-attempt playback on first user interaction anywhere on page
-    const enableAudioOnGesture = () => {
+    const enableOnFirstGesture = () => {
       if (!userGestureTriggered) {
         userGestureTriggered = true;
-        playSoundtrack();
-        showSoundToast();
+        playAudio();
+        showToast();
       }
-      document.removeEventListener('click', enableAudioOnGesture);
-      document.removeEventListener('keydown', enableAudioOnGesture);
+      document.removeEventListener('click', enableOnFirstGesture);
+      document.removeEventListener('keydown', enableOnFirstGesture);
     };
 
-    document.addEventListener('click', enableAudioOnGesture, { once: true });
-    document.addEventListener('keydown', enableAudioOnGesture, { once: true });
+    document.addEventListener('click', enableOnFirstGesture, { once: true });
+    document.addEventListener('keydown', enableOnFirstGesture, { once: true });
   }
 
-  // Toast Notification
-  function showSoundToast() {
+  function showToast() {
     if (!soundToast) return;
     soundToast.classList.add('show');
     setTimeout(() => {
@@ -84,54 +82,68 @@
     }, 4000);
   }
 
-  // Interactive 3D Cursor Tilt for Celestial Orb Stage
-  function setupOrbParallax() {
-    if (!orbStage) return;
+  // Launch Form Submission Handler
+  function setupForm() {
+    if (!launchForm) return;
 
-    orbStage.addEventListener('mousemove', (e) => {
-      const rect = orbStage.getBoundingClientRect();
+    launchForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = taskInput ? taskInput.value.trim() : '';
+      if (val) {
+        // Save prompt into session for pre-filling in app if needed
+        try {
+          sessionStorage.setItem('agex_incoming_task', val);
+        } catch (err) {}
+      }
+      window.location.href = 'app.html';
+    });
+  }
+
+  // 3D Parallax Tilt for Dashboard Mockup
+  function setupDashboardTilt() {
+    if (!dashboard) return;
+
+    dashboard.addEventListener('mousemove', (e) => {
+      const rect = dashboard.getBoundingClientRect();
       const x = e.clientX - rect.left - rect.width / 2;
       const y = e.clientY - rect.top - rect.height / 2;
 
-      const tiltX = (y / (rect.height / 2)) * -12;
-      const tiltY = (x / (rect.width / 2)) * 12;
+      const tiltX = (y / (rect.height / 2)) * -4;
+      const tiltY = (x / (rect.width / 2)) * 4;
 
-      const sphere = orbStage.querySelector('.celestial-sphere');
-      if (sphere) {
-        sphere.style.transform = `translate(${x * 0.05}px, ${y * 0.05}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
-      }
-
-      floatingBadges.forEach((badge, idx) => {
-        const factor = (idx + 1) * 0.04;
-        badge.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
-      });
+      dashboard.style.transform = `perspective(1200px) rotateX(${tiltX}deg) rotateY(${tiltY}deg) scale(1.01)`;
     });
 
-    orbStage.addEventListener('mouseleave', () => {
-      const sphere = orbStage.querySelector('.celestial-sphere');
-      if (sphere) {
-        sphere.style.transform = '';
-      }
-      floatingBadges.forEach(badge => {
-        badge.style.transform = '';
+    dashboard.addEventListener('mouseleave', () => {
+      dashboard.style.transform = 'perspective(1200px) rotateX(0deg) rotateY(0deg) scale(1)';
+    });
+  }
+
+  // Interactive Chart Bar Hovers
+  function setupChartBars() {
+    chartBars.forEach(bar => {
+      bar.addEventListener('mouseenter', () => {
+        const fill = bar.querySelector('.bar-fill');
+        if (fill && !fill.classList.contains('highlight')) {
+          fill.style.background = '#38BDF8';
+        }
+      });
+
+      bar.addEventListener('mouseleave', () => {
+        const fill = bar.querySelector('.bar-fill');
+        if (fill && !fill.classList.contains('highlight') && !fill.classList.contains('teal-tone')) {
+          fill.style.background = '#1E293B';
+        }
       });
     });
   }
 
-  // Badge Click Navigation to App
-  function setupBadges() {
-    floatingBadges.forEach(badge => {
-      badge.addEventListener('click', () => {
-        window.location.href = 'app.html';
-      });
-    });
-  }
-
-  // Document Ready Initialization
+  // Initialize all modules when DOM is loaded
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
     setupAudio();
-    setupOrbParallax();
-    setupBadges();
+    setupForm();
+    setupDashboardTilt();
+    setupChartBars();
   });
 })();
