@@ -3,84 +3,381 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Reflect — Think better with Reflect</title>
-  <meta name="description" content="Never miss a note, idea or connection. Take notes using AI.">
+  <title>NexusFlow AI — AI that turns ideas into action</title>
+  <meta name="description" content="Next-generation AI productivity suite. Seamlessly manage expenses, intelligent task workflows, and real-time analytics with 100% client-side privacy.">
 
-  <!-- Google Fonts: Plus Jakarta Sans -->
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Main Stylesheet -->
+  <!-- Stylesheet -->
   <link rel="stylesheet" href="landing.css">
 </head>
-<body class="reflect-clean-body">
+<body class="nova-body">
+
+  <!-- Background Ambient Glow & Starfield Canvas -->
+  <div class="bg-stars"></div>
+  <div class="glow-orb glow-top-right"></div>
+  <div class="glow-orb glow-center-violet"></div>
+  <div class="glow-orb glow-bottom-cyan"></div>
+  <div class="grid-overlay"></div>
+
+  <!-- Audio Soundtrack Element -->
+  <audio id="hero-soundtrack" src="hero-video.mp4" loop preload="auto"></audio>
 
   <!-- =========================================================================
-       AUDIO SOUNDTRACK ELEMENT (Looping Soundtrack)
+       NAVIGATION BAR (Floating Frosted Glass Pill)
        ========================================================================= -->
-  <audio id="bg-soundtrack" src="hero-video.mp4" loop preload="auto"></audio>
+  <header class="nova-nav-wrapper">
+    <nav class="nova-nav">
+      <!-- Brand Logo -->
+      <a href="index.html" class="nav-brand">
+        <span class="brand-sparkle">✦</span>
+        <span class="brand-title">NOVA<span class="brand-sub">AI</span></span>
+      </a>
 
-  <!-- =========================================================================
-       FLOATING SOUND CONTROLLER & BANNER
-       ========================================================================= -->
-  <div class="floating-controls">
-    <button id="sound-btn" class="glass-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
-      <i data-lucide="volume-2" id="sound-icon"></i>
-      <span id="sound-label">Sound On</span>
-    </button>
-  </div>
+      <!-- Desktop Links -->
+      <div class="nav-links">
+        <a href="#capabilities" class="nav-link">Product <i data-lucide="chevron-down" class="nav-arrow"></i></a>
+        <a href="#capabilities" class="nav-link">Solutions <i data-lucide="chevron-down" class="nav-arrow"></i></a>
+        <a href="#preview" class="nav-link">Resources <i data-lucide="chevron-down" class="nav-arrow"></i></a>
+        <a href="#preview" class="nav-link">Pricing</a>
+      </div>
 
-  <div class="sound-toast" id="sound-toast">
-    <i data-lucide="volume-2" class="toast-icon"></i>
-    <span>Soundtrack active! Click anywhere to toggle audio 🎵</span>
-  </div>
+      <!-- Action Pill Group -->
+      <div class="nav-actions">
+        <!-- Interactive Sound Toggle -->
+        <button id="sound-toggle-btn" class="nav-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
+          <span class="sound-wave-bars">
+            <span class="bar bar-1"></span>
+            <span class="bar bar-2"></span>
+            <span class="bar bar-3"></span>
+          </span>
+          <span id="sound-status-text">Sound</span>
+        </button>
 
-  <!-- =========================================================================
-       MAIN SHOWCASE STAGE (No overlapping text; clean, crisp image)
-       ========================================================================= -->
-  <main class="reflect-stage-wrapper">
-    <div class="reflect-screen-container">
-      <!-- High-Resolution Pristine Image from Upload -->
-      <img src="reflect-bg.jpg" alt="Reflect AI Interface" class="reflect-main-image">
-
-      <!-- Subtle Ambient Glow Horizon Pulse -->
-      <div class="horizon-subtle-glow"></div>
-
-      <!-- Invisible Interactive Hotspot Overlay (Matches buttons in image) -->
-      <div class="hotspot-map-overlay">
-        <!-- Brand Home Hotspot -->
-        <a href="index.html" class="spot spot-brand" title="Reflect Home"></a>
-
-        <!-- Top Nav Links Hotspots -->
-        <a href="app.html" class="spot spot-nav spot-product" title="Product"></a>
-        <a href="app.html" class="spot spot-nav spot-pricing" title="Pricing"></a>
-        <a href="app.html" class="spot spot-nav spot-company" title="Company"></a>
-        <a href="app.html" class="spot spot-nav spot-blog" title="Blog"></a>
-        <a href="app.html" class="spot spot-nav spot-changelog" title="Changelog"></a>
-
-        <!-- Login & Start Free Trial Hotspots -->
-        <a href="app.html" class="spot spot-login" title="Login to Dashboard"></a>
-        <a href="app.html" class="spot spot-trial" title="Start Free Trial">
-          <span class="spot-ripple"></span>
-        </a>
-
-        <!-- Center AI Badge Hotspot -->
-        <a href="app.html" class="spot spot-badge" title="Take Notes Using AI"></a>
-
-        <!-- Bottom Dashboard Dock Hotspot -->
-        <a href="app.html" class="spot spot-bottom-dock" title="Launch Interactive Intelligence Dashboard">
-          <div class="dock-pill-indicator">
-            <i data-lucide="arrow-up-right"></i>
-            <span>Launch Dashboard</span>
-          </div>
+        <!-- Primary Launch Button -->
+        <a href="app.html" class="nav-cta-btn">
+          <span>Get Started</span>
+          <i data-lucide="arrow-right" class="cta-arrow"></i>
         </a>
       </div>
+    </nav>
+  </header>
+
+  <!-- =========================================================================
+       HERO SECTION (2-Column Nova AI Stage)
+       ========================================================================= -->
+  <section class="nova-hero-section">
+    <div class="hero-container">
+      
+      <!-- Left Column: Typography & CTAs -->
+      <div class="hero-content">
+        <!-- Announcement Pill -->
+        <div class="hero-chip">
+          <span class="chip-dot"></span>
+          <span class="chip-text">THE NEXT GENERATION AI PLATFORM</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="hero-title">
+          AI that turns <br>
+          <span class="gradient-text">ideas into action.</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="hero-description">
+          Build, automate, and create faster with intelligent tools designed to work alongside your team.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="hero-buttons">
+          <a href="app.html" class="btn-primary-glow">
+            <span>Start Creating</span>
+          </a>
+          <a href="#capabilities" class="btn-secondary-glass">
+            <span>Explore Platform</span>
+            <i data-lucide="arrow-right" class="btn-arrow"></i>
+          </a>
+        </div>
+
+        <!-- Micro Feature Badges -->
+        <div class="hero-micro-metrics">
+          <div class="metric-item">
+            <span class="metric-val">100%</span>
+            <span class="metric-lbl">Private & Local</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric-item">
+            <span class="metric-val">0ms</span>
+            <span class="metric-lbl">Sync Latency</span>
+          </div>
+          <div class="metric-sep"></div>
+          <div class="metric-item">
+            <span class="metric-val">2-in-1</span>
+            <span class="metric-lbl">Tasks + Finance</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Glowing 3D Celestial Orb & Orbiting Cards -->
+      <div class="hero-visual">
+        <div class="orb-stage">
+          
+          <!-- Outer Atmospheric Glow -->
+          <div class="orb-corona"></div>
+
+          <!-- The Central 3D Celestial Orb -->
+          <div class="celestial-sphere">
+            <div class="sphere-texture"></div>
+            <div class="sphere-specular"></div>
+            <div class="sphere-inner-shadow"></div>
+          </div>
+
+          <!-- Elliptical Orbit Rings with Glowing Perspective -->
+          <div class="orbit-ring ring-horizontal">
+            <div class="orbit-node node-1"></div>
+          </div>
+          <div class="orbit-ring ring-tilted">
+            <div class="orbit-node node-2"></div>
+          </div>
+
+          <!-- Floating Frosted Glass Action Badges -->
+          <!-- Top Left Badge: Sparkle -->
+          <div class="floating-badge badge-top-left" title="AI Intelligence">
+            <div class="badge-icon-box">
+              <i data-lucide="sparkles"></i>
+            </div>
+          </div>
+
+          <!-- Top Right Badge: Workflows -->
+          <div class="floating-badge badge-top-right" title="Automated Workflows">
+            <div class="badge-icon-box">
+              <i data-lucide="network"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Left Badge: Smart Analytics -->
+          <div class="floating-badge badge-bottom-left" title="Financial Analytics">
+            <div class="badge-icon-box">
+              <i data-lucide="bar-chart-2"></i>
+            </div>
+          </div>
+
+          <!-- Bottom Right Badge: Creative Generation -->
+          <div class="floating-badge badge-bottom-right" title="Creative Generation">
+            <div class="badge-icon-box">
+              <i data-lucide="sparkle"></i>
+            </div>
+          </div>
+
+          <!-- Pedestal Glow Floor / Horizon Base -->
+          <div class="orb-pedestal-glow"></div>
+          <div class="orb-floor-rings">
+            <div class="floor-ring floor-ring-1"></div>
+            <div class="floor-ring floor-ring-2"></div>
+            <div class="floor-ring floor-ring-3"></div>
+          </div>
+        </div>
+      </div>
+
     </div>
-  </main>
+  </section>
+
+  <!-- =========================================================================
+       CAPABILITIES SECTION (4 Bento Cards matching Nova AI bottom strip)
+       ========================================================================= -->
+  <section class="nova-capabilities-section" id="capabilities">
+    <div class="section-container">
+      
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="section-kicker">— POWERFUL AI CAPABILITIES</span>
+        <h2 class="section-title">Designed for high-speed execution</h2>
+      </div>
+
+      <!-- Bento Cards Grid -->
+      <div class="capabilities-grid">
+        
+        <!-- Card 1: Intelligent Automation -->
+        <a href="app.html" class="capability-card">
+          <div class="card-icon-wrapper icon-automation">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3 class="card-title">Intelligent Automation</h3>
+          <p class="card-desc">
+            Eliminate repetitive work and let AI handle the busy stuff.
+          </p>
+          <div class="card-hover-arrow">
+            <span>Explore module</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Card 2: AI Workflows -->
+        <a href="app.html" class="capability-card">
+          <div class="card-icon-wrapper icon-workflows">
+            <i data-lucide="git-branch"></i>
+          </div>
+          <h3 class="card-title">AI Workflows</h3>
+          <p class="card-desc">
+            Connect your tools and processes for seamless collaboration.
+          </p>
+          <div class="card-hover-arrow">
+            <span>Explore module</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Card 3: Smart Analytics -->
+        <a href="app.html" class="capability-card">
+          <div class="card-icon-wrapper icon-analytics">
+            <i data-lucide="bar-chart-3"></i>
+          </div>
+          <h3 class="card-title">Smart Analytics</h3>
+          <p class="card-desc">
+            Turn your data into clear insights and better decisions.
+          </p>
+          <div class="card-hover-arrow">
+            <span>Explore module</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </a>
+
+        <!-- Card 4: Creative Generation -->
+        <a href="app.html" class="capability-card">
+          <div class="card-icon-wrapper icon-creative">
+            <i data-lucide="sparkles"></i>
+          </div>
+          <h3 class="card-title">Creative Generation</h3>
+          <p class="card-desc">
+            Go from idea to visuals, copy and more — in seconds.
+          </p>
+          <div class="card-hover-arrow">
+            <span>Explore module</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       LIVE INTERACTIVE DASHBOARD PREVIEW DOCK (Reflect / Galxe style)
+       ========================================================================= -->
+  <section class="nova-preview-section" id="preview">
+    <div class="section-container">
+      <div class="preview-card-glass">
+        
+        <!-- Preview Glass Header -->
+        <div class="preview-header">
+          <div class="preview-window-dots">
+            <span class="win-dot red"></span>
+            <span class="win-dot yellow"></span>
+            <span class="win-dot green"></span>
+          </div>
+          <div class="preview-title-bar">
+            <i data-lucide="shield-check" class="priv-icon"></i>
+            <span>NexusFlow Intelligence Suite • 100% Air-Gapped Local Storage</span>
+          </div>
+          <a href="app.html" class="preview-launch-btn">
+            <span>Open Full App</span>
+            <i data-lucide="external-link"></i>
+          </a>
+        </div>
+
+        <!-- Preview Mock Content -->
+        <div class="preview-body">
+          <div class="preview-metric-box">
+            <span class="preview-metric-title">Net Financial Reserve</span>
+            <span class="preview-metric-val">$2,410.00</span>
+            <span class="preview-metric-tag positive">+68.8% Ratio</span>
+          </div>
+          <div class="preview-metric-box">
+            <span class="preview-metric-title">Active Task Velocity</span>
+            <span class="preview-metric-val">3 Completed Today</span>
+            <span class="preview-metric-tag highlight">Priority Matrix Active</span>
+          </div>
+          <div class="preview-metric-box">
+            <span class="preview-metric-title">Data Privacy Telemetry</span>
+            <span class="preview-metric-val">0 Cloud Requests</span>
+            <span class="preview-metric-tag safe">100% Local Encrypted</span>
+          </div>
+        </div>
+
+        <!-- Preview Quick Action Prompt Bar -->
+        <div class="preview-prompt-bar">
+          <div class="prompt-input-fake">
+            <i data-lucide="terminal" class="prompt-icon"></i>
+            <span>Ready to execute your daily goals...</span>
+          </div>
+          <a href="app.html" class="prompt-cta-btn">
+            <span>Launch Suite</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FINAL CALL TO ACTION BANNER
+       ========================================================================= -->
+  <section class="nova-cta-section">
+    <div class="cta-banner-container">
+      <div class="cta-glow-backdrop"></div>
+      <div class="cta-inner-card">
+        <span class="cta-chip">ELEVATE YOUR PRODUCTIVITY</span>
+        <h2 class="cta-title">Start turning ideas into action.</h2>
+        <p class="cta-subtitle">
+          Instant access. No registration required. Your data remains strictly in your browser.
+        </p>
+        <div class="cta-btn-wrap">
+          <a href="app.html" class="btn-primary-glow btn-large">
+            <span>Launch NexusFlow Free</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       FOOTER
+       ========================================================================= -->
+  <footer class="nova-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <span class="brand-sparkle">✦</span>
+        <span class="brand-title">NOVA<span class="brand-sub">AI</span></span>
+        <p class="footer-tagline">Intelligent task management & financial intelligence suite.</p>
+      </div>
+
+      <div class="footer-links-group">
+        <a href="app.html">Launch App</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#preview">Privacy</a>
+        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener">GitHub</a>
+      </div>
+
+      <div class="footer-status">
+        <span class="status-indicator"></span>
+        <span>All systems operational • Ready for evaluation</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Notification Toast for Sound -->
+  <div class="sound-toast" id="sound-toast">
+    <i data-lucide="volume-2" class="toast-icon"></i>
+    <span>Soundtrack active! Click anywhere to enjoy the audio ambiance 🎵</span>
+  </div>
 
   <!-- Scripts -->
   <script src="landing.js"></script>

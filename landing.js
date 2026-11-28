@@ -1,92 +1,137 @@
-/* ==========================================================================
-   Reflect — Soundtrack Audio Controller & Interactivity
-   ========================================================================== */
+/**
+ * Nova AI / NexusFlow Landing Page Script
+ * Interactive features: Audio soundtrack management, Lucide icons,
+ * 3D celestial orb hover dynamics, and bento card interactions.
+ */
 
-document.addEventListener('DOMContentLoaded', () => {
-  // Initialize Lucide icons
-  if (typeof lucide !== 'undefined') {
-    lucide.createIcons();
-  }
+(function () {
+  'use strict';
 
-  /* --------------------------------------------------------------------------
-     1. SOUNDTRACK AUDIO CONTROLLER
-     -------------------------------------------------------------------------- */
-  const audio = document.getElementById('bg-soundtrack');
-  const soundBtn = document.getElementById('sound-btn');
-  const soundIcon = document.getElementById('sound-icon');
-  const soundLabel = document.getElementById('sound-label');
+  // DOM Elements
+  const audio = document.getElementById('hero-soundtrack');
+  const soundBtn = document.getElementById('sound-toggle-btn');
+  const soundText = document.getElementById('sound-status-text');
   const soundToast = document.getElementById('sound-toast');
+  const orbStage = document.querySelector('.orb-stage');
+  const floatingBadges = document.querySelectorAll('.floating-badge');
 
-  let isPlaying = false;
+  let isAudioPlaying = false;
+  let userGestureTriggered = false;
 
-  function updateAudioUI(playing) {
-    isPlaying = playing;
-    if (soundBtn) {
-      if (playing) {
-        soundBtn.classList.remove('muted');
-        if (soundLabel) soundLabel.textContent = 'Sound On';
-        if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-2');
-      } else {
-        soundBtn.classList.add('muted');
-        if (soundLabel) soundLabel.textContent = 'Sound Off';
-        if (soundIcon) soundIcon.setAttribute('data-lucide', 'volume-x');
-      }
-      if (typeof lucide !== 'undefined') lucide.createIcons();
-    }
-
-    if (soundToast && playing) {
-      soundToast.classList.add('hidden');
+  // Initialize Lucide Icons
+  function initIcons() {
+    if (window.lucide) {
+      window.lucide.createIcons();
     }
   }
 
-  function startAudio() {
-    if (!audio) return;
-    audio.volume = 0.85;
-    audio.play().then(() => {
-      updateAudioUI(true);
-    }).catch(() => {
-      // Browser autoplay policy requires user gesture
-    });
-  }
+  // Audio Soundtrack Controls
+  function setupAudio() {
+    if (!audio || !soundBtn) return;
 
-  function toggleAudio() {
-    if (!audio) return;
-    if (audio.paused || !isPlaying) {
-      startAudio();
-    } else {
+    // Set modest ambient volume
+    audio.volume = 0.45;
+
+    function playSoundtrack() {
+      audio.play().then(() => {
+        isAudioPlaying = true;
+        soundBtn.classList.add('playing');
+        if (soundText) soundText.textContent = 'Playing';
+      }).catch(err => {
+        // Autoplay policy prevented immediate playback
+        console.log('Audio playback pending user interaction', err);
+      });
+    }
+
+    function pauseSoundtrack() {
       audio.pause();
-      updateAudioUI(false);
+      isAudioPlaying = false;
+      soundBtn.classList.remove('playing');
+      if (soundText) soundText.textContent = 'Muted';
     }
-  }
 
-  if (soundBtn) {
+    // Toggle button click
     soundBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      toggleAudio();
+      if (isAudioPlaying) {
+        pauseSoundtrack();
+      } else {
+        playSoundtrack();
+      }
+    });
+
+    // Auto-attempt playback on first user interaction anywhere on page
+    const enableAudioOnGesture = () => {
+      if (!userGestureTriggered) {
+        userGestureTriggered = true;
+        playSoundtrack();
+        showSoundToast();
+      }
+      document.removeEventListener('click', enableAudioOnGesture);
+      document.removeEventListener('keydown', enableAudioOnGesture);
+    };
+
+    document.addEventListener('click', enableAudioOnGesture, { once: true });
+    document.addEventListener('keydown', enableAudioOnGesture, { once: true });
+  }
+
+  // Toast Notification
+  function showSoundToast() {
+    if (!soundToast) return;
+    soundToast.classList.add('show');
+    setTimeout(() => {
+      soundToast.classList.remove('show');
+    }, 4000);
+  }
+
+  // Interactive 3D Cursor Tilt for Celestial Orb Stage
+  function setupOrbParallax() {
+    if (!orbStage) return;
+
+    orbStage.addEventListener('mousemove', (e) => {
+      const rect = orbStage.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+
+      const tiltX = (y / (rect.height / 2)) * -12;
+      const tiltY = (x / (rect.width / 2)) * 12;
+
+      const sphere = orbStage.querySelector('.celestial-sphere');
+      if (sphere) {
+        sphere.style.transform = `translate(${x * 0.05}px, ${y * 0.05}px) rotateX(${tiltX}deg) rotateY(${tiltY}deg)`;
+      }
+
+      floatingBadges.forEach((badge, idx) => {
+        const factor = (idx + 1) * 0.04;
+        badge.style.transform = `translate(${x * factor}px, ${y * factor}px)`;
+      });
+    });
+
+    orbStage.addEventListener('mouseleave', () => {
+      const sphere = orbStage.querySelector('.celestial-sphere');
+      if (sphere) {
+        sphere.style.transform = '';
+      }
+      floatingBadges.forEach(badge => {
+        badge.style.transform = '';
+      });
     });
   }
 
-  if (soundToast) {
-    soundToast.addEventListener('click', (e) => {
-      e.stopPropagation();
-      startAudio();
+  // Badge Click Navigation to App
+  function setupBadges() {
+    floatingBadges.forEach(badge => {
+      badge.addEventListener('click', () => {
+        window.location.href = 'app.html';
+      });
     });
   }
 
-  // Auto-start soundtrack on first user click or keydown anywhere
-  function onFirstUserGesture() {
-    if (!isPlaying) {
-      startAudio();
-    }
-    document.removeEventListener('click', onFirstUserGesture);
-    document.removeEventListener('keydown', onFirstUserGesture);
-    document.removeEventListener('touchstart', onFirstUserGesture);
-  }
-
-  document.addEventListener('click', onFirstUserGesture, { once: true });
-  document.addEventListener('keydown', onFirstUserGesture, { once: true });
-  document.addEventListener('touchstart', onFirstUserGesture, { once: true });
-
-  // Initial autoplay attempt
-  startAudio();
-});
+  // Document Ready Initialization
+  document.addEventListener('DOMContentLoaded', () => {
+    initIcons();
+    setupAudio();
+    setupOrbParallax();
+    setupBadges();
+  });
+})();
