@@ -135,122 +135,43 @@
     });
   }
 
-  // Interactive 3-Search Project Showcase inside Phone Search Bar
+  // Synced 3-Search Replacement inside Video Search Bar Scene (3.85s - 8.0s)
   function setupPhoneSearchShowcase() {
-    const typedTextEl = document.getElementById('search-typed-text');
-    const searchPill = document.getElementById('glowing-search-pill');
-    const stepPills = document.querySelectorAll('.step-pill');
-    const expectedCard = document.getElementById('search-expected-card');
-    const badgeEl = document.getElementById('expected-badge');
-    const countEl = document.getElementById('expected-step-count');
-    const titleEl = document.getElementById('expected-title');
-    const descEl = document.getElementById('expected-desc');
-    const tagsEl = document.getElementById('expected-tags');
-    const ctaLinkEl = document.getElementById('expected-cta-link');
+    const patchEl = document.getElementById('video-search-patch');
+    const typedEl = document.getElementById('patch-typed-text');
+    if (!video || !patchEl || !typedEl) return;
 
-    if (!typedTextEl || !expectedCard) return;
-
-    const projectSearches = [
-      {
-        query: 'Expense Intelligence',
-        badge: 'LIVE TELEMETRY',
-        title: 'Expense Intelligence',
-        desc: 'Track income vs. expenses, net financial reserve, and interactive Chart.js category doughnut analytics in real time.',
-        tags: ['5 Categories', 'Net Reserve', 'Doughnut Chart'],
-        cta: 'Open Expense Engine'
-      },
-      {
-        query: 'TaskFlow Manager',
-        badge: 'PRIORITY ENGINE',
-        title: 'TaskFlow Manager',
-        desc: 'Organize daily tasks with High/Med/Low priorities, due dates, instant search, undo toast & celebration confetti.',
-        tags: ['Priority Matrix', 'Undo Toast', 'Confetti FX'],
-        cta: 'Open TaskFlow'
-      },
-      {
-        query: 'Air-Gapped Privacy',
-        badge: '100% LOCAL',
-        title: 'Air-Gapped Privacy & Audio',
-        desc: 'Zero cloud servers or tracking. All records stay encrypted in browser LocalStorage with Web Audio feedback.',
-        tags: ['0 Cloud Calls', 'LocalStorage', 'Web Audio FX'],
-        cta: 'Launch Full Suite'
-      }
+    const segments = [
+      { start: 3.85, end: 5.2, text: 'Expense Intelligence' },
+      { start: 5.2, end: 6.5, text: 'TaskFlow Manager' },
+      { start: 6.5, end: 8.0, text: 'Air-Gapped Privacy' }
     ];
 
-    let activeIndex = 0;
-    let typeTimer = null;
-    let cycleTimer = null;
+    function syncPatch() {
+      const t = video.currentTime;
+      const activeSeg = segments.find(seg => t >= seg.start && t < seg.end);
 
-    function typeQuery(text) {
-      if (typeTimer) clearInterval(typeTimer);
-      typedTextEl.textContent = '';
-      let charIdx = 0;
-      typeTimer = setInterval(() => {
-        if (charIdx < text.length) {
-          typedTextEl.textContent += text.charAt(charIdx);
-          charIdx++;
-        } else {
-          clearInterval(typeTimer);
-          typeTimer = null;
+      if (activeSeg) {
+        patchEl.classList.add('active');
+        const elapsed = t - activeSeg.start;
+        const typeDuration = 0.45;
+        const progress = Math.min(1, elapsed / typeDuration);
+        const charCount = Math.max(1, Math.ceil(progress * activeSeg.text.length));
+        const nextText = activeSeg.text.slice(0, charCount);
+        if (typedEl.textContent !== nextText) {
+          typedEl.textContent = nextText;
         }
-      }, 38);
+      } else {
+        patchEl.classList.remove('active');
+        if (typedEl.textContent !== '') {
+          typedEl.textContent = '';
+        }
+      }
+
+      requestAnimationFrame(syncPatch);
     }
 
-    function renderSearchState(index) {
-      activeIndex = index % projectSearches.length;
-      const item = projectSearches[activeIndex];
-
-      stepPills.forEach((pill, idx) => {
-        pill.classList.toggle('active', idx === activeIndex);
-      });
-
-      typeQuery(item.query);
-
-      expectedCard.classList.add('is-switching');
-      setTimeout(() => {
-        if (badgeEl) badgeEl.textContent = item.badge;
-        if (countEl) countEl.textContent = `${activeIndex + 1} / ${projectSearches.length}`;
-        if (titleEl) titleEl.textContent = item.title;
-        if (descEl) descEl.textContent = item.desc;
-        if (tagsEl) {
-          tagsEl.innerHTML = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
-        }
-        if (ctaLinkEl) {
-          const span = ctaLinkEl.querySelector('span');
-          if (span) span.textContent = item.cta;
-        }
-        expectedCard.classList.remove('is-switching');
-      }, 150);
-    }
-
-    function restartAutoCycle() {
-      if (cycleTimer) clearInterval(cycleTimer);
-      cycleTimer = setInterval(() => {
-        renderSearchState((activeIndex + 1) % projectSearches.length);
-      }, 4200);
-    }
-
-    stepPills.forEach(pill => {
-      pill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const idx = parseInt(pill.getAttribute('data-search-index'), 10);
-        if (!Number.isNaN(idx)) {
-          renderSearchState(idx);
-          restartAutoCycle();
-        }
-      });
-    });
-
-    if (searchPill) {
-      searchPill.addEventListener('click', (e) => {
-        e.stopPropagation();
-        renderSearchState((activeIndex + 1) % projectSearches.length);
-        restartAutoCycle();
-      });
-    }
-
-    renderSearchState(0);
-    restartAutoCycle();
+    requestAnimationFrame(syncPatch);
   }
 
   // Document Ready Initialization
