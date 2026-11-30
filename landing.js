@@ -189,6 +189,24 @@
     requestAnimationFrame(syncScene);
   }
 
+  // Horizontal "What's new" Carousel Arrow Controls
+  function setupWhatsNewCarousel() {
+    const track = document.getElementById('whats-new-track');
+    const prevBtn = document.getElementById('whats-new-prev');
+    const nextBtn = document.getElementById('whats-new-next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    const scrollStep = 384;
+
+    prevBtn.addEventListener('click', () => {
+      track.scrollBy({ left: -scrollStep, behavior: 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      track.scrollBy({ left: scrollStep, behavior: 'smooth' });
+    });
+  }
+
   // Document Ready Initialization
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
@@ -197,5 +215,6 @@
     setupParallax();
     setupSquircles();
     setupPhoneSearchShowcase();
+    setupWhatsNewCarousel();
   });
 })();

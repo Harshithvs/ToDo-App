@@ -331,6 +331,152 @@
   </section>
 
   <!-- =========================================================================
+       "WHAT'S NEW" HORIZONTAL CAROUSEL (Inspired by Slack Updates Showcase)
+       ========================================================================= -->
+  <section class="whats-new-section" id="whats-new">
+    <div class="section-container">
+      <div class="whats-new-header">
+        <div class="whats-new-heading-group">
+          <h2 class="whats-new-title">What’s new in NexusMotion</h2>
+          <a href="app.html" class="whats-new-see-all">
+            <span>See all updates</span>
+            <i data-lucide="arrow-right"></i>
+          </a>
+        </div>
+        <div class="whats-new-controls">
+          <button type="button" class="carousel-arrow-btn" id="whats-new-prev" aria-label="Previous updates">
+            <i data-lucide="arrow-left"></i>
+          </button>
+          <button type="button" class="carousel-arrow-btn" id="whats-new-next" aria-label="Next updates">
+            <i data-lucide="arrow-right"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="whats-new-track" id="whats-new-track">
+        <!-- Card 1: Expense Intelligence -->
+        <a href="app.html" class="whats-new-card">
+          <div class="wn-thumb wn-thumb-expense">
+            <div class="mini-ui-window">
+              <div class="mini-ui-sidebar">
+                <span class="mini-dot"></span>
+                <span class="mini-line short"></span>
+                <span class="mini-line"></span>
+                <span class="mini-line"></span>
+              </div>
+              <div class="mini-ui-main">
+                <div class="mini-ui-top">Net Reserve • <strong>$2,410.00</strong></div>
+                <div class="mini-ui-chart-row">
+                  <div class="mini-doughnut"></div>
+                  <div class="mini-bars">
+                    <span class="m-bar b1"></span>
+                    <span class="m-bar b2"></span>
+                    <span class="m-bar b3"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="wn-body">
+            <span class="wn-pill">New feature</span>
+            <h3 class="wn-card-title">Expense Intelligence: Live cashflow &amp; doughnut charts</h3>
+            <p class="wn-card-desc">
+              Monitor income vs. spending in real time with dynamic Chart.js category breakdowns and instant net reserve calculation.
+            </p>
+          </div>
+        </a>
+
+        <!-- Card 2: TaskFlow Matrix -->
+        <a href="app.html" class="whats-new-card">
+          <div class="wn-thumb wn-thumb-task">
+            <div class="mini-task-window">
+              <div class="mini-task-header">
+                <span class="mini-badge-high">High Priority</span>
+                <span class="mini-date">Today</span>
+              </div>
+              <div class="mini-task-row done">
+                <span class="mini-check">✓</span>
+                <span>Finalize Q4 budget allocation</span>
+              </div>
+              <div class="mini-task-row">
+                <span class="mini-circle"></span>
+                <span>Review cloud infrastructure costs</span>
+              </div>
+              <div class="mini-task-row">
+                <span class="mini-circle"></span>
+                <span>Sync weekly milestone targets</span>
+              </div>
+            </div>
+          </div>
+          <div class="wn-body">
+            <span class="wn-pill">New feature</span>
+            <h3 class="wn-card-title">TaskFlow Matrix in real time</h3>
+            <p class="wn-card-desc">
+              Organize daily work with High/Medium/Low priorities, due dates, instant search, and celebratory milestone confetti.
+            </p>
+          </div>
+        </a>
+
+        <!-- Card 3: Air-Gapped App Embeds / LocalStorage -->
+        <a href="app.html" class="whats-new-card">
+          <div class="wn-thumb wn-thumb-embeds">
+            <div class="mini-icon-mosaic">
+              <div class="mosaic-tile t-tl"><i data-lucide="zap"></i></div>
+              <div class="mosaic-tile t-bl"><i data-lucide="lock"></i></div>
+              <div class="mosaic-tile t-center"><i data-lucide="shield-check"></i></div>
+              <div class="mosaic-tile t-tr"><i data-lucide="pie-chart"></i></div>
+              <div class="mosaic-tile t-br"><i data-lucide="code-2"></i></div>
+            </div>
+          </div>
+          <div class="wn-body">
+            <span class="wn-pill">New feature</span>
+            <h3 class="wn-card-title">Air-gapped LocalStorage sync</h3>
+            <p class="wn-card-desc">
+              Your tasks and financial records stay 100% private in your browser—zero cloud tracking, zero latency, always available.
+            </p>
+          </div>
+        </a>
+
+        <!-- Card 4: Sensory Soundscapes -->
+        <a href="app.html" class="whats-new-card">
+          <div class="wn-thumb wn-thumb-audio">
+            <div class="mini-audio-card">
+              <div class="mini-wave">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="mini-audio-label">Web Audio Haptics Active</span>
+            </div>
+          </div>
+          <div class="wn-body">
+            <span class="wn-pill">New feature</span>
+            <h3 class="wn-card-title">Sensory soundscapes &amp; Web Audio FX</h3>
+            <p class="wn-card-desc">
+              Synthesized audio chimes on task completion, ambient soundtrack controls, and tactile feedback across the entire suite.
+            </p>
+          </div>
+        </a>
+
+        <!-- Card 5: Undo Protection -->
+        <a href="app.html" class="whats-new-card">
+          <div class="wn-thumb wn-thumb-undo">
+            <div class="mini-undo-toast">
+              <span class="undo-msg">Task archived</span>
+              <span class="undo-action">Undo ↺</span>
+            </div>
+          </div>
+          <div class="wn-body">
+            <span class="wn-pill">Update</span>
+            <h3 class="wn-card-title">Instant Undo &amp; smart filtering</h3>
+            <p class="wn-card-desc">
+              Recover deleted tasks in one click with the built-in Undo Toast and filter instantly by status, priority, or keyword.
+            </p>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
        INTERACTIVE LIVE DASHBOARD PREVIEW SECTION
        ========================================================================= -->
   <section class="saas-preview-section" id="preview">
