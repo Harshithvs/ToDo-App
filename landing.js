@@ -135,43 +135,58 @@
     });
   }
 
-  // Synced 3-Search Replacement inside Video Search Bar Scene (3.85s - 8.0s)
+  // Synced Native 3-Bar Neon Search Scene (3.6s - 8.05s)
   function setupPhoneSearchShowcase() {
-    const patchEl = document.getElementById('video-search-patch');
-    const typedEl = document.getElementById('patch-typed-text');
-    if (!video || !patchEl || !typedEl) return;
+    const sceneEl = document.getElementById('video-search-scene');
+    const bars = document.querySelectorAll('.neon-search-bar');
+    if (!video || !sceneEl || !bars.length) return;
 
     const segments = [
-      { start: 3.85, end: 5.2, text: 'Expense Intelligence' },
-      { start: 5.2, end: 6.5, text: 'TaskFlow Manager' },
-      { start: 6.5, end: 8.0, text: 'Air-Gapped Privacy' }
+      { start: 3.6, end: 5.1, prefix: 'Expense ', accent: 'Intelligence', el: document.getElementById('neon-text-0') },
+      { start: 5.1, end: 6.55, prefix: 'TaskFlow ', accent: 'Manager', el: document.getElementById('neon-text-1') },
+      { start: 6.55, end: 8.05, prefix: 'Air-Gapped ', accent: 'Privacy', el: document.getElementById('neon-text-2') }
     ];
 
-    function syncPatch() {
-      const t = video.currentTime;
-      const activeSeg = segments.find(seg => t >= seg.start && t < seg.end);
-
-      if (activeSeg) {
-        patchEl.classList.add('active');
-        const elapsed = t - activeSeg.start;
-        const typeDuration = 0.45;
-        const progress = Math.min(1, elapsed / typeDuration);
-        const charCount = Math.max(1, Math.ceil(progress * activeSeg.text.length));
-        const nextText = activeSeg.text.slice(0, charCount);
-        if (typedEl.textContent !== nextText) {
-          typedEl.textContent = nextText;
-        }
+    function renderBarText(seg, progress) {
+      if (!seg.el) return;
+      const full = seg.prefix + seg.accent;
+      const count = Math.max(1, Math.ceil(progress * full.length));
+      const pLen = seg.prefix.length;
+      if (count <= pLen) {
+        seg.el.textContent = seg.prefix.slice(0, count);
       } else {
-        patchEl.classList.remove('active');
-        if (typedEl.textContent !== '') {
-          typedEl.textContent = '';
-        }
+        const aPart = seg.accent.slice(0, count - pLen);
+        seg.el.innerHTML = `${seg.prefix}<span class="accent-word">${aPart}</span>`;
       }
-
-      requestAnimationFrame(syncPatch);
     }
 
-    requestAnimationFrame(syncPatch);
+    function syncScene() {
+      const t = video.currentTime;
+      if (t >= 3.6 && t < 8.05) {
+        sceneEl.classList.add('active');
+        const activeIdx = segments.findIndex(seg => t >= seg.start && t < seg.end);
+
+        bars.forEach((bar, idx) => {
+          bar.classList.toggle('is-focused', idx === activeIdx);
+          const seg = segments[idx];
+          if (idx < activeIdx) {
+            renderBarText(seg, 1);
+          } else if (idx === activeIdx) {
+            const elapsed = t - seg.start;
+            const progress = Math.min(1, elapsed / 0.55);
+            renderBarText(seg, progress);
+          } else if (seg.el) {
+            renderBarText(seg, 1);
+          }
+        });
+      } else {
+        sceneEl.classList.remove('active');
+      }
+
+      requestAnimationFrame(syncScene);
+    }
+
+    requestAnimationFrame(syncScene);
   }
 
   // Document Ready Initialization
