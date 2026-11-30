@@ -135,6 +135,124 @@
     });
   }
 
+  // Interactive 3-Search Project Showcase inside Phone Search Bar
+  function setupPhoneSearchShowcase() {
+    const typedTextEl = document.getElementById('search-typed-text');
+    const searchPill = document.getElementById('glowing-search-pill');
+    const stepPills = document.querySelectorAll('.step-pill');
+    const expectedCard = document.getElementById('search-expected-card');
+    const badgeEl = document.getElementById('expected-badge');
+    const countEl = document.getElementById('expected-step-count');
+    const titleEl = document.getElementById('expected-title');
+    const descEl = document.getElementById('expected-desc');
+    const tagsEl = document.getElementById('expected-tags');
+    const ctaLinkEl = document.getElementById('expected-cta-link');
+
+    if (!typedTextEl || !expectedCard) return;
+
+    const projectSearches = [
+      {
+        query: 'Expense Intelligence',
+        badge: 'LIVE TELEMETRY',
+        title: 'Expense Intelligence',
+        desc: 'Track income vs. expenses, net financial reserve, and interactive Chart.js category doughnut analytics in real time.',
+        tags: ['5 Categories', 'Net Reserve', 'Doughnut Chart'],
+        cta: 'Open Expense Engine'
+      },
+      {
+        query: 'TaskFlow Manager',
+        badge: 'PRIORITY ENGINE',
+        title: 'TaskFlow Manager',
+        desc: 'Organize daily tasks with High/Med/Low priorities, due dates, instant search, undo toast & celebration confetti.',
+        tags: ['Priority Matrix', 'Undo Toast', 'Confetti FX'],
+        cta: 'Open TaskFlow'
+      },
+      {
+        query: 'Air-Gapped Privacy',
+        badge: '100% LOCAL',
+        title: 'Air-Gapped Privacy & Audio',
+        desc: 'Zero cloud servers or tracking. All records stay encrypted in browser LocalStorage with Web Audio feedback.',
+        tags: ['0 Cloud Calls', 'LocalStorage', 'Web Audio FX'],
+        cta: 'Launch Full Suite'
+      }
+    ];
+
+    let activeIndex = 0;
+    let typeTimer = null;
+    let cycleTimer = null;
+
+    function typeQuery(text) {
+      if (typeTimer) clearInterval(typeTimer);
+      typedTextEl.textContent = '';
+      let charIdx = 0;
+      typeTimer = setInterval(() => {
+        if (charIdx < text.length) {
+          typedTextEl.textContent += text.charAt(charIdx);
+          charIdx++;
+        } else {
+          clearInterval(typeTimer);
+          typeTimer = null;
+        }
+      }, 38);
+    }
+
+    function renderSearchState(index) {
+      activeIndex = index % projectSearches.length;
+      const item = projectSearches[activeIndex];
+
+      stepPills.forEach((pill, idx) => {
+        pill.classList.toggle('active', idx === activeIndex);
+      });
+
+      typeQuery(item.query);
+
+      expectedCard.classList.add('is-switching');
+      setTimeout(() => {
+        if (badgeEl) badgeEl.textContent = item.badge;
+        if (countEl) countEl.textContent = `${activeIndex + 1} / ${projectSearches.length}`;
+        if (titleEl) titleEl.textContent = item.title;
+        if (descEl) descEl.textContent = item.desc;
+        if (tagsEl) {
+          tagsEl.innerHTML = item.tags.map(tag => `<span class="exp-tag">${tag}</span>`).join('');
+        }
+        if (ctaLinkEl) {
+          const span = ctaLinkEl.querySelector('span');
+          if (span) span.textContent = item.cta;
+        }
+        expectedCard.classList.remove('is-switching');
+      }, 150);
+    }
+
+    function restartAutoCycle() {
+      if (cycleTimer) clearInterval(cycleTimer);
+      cycleTimer = setInterval(() => {
+        renderSearchState((activeIndex + 1) % projectSearches.length);
+      }, 4200);
+    }
+
+    stepPills.forEach(pill => {
+      pill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const idx = parseInt(pill.getAttribute('data-search-index'), 10);
+        if (!Number.isNaN(idx)) {
+          renderSearchState(idx);
+          restartAutoCycle();
+        }
+      });
+    });
+
+    if (searchPill) {
+      searchPill.addEventListener('click', (e) => {
+        e.stopPropagation();
+        renderSearchState((activeIndex + 1) % projectSearches.length);
+        restartAutoCycle();
+      });
+    }
+
+    renderSearchState(0);
+    restartAutoCycle();
+  }
+
   // Document Ready Initialization
   document.addEventListener('DOMContentLoaded', () => {
     initIcons();
@@ -142,5 +260,6 @@
     setupAudio();
     setupParallax();
     setupSquircles();
+    setupPhoneSearchShowcase();
   });
 })();
