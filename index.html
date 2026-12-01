@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NexusMotion — Next-Generation SaaS Productivity Suite</title>
-  <meta name="description" content="Modern SaaS opener featuring glowing gradient UI, smooth looped animation, futuristic interface elements, and premium app-inspired visuals.">
+  <title>velloX — AI Search Engine Operation Platform</title>
+  <meta name="description" content="Federated Intelligence. Sub-Millisecond Intent Routing. Search across Web Index, YouTube, and Wikipedia simultaneously—pruned locally in ~1.2ms by a 512-dimensional ontological engine.">
 
   <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -30,42 +30,63 @@
   <audio id="hero-soundtrack" src="hero-video.mp4" loop preload="auto"></audio>
 
   <!-- =========================================================================
-       FLOATING FROSTED GLASS NAVIGATION BAR
+       1. NAVIGATION & WORKSPACE STATUS BAR
        ========================================================================= -->
   <header class="saas-nav-wrapper">
-    <nav class="saas-nav">
-      <!-- Brand Logo -->
-      <a href="index.html" class="nav-brand">
-        <div class="brand-emblem">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
-            <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="url(#brandGrad1)"/>
-            <path d="M2 17L12 22L22 17" stroke="url(#brandGrad2)" stroke-width="2" stroke-linecap="round"/>
-            <path d="M2 12L12 17L22 12" stroke="url(#brandGrad2)" stroke-width="2" stroke-linecap="round"/>
+    <nav class="saas-nav vellox-nav">
+      <!-- Brand Identity: Glowing VX Orbital Emblem + velloX Wordmark -->
+      <a href="index.html" class="nav-brand" title="velloX — AI Search Engine Operation Platform">
+        <div class="brand-emblem vx-orbital-emblem">
+          <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(-28 20 20)" stroke="url(#vxOrbGrad1)" stroke-width="1.6" stroke-opacity="0.9"/>
+            <ellipse cx="20" cy="20" rx="17" ry="8" transform="rotate(28 20 20)" stroke="url(#vxOrbGrad2)" stroke-width="1.4" stroke-opacity="0.75"/>
+            <circle cx="20" cy="20" r="12" fill="url(#vxCoreBg)" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+            <text x="20" y="24" text-anchor="middle" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.04em">VX</text>
+            <circle cx="34" cy="12" r="2.2" fill="#38BDF8"/>
+            <circle cx="6" cy="28" r="1.8" fill="#F59E0B"/>
             <defs>
-              <linearGradient id="brandGrad1" x1="2" y1="2" x2="22" y2="12" gradientUnits="userSpaceOnUse">
+              <linearGradient id="vxOrbGrad1" x1="3" y1="12" x2="37" y2="28" gradientUnits="userSpaceOnUse">
                 <stop stop-color="#38BDF8"/>
-                <stop offset="1" stop-color="#818CF8"/>
-              </linearGradient>
-              <linearGradient id="brandGrad2" x1="2" y1="12" x2="22" y2="22" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#F59E0B"/>
+                <stop offset="0.5" stop-color="#8B5CF6"/>
                 <stop offset="1" stop-color="#EC4899"/>
               </linearGradient>
+              <linearGradient id="vxOrbGrad2" x1="3" y1="28" x2="37" y2="12" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F59E0B"/>
+                <stop offset="0.5" stop-color="#EC4899"/>
+                <stop offset="1" stop-color="#38BDF8"/>
+              </linearGradient>
+              <radialGradient id="vxCoreBg" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(16 14) rotate(45) scale(18)">
+                <stop stop-color="#1E1B4B"/>
+                <stop offset="1" stop-color="#050814"/>
+              </radialGradient>
             </defs>
           </svg>
         </div>
-        <span class="brand-text">Nexus<span class="brand-highlight">Motion</span></span>
+        <div class="brand-wordmark-group">
+          <span class="brand-text">vello<span class="brand-highlight">X</span></span>
+          <span class="brand-tagline">AI Search Engine Operation Platform</span>
+        </div>
       </a>
 
-      <!-- Desktop Links -->
+      <!-- Quick Jump Links -->
       <div class="nav-links">
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="#features" class="nav-link">Capabilities</a>
-        <a href="#preview" class="nav-link">Dashboard</a>
-        <a href="#preview" class="nav-link">Privacy</a>
+        <a href="#architecture" class="nav-link">Architecture</a>
+        <a href="#benchmarks" class="nav-link">Benchmarks</a>
+        <a href="#workspaces" class="nav-link">Workspaces</a>
+        <a href="/docs" class="nav-link nav-api-link" title="FastAPI Interactive Swagger UI">
+          <span>API Docs</span>
+          <span class="api-badge">/docs</span>
+        </a>
       </div>
 
       <!-- Action Pill Group -->
       <div class="nav-actions">
+        <!-- Live System Status Pill -->
+        <div class="engine-status-pill" title="512-D Ontological Vector Engine Active">
+          <span class="status-live-dot"></span>
+          <span class="status-live-text">Engine: <strong>Online</strong> <span class="status-sep">|</span> 512-D Vector Index: <strong>Loaded</strong></span>
+        </div>
+
         <!-- Interactive Sound Toggle -->
         <button id="sound-toggle-btn" class="nav-sound-pill" title="Toggle Soundtrack" aria-label="Toggle Soundtrack">
           <span class="sound-wave-bars">
@@ -73,76 +94,96 @@
             <span class="bar bar-2"></span>
             <span class="bar bar-3"></span>
           </span>
-          <span id="sound-status-text">Soundtrack</span>
+          <span id="sound-status-text">Sound</span>
         </button>
 
-        <!-- Primary Launch CTA -->
-        <a href="app.html" class="nav-cta-pill">
-          <span>Launch Suite</span>
+        <!-- Primary Action Button: Launch Workspace -->
+        <button type="button" class="nav-cta-pill" data-open-profile-gate>
+          <span>Launch Workspace</span>
           <i data-lucide="arrow-right" class="cta-arrow"></i>
-        </a>
+        </button>
       </div>
     </nav>
   </header>
 
   <!-- =========================================================================
-       HERO SECTION (2-Column Motion SaaS Opener)
+       2. HERO SECTION (Value Proposition + Instant Utility + Looped Motion)
        ========================================================================= -->
   <section class="saas-hero-section" id="experience">
     <div class="hero-container">
       
-      <!-- Left Column: Typography & CTAs -->
+      <!-- Left Column: Typography, CTAs & Interactive Query Chips -->
       <div class="hero-content">
-        <!-- Announcement Pill -->
+        <!-- Live Status Pill (Mobile & Hero Anchor) -->
         <div class="hero-badge">
           <span class="badge-dot"></span>
-          <span class="badge-text">MODERN SAAS OPENER • LOOPED EDITION</span>
+          <span class="badge-text">ENGINE: ONLINE • 512-D VECTOR INDEX: LOADED</span>
         </div>
 
-        <!-- Headline -->
+        <!-- High-Contrast Headline -->
         <h1 class="hero-title">
-          Keep Moving. <br>
-          <span class="chromatic-text">All in One Flow.</span>
+          Federated Intelligence. <br>
+          <span class="chromatic-text">Sub-Millisecond Intent Routing.</span>
         </h1>
 
-        <!-- Subhead -->
+        <!-- Crisp Subheadline -->
         <p class="hero-description">
-          Futuristic interface elements, glowing gradient UI, and smooth looped motion. 
-          Manage your daily tasks and financial intelligence inside an air-gapped workspace engineered for peak focus.
+          Search across Web Index, YouTube, and Wikipedia simultaneously—pruned locally in ~1.2ms by a 512-dimensional ontological engine with zero cross-session bleed.
         </p>
 
-        <!-- CTA Buttons -->
+        <!-- Primary CTAs -->
         <div class="hero-buttons">
-          <a href="app.html" class="btn-chroma-glow">
-            <span>Start Free Experience</span>
+          <button type="button" class="btn-chroma-glow" data-open-profile-gate>
+            <i data-lucide="shield-check"></i>
+            <span>Enter Profiles</span>
             <i data-lucide="arrow-up-right"></i>
-          </a>
-          <a href="#features" class="btn-glass-outline">
-            <span>Explore Capabilities</span>
-            <i data-lucide="chevron-down"></i>
+          </button>
+          <a href="app.html?workspace=guest" class="btn-glass-outline">
+            <i data-lucide="sparkles"></i>
+            <span>Try Ephemeral Guest Search</span>
           </a>
         </div>
 
-        <!-- Micro Feature Metrics Strip -->
-        <div class="hero-metrics-strip">
-          <div class="metric-card">
-            <span class="metric-number">100%</span>
-            <span class="metric-label">Private & Local</span>
+        <!-- Interactive Query Chips -->
+        <div class="query-chips-section">
+          <span class="query-chips-label">
+            <i data-lucide="terminal" class="chips-icon"></i>
+            <span>Test 512-D Semantic Routing &amp; Safety Sandboxing:</span>
+          </span>
+          <div class="query-chips-row" role="group" aria-label="Sample velloX Queries">
+            <button type="button" class="query-chip active" data-query-idx="0">
+              <i data-lucide="cpu"></i>
+              <span>"quantum computing lecture"</span>
+            </button>
+            <button type="button" class="query-chip" data-query-idx="1">
+              <i data-lucide="shield"></i>
+              <span>"cartoons for kids"</span>
+            </button>
+            <button type="button" class="query-chip" data-query-idx="2">
+              <i data-lucide="briefcase"></i>
+              <span>"SDE roles in Bengaluru"</span>
+            </button>
           </div>
-          <div class="metric-divider"></div>
-          <div class="metric-card">
-            <span class="metric-number">0ms</span>
-            <span class="metric-label">Sync Latency</span>
-          </div>
-          <div class="metric-divider"></div>
-          <div class="metric-card">
-            <span class="metric-number">2-in-1</span>
-            <span class="metric-label">Tasks + Expenses</span>
+
+          <!-- Instant Live Routing Telemetry Preview -->
+          <div class="routing-telemetry-card" id="routing-telemetry-card">
+            <div class="routing-top-row">
+              <span class="routing-query-echo" id="routing-query-echo">"quantum computing lecture"</span>
+              <span class="routing-latency-pill" id="routing-latency-pill">Gate: 1.18 ms</span>
+            </div>
+            <div class="routing-meta-row" id="routing-meta-row">
+              <span class="route-tag route-active">Routed → YouTube • Wikipedia • Web Index</span>
+              <span class="route-tag route-safe">Safety: Standard (0.02 ms)</span>
+              <span class="route-tag route-schema">Pydantic Verified ✓</span>
+            </div>
+            <p class="routing-summary-text" id="routing-summary-text">
+              Academic &amp; visual intent vector matched across all 3 vertical subspaces—concurrent asyncio + httpx fan-out dispatched.
+            </p>
           </div>
         </div>
       </div>
 
-      <!-- Right Column: Looped SaaS Opener Showcase -->
+      <!-- Right Column: Looped SaaS Opener Showcase (Kept Intact with Updated velloX Queries & Squircles) -->
       <div class="hero-media-wrapper">
         <div class="media-stage" id="motion-stage">
           
@@ -174,28 +215,28 @@
               <div class="video-overlay-header">
                 <span class="video-chip">
                   <span class="chip-pulse"></span>
-                  <span>LIVE MOTION LOOP</span>
+                  <span>512-D ROUTER LIVE</span>
                 </span>
-                <a href="app.html" class="video-jump-btn" title="Open Full Dashboard">
-                  <span>Enter App</span>
+                <button type="button" class="video-jump-btn" data-open-profile-gate title="Open Who's using velloX? Profile Gate">
+                  <span>Enter Profiles</span>
                   <i data-lucide="external-link"></i>
-                </a>
+                </button>
               </div>
 
-              <!-- Studio-Grade Native Search Scene (Replaces 3.6s–8.05s search scene seamlessly) -->
+              <!-- Studio-Grade Native 3-Bar Neon Search Scene (Synced to 3.6s–8.05s) -->
               <div class="video-search-scene" id="video-search-scene" aria-hidden="true">
                 <div class="search-scene-aura"></div>
                 <div class="search-bars-stack">
                   <div class="neon-search-bar bar-top" data-seg="0">
-                    <span class="neon-bar-text" id="neon-text-0">Expense Intelligence</span>
+                    <span class="neon-bar-text" id="neon-text-0">quantum computing lecture</span>
                     <i data-lucide="search" class="neon-bar-icon"></i>
                   </div>
                   <div class="neon-search-bar bar-mid" data-seg="1">
-                    <span class="neon-bar-text" id="neon-text-1">TaskFlow Manager</span>
+                    <span class="neon-bar-text" id="neon-text-1">cartoons for kids</span>
                     <i data-lucide="search" class="neon-bar-icon"></i>
                   </div>
                   <div class="neon-search-bar bar-bot" data-seg="2">
-                    <span class="neon-bar-text" id="neon-text-2">Air-Gapped Privacy</span>
+                    <span class="neon-bar-text" id="neon-text-2">SDE roles in Bengaluru</span>
                     <i data-lucide="search" class="neon-bar-icon"></i>
                   </div>
                 </div>
@@ -203,37 +244,37 @@
             </div>
           </div>
 
-          <!-- Floating Orbiting Glass Squircle Badges (Matching Scene 2 of Video) -->
-          <div class="floating-squircle sq-1" title="Priority TaskFlow">
+          <!-- Floating Orbiting Glass Squircle Badges -->
+          <div class="floating-squircle sq-1" title="512-D Ontological Router" data-open-profile-gate>
             <div class="squircle-glow amber-glow"></div>
             <div class="squircle-icon">
-              <i data-lucide="sparkles"></i>
+              <i data-lucide="cpu"></i>
             </div>
-            <span class="squircle-label">TaskFlow</span>
+            <span class="squircle-label">512-D Router</span>
           </div>
 
-          <div class="floating-squircle sq-2" title="Expense Intelligence">
+          <div class="floating-squircle sq-2" title="Async Fan-Out & Fault Isolation" data-open-profile-gate>
             <div class="squircle-glow purple-glow"></div>
             <div class="squircle-icon">
-              <i data-lucide="pie-chart"></i>
+              <i data-lucide="git-branch"></i>
             </div>
-            <span class="squircle-label">Expenses</span>
+            <span class="squircle-label">Async Fan-Out</span>
           </div>
 
-          <div class="floating-squircle sq-3" title="Air-Gapped Privacy">
+          <div class="floating-squircle sq-3" title="COPPA Safety Sandboxing" data-open-profile-gate>
             <div class="squircle-glow cyan-glow"></div>
             <div class="squircle-icon">
               <i data-lucide="shield-check"></i>
             </div>
-            <span class="squircle-label">Private</span>
+            <span class="squircle-label">COPPA Safe</span>
           </div>
 
-          <div class="floating-squircle sq-4" title="Sensory Audio Ambiance">
+          <div class="floating-squircle sq-4" title="Encrypted Workspace Partitioning" data-open-profile-gate>
             <div class="squircle-glow pink-glow"></div>
             <div class="squircle-icon">
-              <i data-lucide="music"></i>
+              <i data-lucide="lock"></i>
             </div>
-            <span class="squircle-label">Haptics</span>
+            <span class="squircle-label">Encrypted</span>
           </div>
 
           <!-- Floor Pedestal Reflection -->
@@ -245,103 +286,189 @@
   </section>
 
   <!-- =========================================================================
-       "ANY NEED" FEATURE CAROUSEL (Matching Video Scene 2 & 3)
+       3. LIVE TELEMETRY & LATENCY BENCHMARK STRIP
        ========================================================================= -->
-  <section class="saas-features-section" id="features">
+  <section class="saas-preview-section benchmark-section" id="benchmarks">
     <div class="section-container">
-      
-      <!-- Section Header -->
-      <div class="section-header">
-        <span class="section-kicker">— ANY NEED. ONE SUITE.</span>
-        <h2 class="section-title">Futuristic interface elements for high-velocity teams</h2>
-        <p class="section-subtitle">
-          Designed with glowing gradient UI, tactile squircle cards, and seamless client-side persistence.
-        </p>
-      </div>
-
-      <!-- Bento Cards Grid -->
-      <div class="features-grid">
+      <div class="preview-glass-dock">
         
-        <!-- Card 1: Keep Moving (TaskFlow) -->
-        <a href="app.html" class="saas-card card-taskflow">
-          <div class="card-glow-edge edge-amber"></div>
-          <div class="card-icon-box box-amber">
-            <i data-lucide="check-circle-2"></i>
+        <!-- Dock Header -->
+        <div class="dock-header">
+          <div class="dock-window-controls">
+            <span class="control-dot dot-red"></span>
+            <span class="control-dot dot-yellow"></span>
+            <span class="control-dot dot-green"></span>
           </div>
-          <h3 class="card-heading">Keep Moving — TaskFlow</h3>
-          <p class="card-body">
-            Priority matrix management with tactile completion toggles, due dates, categories, and milestone confetti.
-          </p>
-          <div class="card-footer-action">
-            <span>Explore Task Engine</span>
-            <i data-lucide="arrow-right"></i>
+          <div class="dock-title-label">
+            <i data-lucide="activity" class="dock-pulse-icon"></i>
+            <span>velloX Live Telemetry &amp; Latency Benchmarks • 512-D Vector Engine</span>
           </div>
-        </a>
+          <a href="/docs" class="dock-fullscreen-btn">
+            <span>Swagger /docs</span>
+            <i data-lucide="code-2"></i>
+          </a>
+        </div>
 
-        <!-- Card 2: Expense Intelligence -->
-        <a href="app.html" class="saas-card card-finance">
-          <div class="card-glow-edge edge-purple"></div>
-          <div class="card-icon-box box-purple">
-            <i data-lucide="trending-up"></i>
+        <!-- 4 Concrete Performance Metrics -->
+        <div class="dock-content-grid benchmark-grid-4">
+          <!-- Benchmark 1 -->
+          <div class="dock-telemetry-box">
+            <span class="telemetry-label">Local Intent Gating</span>
+            <span class="telemetry-value">~1.2 ms</span>
+            <p class="telemetry-desc">512-D cosine affinity check across four semantic subspaces.</p>
+            <div class="telemetry-badge highlight">
+              <i data-lucide="zap"></i>
+              <span>4 Semantic Subspaces</span>
+            </div>
           </div>
-          <h3 class="card-heading">Financial Telemetry</h3>
-          <p class="card-body">
-            Real-time cashflow intelligence, Chart.js category doughnut distribution, and automated reserve tracking.
-          </p>
-          <div class="card-footer-action">
-            <span>View Financial Engine</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
 
-        <!-- Card 3: 100% Air-Gapped Privacy -->
-        <a href="app.html" class="saas-card card-privacy">
-          <div class="card-glow-edge edge-cyan"></div>
-          <div class="card-icon-box box-cyan">
-            <i data-lucide="lock"></i>
+          <!-- Benchmark 2 -->
+          <div class="dock-telemetry-box">
+            <span class="telemetry-label">Network Overhead Saved</span>
+            <span class="telemetry-value">~513 ms</span>
+            <p class="telemetry-desc">Per pruned mismatch (raw fan-out 515 ms vs. ontological gating).</p>
+            <div class="telemetry-badge positive">
+              <i data-lucide="arrow-down-right"></i>
+              <span>99.7% Latency Pruned</span>
+            </div>
           </div>
-          <h3 class="card-heading">Air-Gapped Privacy</h3>
-          <p class="card-body">
-            Zero cloud telemetry or databases. All your financial logs and sensitive tasks live strictly in your browser.
-          </p>
-          <div class="card-footer-action">
-            <span>Inspect Privacy Architecture</span>
-            <i data-lucide="arrow-right"></i>
-          </div>
-        </a>
 
-        <!-- Card 4: Sensory Dimension -->
-        <a href="app.html" class="saas-card card-haptics">
-          <div class="card-glow-edge edge-pink"></div>
-          <div class="card-icon-box box-pink">
-            <i data-lucide="volume-2"></i>
+          <!-- Benchmark 3 -->
+          <div class="dock-telemetry-box">
+            <span class="telemetry-label">Safety Rewrite Speed</span>
+            <span class="telemetry-value">&lt;0.05 ms</span>
+            <p class="telemetry-desc">O(1) inline regex sandboxing for child-directed queries.</p>
+            <div class="telemetry-badge cyan">
+              <i data-lucide="shield-check"></i>
+              <span>O(1) Inline Regex</span>
+            </div>
           </div>
-          <h3 class="card-heading">Sensory Soundscapes</h3>
-          <p class="card-body">
-            Synthesized Web Audio chimes, ambient musical soundtrack, and tactile micro-interactions on every click.
-          </p>
-          <div class="card-footer-action">
-            <span>Test Sound Ambiance</span>
-            <i data-lucide="arrow-right"></i>
+
+          <!-- Benchmark 4 -->
+          <div class="dock-telemetry-box">
+            <span class="telemetry-label">Schema Integrity</span>
+            <span class="telemetry-value">100%</span>
+            <p class="telemetry-desc">Decoupled Pydantic verified response boundaries.</p>
+            <div class="telemetry-badge safe">
+              <i data-lucide="check-circle-2"></i>
+              <span>Pydantic Verified</span>
+            </div>
           </div>
-        </a>
+        </div>
+
+        <!-- Dock Interactive Launch Bar -->
+        <div class="dock-launch-bar">
+          <div class="dock-fake-prompt">
+            <i data-lucide="terminal" class="prompt-icon"></i>
+            <span>velloX::router → Ready to dispatch concurrent Web Index, YouTube &amp; Wikipedia queries...</span>
+          </div>
+          <button type="button" class="dock-direct-btn" data-open-profile-gate>
+            <span>Launch Workspace →</span>
+          </button>
+        </div>
 
       </div>
     </div>
   </section>
 
   <!-- =========================================================================
-       "WHAT'S NEW" HORIZONTAL CAROUSEL (Inspired by Slack Updates Showcase)
+       4. CORE ARCHITECTURE PILLARS (4 Feature Cards)
        ========================================================================= -->
-  <section class="whats-new-section" id="whats-new">
+  <section class="saas-features-section" id="architecture">
+    <div class="section-container">
+      
+      <!-- Section Header -->
+      <div class="section-header">
+        <span class="section-kicker">— CORE ARCHITECTURE PILLARS</span>
+        <h2 class="section-title">Engineered for deterministic speed &amp; cryptographic isolation</h2>
+        <p class="section-subtitle">
+          Every query passes through a 512-dimensional ontological gate before any external network socket opens.
+        </p>
+      </div>
+
+      <!-- 4 Architecture Pillar Cards -->
+      <div class="features-grid">
+        
+        <!-- Pillar 1: 512-D Ontological Intent Router -->
+        <div class="saas-card card-taskflow" data-open-profile-gate role="button" tabindex="0">
+          <div class="card-glow-edge edge-amber"></div>
+          <div class="card-icon-box box-amber">
+            <i data-lucide="cpu"></i>
+          </div>
+          <h3 class="card-heading">512-D Ontological Intent Router</h3>
+          <p class="card-body">
+            Evaluates queries across domain verticals, entity traits, intent modality, and safety to prune irrelevant endpoints before making external HTTP calls.
+          </p>
+          <div class="card-footer-action">
+            <span>Inspect Router Gate</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Asynchronous Fan-Out & Fault Isolation -->
+        <div class="saas-card card-finance" data-open-profile-gate role="button" tabindex="0">
+          <div class="card-glow-edge edge-purple"></div>
+          <div class="card-icon-box box-purple">
+            <i data-lucide="git-branch"></i>
+          </div>
+          <h3 class="card-heading">Asynchronous Fan-Out &amp; Fault Isolation</h3>
+          <p class="card-body">
+            Concurrent <code>asyncio</code> + <code>httpx</code> retrieval with decoupled Pydantic boundaries—ensuring platform timeouts or zero-results degrade gracefully inside isolated "Evoke &amp; Preview" discovery cards without stalling the UI.
+          </p>
+          <div class="card-footer-action">
+            <span>View Async Pipeline</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Pillar 3: COPPA-Compliant Safety Sandboxing -->
+        <div class="saas-card card-privacy" data-open-profile-gate role="button" tabindex="0">
+          <div class="card-glow-edge edge-cyan"></div>
+          <div class="card-icon-box box-cyan">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h3 class="card-heading">COPPA-Compliant Safety Sandboxing</h3>
+          <p class="card-body">
+            Inline <code>O(1)</code> regex URL rewriter that automatically routes child-directed media queries into a safe YouTube Kids sandbox in under 0.05ms.
+          </p>
+          <div class="card-footer-action">
+            <span>Test Safety Rewrite</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Encrypted Workspace Partitioning -->
+        <div class="saas-card card-haptics" data-open-profile-gate role="button" tabindex="0">
+          <div class="card-glow-edge edge-pink"></div>
+          <div class="card-icon-box box-pink">
+            <i data-lucide="lock"></i>
+          </div>
+          <h3 class="card-heading">Encrypted Workspace Partitioning</h3>
+          <p class="card-body">
+            Primary, Work, Personal, and Guest profiles remain cryptographically isolated to prevent cross-account cache or history bleed.
+          </p>
+          <div class="card-footer-action">
+            <span>Open Profile Gate</span>
+            <i data-lucide="arrow-right"></i>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       "WHAT'S NEW IN VELLOX" HORIZONTAL CAROUSEL (Kept & Updated for Workspaces)
+       ========================================================================= -->
+  <section class="whats-new-section" id="workspaces">
     <div class="section-container">
       <div class="whats-new-header">
         <div class="whats-new-heading-group">
-          <h2 class="whats-new-title">What’s new in NexusMotion</h2>
-          <a href="app.html" class="whats-new-see-all">
-            <span>See all updates</span>
+          <h2 class="whats-new-title">What’s new in velloX</h2>
+          <button type="button" class="whats-new-see-all whats-new-btn-link" data-open-profile-gate>
+            <span>Explore encrypted workspaces</span>
             <i data-lucide="arrow-right"></i>
-          </a>
+          </button>
         </div>
         <div class="whats-new-controls">
           <button type="button" class="carousel-arrow-btn" id="whats-new-prev" aria-label="Previous updates">
@@ -354,8 +481,8 @@
       </div>
 
       <div class="whats-new-track" id="whats-new-track">
-        <!-- Card 1: Expense Intelligence -->
-        <a href="app.html" class="whats-new-card">
+        <!-- Card 1: 512-D Cosine Subspaces -->
+        <div class="whats-new-card" data-open-profile-gate role="button" tabindex="0">
           <div class="wn-thumb wn-thumb-expense">
             <div class="mini-ui-window">
               <div class="mini-ui-sidebar">
@@ -365,7 +492,7 @@
                 <span class="mini-line"></span>
               </div>
               <div class="mini-ui-main">
-                <div class="mini-ui-top">Net Reserve • <strong>$2,410.00</strong></div>
+                <div class="mini-ui-top">512-D Gate • <strong>1.2 ms</strong></div>
                 <div class="mini-ui-chart-row">
                   <div class="mini-doughnut"></div>
                   <div class="mini-bars">
@@ -379,168 +506,99 @@
           </div>
           <div class="wn-body">
             <span class="wn-pill">New feature</span>
-            <h3 class="wn-card-title">Expense Intelligence: Live cashflow &amp; doughnut charts</h3>
+            <h3 class="wn-card-title">512-D Vector Gating: ~513 ms saved per mismatch</h3>
             <p class="wn-card-desc">
-              Monitor income vs. spending in real time with dynamic Chart.js category breakdowns and instant net reserve calculation.
+              Prune irrelevant federated sources locally before HTTP dispatch using cosine affinity scoring across 4 semantic subspaces.
             </p>
           </div>
-        </a>
+        </div>
 
-        <!-- Card 2: TaskFlow Matrix -->
-        <a href="app.html" class="whats-new-card">
+        <!-- Card 2: Evoke & Preview Isolation Cards -->
+        <div class="whats-new-card" data-open-profile-gate role="button" tabindex="0">
           <div class="wn-thumb wn-thumb-task">
             <div class="mini-task-window">
               <div class="mini-task-header">
-                <span class="mini-badge-high">High Priority</span>
-                <span class="mini-date">Today</span>
+                <span class="mini-badge-high">Async Fan-Out</span>
+                <span class="mini-date">httpx • 100%</span>
               </div>
               <div class="mini-task-row done">
                 <span class="mini-check">✓</span>
-                <span>Finalize Q4 budget allocation</span>
+                <span>Web Index • 200 OK (Pydantic)</span>
+              </div>
+              <div class="mini-task-row done">
+                <span class="mini-check">✓</span>
+                <span>YouTube • Evoke &amp; Preview Card</span>
               </div>
               <div class="mini-task-row">
                 <span class="mini-circle"></span>
-                <span>Review cloud infrastructure costs</span>
-              </div>
-              <div class="mini-task-row">
-                <span class="mini-circle"></span>
-                <span>Sync weekly milestone targets</span>
+                <span>Wikipedia • Isolated Boundary</span>
               </div>
             </div>
           </div>
           <div class="wn-body">
             <span class="wn-pill">New feature</span>
-            <h3 class="wn-card-title">TaskFlow Matrix in real time</h3>
+            <h3 class="wn-card-title">Isolated "Evoke &amp; Preview" discovery cards</h3>
             <p class="wn-card-desc">
-              Organize daily work with High/Medium/Low priorities, due dates, instant search, and celebratory milestone confetti.
+              Fault-isolated Pydantic contracts ensure timeouts or empty feeds degrade cleanly without blocking concurrent results.
             </p>
           </div>
-        </a>
+        </div>
 
-        <!-- Card 3: Air-Gapped App Embeds / LocalStorage -->
-        <a href="app.html" class="whats-new-card">
+        <!-- Card 3: Encrypted Workspace Partitioning -->
+        <div class="whats-new-card" data-open-profile-gate role="button" tabindex="0">
           <div class="wn-thumb wn-thumb-embeds">
             <div class="mini-icon-mosaic">
-              <div class="mosaic-tile t-tl"><i data-lucide="zap"></i></div>
-              <div class="mosaic-tile t-bl"><i data-lucide="lock"></i></div>
+              <div class="mosaic-tile t-tl"><i data-lucide="user"></i></div>
+              <div class="mosaic-tile t-bl"><i data-lucide="briefcase"></i></div>
               <div class="mosaic-tile t-center"><i data-lucide="shield-check"></i></div>
-              <div class="mosaic-tile t-tr"><i data-lucide="pie-chart"></i></div>
-              <div class="mosaic-tile t-br"><i data-lucide="code-2"></i></div>
+              <div class="mosaic-tile t-tr"><i data-lucide="home"></i></div>
+              <div class="mosaic-tile t-br"><i data-lucide="eye-off"></i></div>
             </div>
           </div>
           <div class="wn-body">
             <span class="wn-pill">New feature</span>
-            <h3 class="wn-card-title">Air-gapped LocalStorage sync</h3>
+            <h3 class="wn-card-title">Encrypted Primary, Work, Personal &amp; Guest profiles</h3>
             <p class="wn-card-desc">
-              Your tasks and financial records stay 100% private in your browser—zero cloud tracking, zero latency, always available.
+              Cryptographic workspace partitioning guarantees zero cross-account cache, search vector, or session history bleed.
             </p>
           </div>
-        </a>
+        </div>
 
-        <!-- Card 4: Sensory Soundscapes -->
-        <a href="app.html" class="whats-new-card">
+        <!-- Card 4: COPPA YouTube Kids Sandbox -->
+        <div class="whats-new-card" data-open-profile-gate role="button" tabindex="0">
           <div class="wn-thumb wn-thumb-audio">
             <div class="mini-audio-card">
               <div class="mini-wave">
                 <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
               </div>
-              <span class="mini-audio-label">Web Audio Haptics Active</span>
+              <span class="mini-audio-label">COPPA Rewrite &lt;0.05 ms • O(1)</span>
             </div>
           </div>
           <div class="wn-body">
-            <span class="wn-pill">New feature</span>
-            <h3 class="wn-card-title">Sensory soundscapes &amp; Web Audio FX</h3>
+            <span class="wn-pill">Safety</span>
+            <h3 class="wn-card-title">COPPA YouTube Kids inline regex sandboxing</h3>
             <p class="wn-card-desc">
-              Synthesized audio chimes on task completion, ambient soundtrack controls, and tactile feedback across the entire suite.
+              Child-directed media queries automatically rewrite into a verified YouTube Kids sandbox in under 0.05 milliseconds.
             </p>
           </div>
-        </a>
+        </div>
 
-        <!-- Card 5: Undo Protection -->
-        <a href="app.html" class="whats-new-card">
+        <!-- Card 5: FastAPI Swagger UI -->
+        <a href="/docs" class="whats-new-card">
           <div class="wn-thumb wn-thumb-undo">
             <div class="mini-undo-toast">
-              <span class="undo-msg">Task archived</span>
-              <span class="undo-action">Undo ↺</span>
+              <span class="undo-msg">GET /api/v1/route</span>
+              <span class="undo-action">/docs ↗</span>
             </div>
           </div>
           <div class="wn-body">
-            <span class="wn-pill">Update</span>
-            <h3 class="wn-card-title">Instant Undo &amp; smart filtering</h3>
+            <span class="wn-pill">Developer API</span>
+            <h3 class="wn-card-title">Interactive FastAPI /docs Swagger UI</h3>
             <p class="wn-card-desc">
-              Recover deleted tasks in one click with the built-in Undo Toast and filter instantly by status, priority, or keyword.
+              Inspect live OpenAPI schemas, Pydantic validation models, and endpoint telemetry directly from the built-in Swagger interface.
             </p>
           </div>
         </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- =========================================================================
-       INTERACTIVE LIVE DASHBOARD PREVIEW SECTION
-       ========================================================================= -->
-  <section class="saas-preview-section" id="preview">
-    <div class="section-container">
-      <div class="preview-glass-dock">
-        
-        <!-- Dock Header -->
-        <div class="dock-header">
-          <div class="dock-window-controls">
-            <span class="control-dot dot-red"></span>
-            <span class="control-dot dot-yellow"></span>
-            <span class="control-dot dot-green"></span>
-          </div>
-          <div class="dock-title-label">
-            <i data-lucide="activity" class="dock-pulse-icon"></i>
-            <span>NexusFlow Intelligence Suite • Active Session</span>
-          </div>
-          <a href="app.html" class="dock-fullscreen-btn">
-            <span>Launch Full Screen</span>
-            <i data-lucide="maximize-2"></i>
-          </a>
-        </div>
-
-        <!-- Dock Content Body -->
-        <div class="dock-content-grid">
-          <div class="dock-telemetry-box">
-            <span class="telemetry-label">Net Financial Reserve</span>
-            <span class="telemetry-value">$2,410.00</span>
-            <div class="telemetry-badge positive">
-              <i data-lucide="arrow-up-right"></i>
-              <span>+68.8% Ratio</span>
-            </div>
-          </div>
-
-          <div class="dock-telemetry-box">
-            <span class="telemetry-label">Active Task Velocity</span>
-            <span class="telemetry-value">3 Completed Today</span>
-            <div class="telemetry-badge highlight">
-              <i data-lucide="zap"></i>
-              <span>Priority Matrix Active</span>
-            </div>
-          </div>
-
-          <div class="dock-telemetry-box">
-            <span class="telemetry-label">Data Privacy Telemetry</span>
-            <span class="telemetry-value">0 Cloud Requests</span>
-            <div class="telemetry-badge safe">
-              <i data-lucide="shield-check"></i>
-              <span>100% Local Encrypted</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Dock Interactive Launch Bar -->
-        <div class="dock-launch-bar">
-          <div class="dock-fake-prompt">
-            <i data-lucide="terminal" class="prompt-icon"></i>
-            <span>Ready to execute your tasks and track finances...</span>
-          </div>
-          <a href="app.html" class="dock-direct-btn">
-            <span>Open Application →</span>
-          </a>
-        </div>
-
       </div>
     </div>
   </section>
@@ -552,15 +610,18 @@
     <div class="cta-container">
       <div class="cta-aurora-glow"></div>
       <div class="cta-card">
-        <span class="cta-tag">ELEVATE YOUR EXECUTION</span>
-        <h2 class="cta-title">Experience the modern SaaS flow.</h2>
+        <span class="cta-tag">WHO’S USING VELLOX?</span>
+        <h2 class="cta-title">Enter an encrypted workspace in milliseconds.</h2>
         <p class="cta-subtitle">
-          No signups. No cloud tracking. Instant client-side persistence and fluid motion design.
+          Choose Primary, Work, or Personal partitions—or launch an Ephemeral Guest Search with zero cross-session bleed.
         </p>
         <div class="cta-action-row">
-          <a href="app.html" class="btn-chroma-glow btn-large">
-            <span>Launch Free Application</span>
+          <button type="button" class="btn-chroma-glow btn-large" data-open-profile-gate>
+            <span>Launch Workspace</span>
             <i data-lucide="arrow-right"></i>
+          </button>
+          <a href="app.html?workspace=guest" class="btn-glass-outline btn-large">
+            <span>Try Ephemeral Guest Search</span>
           </a>
         </div>
       </div>
@@ -568,28 +629,88 @@
   </section>
 
   <!-- =========================================================================
-       FOOTER
+       5. TECH STACK BADGES & FOOTER LINKS
        ========================================================================= -->
   <footer class="saas-footer">
+    <!-- Tech Stack Strip -->
+    <div class="tech-stack-strip">
+      <span class="tech-stack-label">POWERED BY</span>
+      <div class="stack-badges-row">
+        <span class="stack-badge"><i data-lucide="zap"></i> FastAPI</span>
+        <span class="stack-badge"><i data-lucide="terminal"></i> Python (asyncio / httpx)</span>
+        <span class="stack-badge"><i data-lucide="check-circle-2"></i> Pydantic</span>
+        <span class="stack-badge"><i data-lucide="layers"></i> React + Vite</span>
+        <span class="stack-badge"><i data-lucide="cpu"></i> 512-D Vector Engine</span>
+      </div>
+    </div>
+
     <div class="footer-container">
       <div class="footer-brand-col">
-        <div class="brand-text">Nexus<span class="brand-highlight">Motion</span></div>
-        <p class="footer-desc">Next-generation looped motion SaaS template for modern productivity.</p>
+        <div class="brand-text">vello<span class="brand-highlight">X</span></div>
+        <p class="footer-desc">AI Search Engine Operation Platform • Crafted by Harshith VS</p>
       </div>
 
       <div class="footer-nav-links">
+        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener">GitHub Repository</a>
+        <a href="/docs">FastAPI /docs</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#benchmarks">Benchmarks</a>
         <a href="app.html">Launch App</a>
-        <a href="#experience">Experience</a>
-        <a href="#features">Capabilities</a>
-        <a href="https://github.com/Harshithvs/ToDo-App" target="_blank" rel="noopener">GitHub</a>
       </div>
 
       <div class="footer-badge-col">
         <span class="status-pulse"></span>
-        <span>All systems active • Evaluator Ready</span>
+        <span>Engine: Online • 512-D Vector Index: Loaded</span>
       </div>
     </div>
   </footer>
+
+  <!-- =========================================================================
+       "WHO'S USING VELLOX?" ENCRYPTED PROFILE GATE MODAL
+       ========================================================================= -->
+  <div class="profile-gate-backdrop" id="profile-gate-modal" aria-hidden="true" role="dialog" aria-labelledby="profile-gate-title">
+    <div class="profile-gate-dialog">
+      <button type="button" class="profile-gate-close" id="close-profile-gate" aria-label="Close profile gate">
+        <i data-lucide="x"></i>
+      </button>
+
+      <div class="profile-gate-header">
+        <span class="profile-gate-kicker">CRYPTOGRAPHICALLY ISOLATED PARTITIONS</span>
+        <h2 class="profile-gate-title" id="profile-gate-title">Who’s using vello<span class="brand-highlight">X</span>?</h2>
+        <p class="profile-gate-sub">Select an encrypted workspace profile. Cache, history, and vector states never bleed across sessions.</p>
+      </div>
+
+      <div class="profile-cards-grid">
+        <a href="app.html?workspace=primary" class="profile-option-card p-primary">
+          <div class="profile-avatar"><i data-lucide="user-check"></i></div>
+          <h3>Primary</h3>
+          <p>Default encrypted master partition</p>
+          <span class="profile-enc-tag">AES-256 Isolated</span>
+        </a>
+
+        <a href="app.html?workspace=work" class="profile-option-card p-work">
+          <div class="profile-avatar"><i data-lucide="briefcase"></i></div>
+          <h3>Work</h3>
+          <p>Engineering, API docs &amp; technical focus</p>
+          <span class="profile-enc-tag">Zero Bleed</span>
+        </a>
+
+        <a href="app.html?workspace=personal" class="profile-option-card p-personal">
+          <div class="profile-avatar"><i data-lucide="home"></i></div>
+          <h3>Personal</h3>
+          <p>Private daily intelligence &amp; finances</p>
+          <span class="profile-enc-tag">Local Vault</span>
+        </a>
+
+        <a href="app.html?workspace=guest" class="profile-option-card p-guest">
+          <div class="profile-avatar"><i data-lucide="eye-off"></i></div>
+          <h3>Guest</h3>
+          <p>Ephemeral session — auto-purged on exit</p>
+          <span class="profile-enc-tag">Ephemeral</span>
+        </a>
+      </div>
+    </div>
+  </div>
 
   <!-- Audio Toast Notification -->
   <div class="sound-toast" id="sound-toast">
