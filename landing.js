@@ -1,8 +1,8 @@
 /**
- * velloX — AI Search Engine Operation Platform Landing Script
+ * NexusFlow — Expense Intelligence & TaskFlow Productivity Suite Landing Script
  * Interactive Features: Looped video controller, soundtrack audio management,
- * 3-bar native neon search scene, interactive 512-D query chips,
- * "Who's using velloX?" encrypted profile gate, carousel & 3D parallax.
+ * 3-bar native neon search scene, interactive ToDo/Expense preview chips,
+ * Workspace quick-launcher modal, horizontal carousel & 3D parallax.
  */
 
 (function () {
@@ -127,7 +127,7 @@
     });
   }
 
-  // "Who's using velloX?" Encrypted Profile Gate Modal
+  // Workspace Quick-Launcher Modal
   function setupProfileGate() {
     const modal = document.getElementById('profile-gate-modal');
     const closeBtn = document.getElementById('close-profile-gate');
@@ -172,7 +172,7 @@
     });
   }
 
-  // Interactive Query Chips (Test 512-D Semantic Routing & COPPA Safety Sandboxing)
+  // Interactive Quick-Preview Chips (Tailored for NexusFlow ToDo & Expense Suite)
   function setupQueryChips() {
     const chips = document.querySelectorAll('.query-chip');
     const card = document.getElementById('routing-telemetry-card');
@@ -183,44 +183,44 @@
 
     if (!chips.length || !card) return;
 
-    const queryProfiles = [
+    const workflowProfiles = [
       {
-        query: '"quantum computing lecture"',
-        latency: 'Gate: 1.18 ms',
+        query: '"Log $145 Grocery Expense"',
+        latency: 'Chart Redraw: 1.4 ms',
         tags: [
-          { cls: 'route-active', text: 'Routed → YouTube • Wikipedia • Web Index' },
-          { cls: 'route-safe', text: 'Safety: Standard (0.02 ms)' },
-          { cls: 'route-schema', text: 'Pydantic Verified ✓' }
+          { cls: 'route-active', text: 'Module → Expense Intelligence • Food & Dining' },
+          { cls: 'route-safe', text: 'Net Reserve: Recalculated' },
+          { cls: 'route-schema', text: 'LocalStorage Saved ✓' }
         ],
-        summary: 'Academic & visual intent vector matched across all 3 vertical subspaces—concurrent asyncio + httpx fan-out dispatched.',
+        summary: 'Logs the transaction into your local ledger, recalculates net reserve ratio, and updates the 5-category Chart.js doughnut in real time.',
         videoSeek: 3.7
       },
       {
-        query: '"cartoons for kids"',
-        latency: 'COPPA Rewrite: 0.03 ms',
+        query: '"Add High-Priority Task"',
+        latency: 'Sync: 0.35 ms',
         tags: [
-          { cls: 'route-safe', text: 'Sandbox → YouTube Kids (O(1) Regex)' },
-          { cls: 'route-pruned', text: 'Pruned: Web Index + Wikipedia (~513 ms saved)' },
-          { cls: 'route-schema', text: 'Pydantic Verified ✓' }
+          { cls: 'route-active', text: 'Module → TaskFlow Matrix • Priority: High' },
+          { cls: 'route-pruned', text: 'Confetti & Web Audio FX: Armed' },
+          { cls: 'route-schema', text: 'Undo Protected ✓' }
         ],
-        summary: 'Child-directed media signal triggered COPPA-compliant inline regex sandboxing in <0.05ms while pruning non-kid verticals.',
+        summary: 'Creates a prioritized task with category tag, due date, instant search indexing, undo protection, and milestone confetti celebration.',
         videoSeek: 5.15
       },
       {
-        query: '"SDE roles in Bengaluru"',
-        latency: 'Gate: 1.21 ms',
+        query: '"Air-Gapped Local Sync"',
+        latency: 'Cloud Calls: 0',
         tags: [
-          { cls: 'route-active', text: 'Routed → Web Index (Career Vertical)' },
-          { cls: 'route-pruned', text: 'Pruned: YouTube + Wikipedia (~513 ms saved)' },
-          { cls: 'route-schema', text: 'Pydantic Verified ✓' }
+          { cls: 'route-safe', text: 'Storage → Browser LocalStorage Vault' },
+          { cls: 'route-active', text: 'XSS-Escaped DOM Rendering' },
+          { cls: 'route-schema', text: '100% Offline Ready ✓' }
         ],
-        summary: 'Job-search entity trait pruned irrelevant media & encyclopedia endpoints locally before opening any external HTTP sockets.',
+        summary: 'Every task, transaction, theme mode, and audio preference stays privately on your device with zero external servers or telemetry.',
         videoSeek: 6.6
       }
     ];
 
-    function selectQuery(idx, seekVideo) {
-      const item = queryProfiles[idx];
+    function selectWorkflow(idx, seekVideo) {
+      const item = workflowProfiles[idx];
       if (!item) return;
 
       chips.forEach((c, i) => c.classList.toggle('active', i === idx));
@@ -249,22 +249,22 @@
       chip.addEventListener('click', () => {
         const idx = parseInt(chip.getAttribute('data-query-idx'), 10);
         if (!Number.isNaN(idx)) {
-          selectQuery(idx, true);
+          selectWorkflow(idx, true);
         }
       });
     });
   }
 
-  // Synced Native 3-Bar Neon Search Scene (3.6s - 8.05s) with velloX Sample Queries
+  // Synced Native 3-Bar Neon Search Scene (3.6s - 8.05s) for NexusFlow Project
   function setupPhoneSearchShowcase() {
     const sceneEl = document.getElementById('video-search-scene');
     const bars = document.querySelectorAll('.neon-search-bar');
     if (!video || !sceneEl || !bars.length) return;
 
     const segments = [
-      { start: 3.6, end: 5.1, prefix: 'quantum computing ', accent: 'lecture', el: document.getElementById('neon-text-0') },
-      { start: 5.1, end: 6.55, prefix: 'cartoons for ', accent: 'kids', el: document.getElementById('neon-text-1') },
-      { start: 6.55, end: 8.05, prefix: 'SDE roles in ', accent: 'Bengaluru', el: document.getElementById('neon-text-2') }
+      { start: 3.6, end: 5.1, prefix: 'Expense ', accent: 'Intelligence', el: document.getElementById('neon-text-0') },
+      { start: 5.1, end: 6.55, prefix: 'TaskFlow ', accent: 'Manager', el: document.getElementById('neon-text-1') },
+      { start: 6.55, end: 8.05, prefix: 'Air-Gapped ', accent: 'Privacy', el: document.getElementById('neon-text-2') }
     ];
 
     function renderBarText(seg, progress) {
